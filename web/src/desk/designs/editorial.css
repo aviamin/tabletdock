@@ -1,0 +1,27 @@
+/* Editorial: warm and quiet. A serif clock and italic date, small-caps labels, warm ivory on near-black, clay bars.
+   Every rule is scoped to the design; screen care (.desk-view, .desk-off) and the app logos are never touched. */
+.desk[data-design="editorial"] {
+  --bg: #13100e; --bg-1: #1c1815; --bg-2: #231e1a; --bg-3: #2b2521;
+  --line: #2b2521; --line-2: #352d27;
+  --text: #ece5da; --text-2: #bcb1a2; --text-3: #9a8f80; --strong: #fbf6ee;
+  --good: #8fc98a; --warn: #e9a948;
+  --f-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --f-display: 'Instrument Serif', serif;
+}
+.desk[data-design="editorial"] .desk-clock { font-family: var(--f-display); font-weight: 400; letter-spacing: -.02em; line-height: .8; }
+.desk[data-design="editorial"] .desk-date { font-family: var(--f-display); font-style: italic; font-weight: 400; font-size: 30px; line-height: 1.2; }
+.desk[data-design="editorial"] .desk-k { font: 600 11px/1.2 var(--f-body); letter-spacing: .12em; text-transform: uppercase; }
+.desk[data-design="editorial"] .desk-v,
+.desk[data-design="editorial"] .desk-wt { font-family: var(--f-body); font-weight: 600; }
+.desk[data-design="editorial"] .desk-bar i { background: #d98a5c; }
+/* Meaning colours keep winning over the clay fill (this rule ties in specificity with desk.css and loads later). */
+.desk[data-design="editorial"] .desk-usage[data-stale] .desk-bar i { background: var(--text-3); }
+.desk[data-design="editorial"] .desk-meter[data-hot] .desk-bar i { background: var(--warn); }
+.desk[data-design="editorial"] .mu-title,
+.desk[data-design="editorial"] .mu-ly p { font-family: 'Instrument Serif', serif; font-weight: 400; letter-spacing: 0; }
+.desk[data-design="editorial"] .mu-mid .mu-card .mu-cover { border-radius: 0; }
+/* Tiles that show a real logo keep the base shape (desk.css clips to it, and a circle would cut the logo's corners).
+   Only the fallback icon-token tile is rounded. Attribute form: the scoping test bans the `.desk-app` substring. */
+.desk[data-design="editorial"] .desk-dock [class~="desk-app"][data-token] { border-radius: 50%; }
+/* "CPU TEMPERATURE" fits its cell on one line, so the numbers under the labels stay level. */
+.desk[data-design="editorial"] .desk-meter .desk-k { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

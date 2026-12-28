@@ -1,0 +1,32 @@
+/* Ember: OLED black, one amber colour at a few strengths, no lines. Easy on the eyes at night and on the screen;
+   "needs you" is the one bright white-hot mark. Only the cover art is tinted: app logos are never touched. */
+.desk[data-design="ember"] {
+  --bg: #000000; --bg-1: #0d0803; --bg-2: #160e05; --bg-3: #2a1a0c;
+  --line: #2a1a0c; --line-2: #5a3a1c;
+  --text: #e89a4a; --text-2: #c4803f; --text-3: #a8703a; --strong: #ffb35c;
+  --good: #d08a3c; --warn: #fff0d8;
+  --f-body: 'Barlow', system-ui, sans-serif;
+  --f-display: 'Barlow Condensed', 'Barlow', sans-serif;
+  --dk-value: 28px;
+}
+.desk[data-design="ember"] .desk-clock { font-family: var(--f-display); font-weight: 200; letter-spacing: -.02em; line-height: .8; }
+.desk[data-design="ember"] .desk-date { font-family: var(--f-display); font-size: 22px; line-height: 1.2; }
+.desk[data-design="ember"] .desk-k { font: 600 12px/1.2 var(--f-display); letter-spacing: .12em; text-transform: uppercase; }
+.desk[data-design="ember"] .desk-v,
+.desk[data-design="ember"] .desk-wt,
+.desk[data-design="ember"] .desk-at,
+.desk[data-design="ember"] .mu-tt { font-family: var(--f-display); font-weight: 400; }
+.desk[data-design="ember"] .mu-ly p { font-weight: 600; }
+/* No lines: the header rule, the session dividers and the list header fade into the black. */
+.desk[data-design="ember"] .desk-head,
+.desk[data-design="ember"] .desk-uh,
+.desk[data-design="ember"] .desk-sess,
+.desk[data-design="ember"] .mu-side-head { border-color: transparent; }
+/* "Needs you" is the one white-hot mark and keeps its ring. */
+.desk[data-design="ember"] .desk-sess[data-s='approve'] .desk-dot { background: var(--warn); box-shadow: 0 0 0 4px color-mix(in srgb, var(--warn) 22%, transparent); }
+/* The cover art only (never the app logos) takes the amber. */
+.desk[data-design="ember"] .mu-cover img { filter: sepia(1) saturate(1.6) brightness(.8); }
+/* Edit mode: the dashed grid cells use --line, which Ember keeps near-black, so they take the lighter line colour. */
+.desk[data-design="ember"][data-edit] .desk-cell { border-color: var(--line-2); }
+/* A one-row stats strip: the network cell has a second line ("Up ...") that the larger numbers would push out of the box. */
+.desk[data-design="ember"] .desk-meter { gap: 5px; }

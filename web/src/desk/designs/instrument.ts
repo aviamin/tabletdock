@@ -1,0 +1,3 @@
+import '@fontsource-variable/ibm-plex-sans';
+import '@fontsource-variable/jetbrains-mono';
+import './instrument.css';

@@ -1,0 +1,28 @@
+/* The base colours. Themes in desk/designs change them; colour is only for meaning (good, warn, bad). */
+:root {
+  color-scheme: dark;
+  --bg: #07080a; --bg-1: #0e1013; --bg-2: #15181c; --bg-3: #1d2126;
+  --line: #2a2e35; --line-2: #444a54;
+  --text: #e9ebee; --strong: #ffffff; --text-2: #b6bbc3; --text-3: #8b919b;
+  --good: #3ddc84; --warn: #ffb020; --bad: #ff5252;
+  --glow: rgba(255,255,255,.30); --glow-2: rgba(255,255,255,.55); --fill: rgba(255,255,255,.07); --mark: rgba(255,255,255,.2);
+  --veil: rgba(7,8,10,.86); --veil-2: rgba(7,8,10,.94); --shadow: rgba(0,0,0,.6);
+  /* The snap guide lines. */
+  --guide: rgba(255,255,255,.6);
+  --s1: #ffffff; --s2: #c9cdd3; --s3: #9aa0a9; --s4: #6d737c; --s5: #484d55; --s6: #2f333a;
+
+  /* Self-hosted, so nothing loads from the internet. */
+  --f-display: 'Figtree Variable', 'Segoe UI', system-ui, sans-serif;
+  --f-body: 'Figtree Variable', 'Segoe UI', system-ui, sans-serif;
+  --f-mono: ui-monospace, Consolas, monospace;
+
+  --ease: cubic-bezier(.2,.8,.2,1);
+
+  /* Safe-area gutters. */
+  --gl: max(16px, env(safe-area-inset-left, 0px)); --gr: max(16px, env(safe-area-inset-right, 0px));
+  --sb: env(safe-area-inset-bottom, 0px); --st: env(safe-area-inset-top, 0px);
+
+  --radius-panel: 8px;
+  --radius-pill: 20px;
+
+}

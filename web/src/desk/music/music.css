@@ -1,0 +1,195 @@
+/* The Music screen: inside the Desk layer, over the whole Desk view. Black and white,
+   solid glyphs, a white play circle, a dot under shuffle and repeat when on. Type uses the Desk layer's font
+   variables, which are Figtree (desk.css). Covers never stretch: the song card is a square plus its text. */
+.mu {
+  position: absolute;
+  inset: 0;
+  padding: 28px 48px;
+  display: grid;
+  grid-template-rows: 48px minmax(0, 1fr) auto;
+  gap: 20px;
+  font-family: var(--f-body);
+  color: var(--text);
+}
+.mu p { margin: 0; }
+.mu[data-style="info"] { grid-template-rows: 48px minmax(0, 1fr); }
+.mu-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-width: 0; }
+.mu-back {
+  display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px 0 6px; border: 0; border-radius: 99px;
+  background: none; color: var(--text-2); font: 600 15px var(--f-body); cursor: pointer;
+}
+.mu-clock { font: 600 20px var(--f-body); color: var(--text-2); }
+.mu-top .desk-addon-notice { flex: 1; justify-content: center; }
+
+/* Icons and buttons */
+.mu-ic { width: 24px; height: 24px; fill: currentColor; display: block; }
+.mu-ib {
+  position: relative; display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%;
+  background: none; color: var(--strong); cursor: pointer; transition: scale .12s var(--ease);
+}
+.mu-ib:active:not(:disabled) { scale: .93; }
+.mu-ib:disabled { opacity: .28; cursor: default; }
+.mu-tog { color: var(--text-3); }
+.mu-tog[aria-pressed="true"] { color: var(--strong); }
+.mu-tog[aria-pressed="true"]::after {
+  content: ""; position: absolute; bottom: 6px; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: currentColor;
+}
+.mu-tog[data-mode="one"]::before {
+  content: "1"; position: absolute; top: 9px; right: 9px; font: 800 10px/1 var(--f-body);
+}
+.mu-pp { width: 76px; height: 76px; background: var(--strong); color: var(--bg); }
+.mu-pp .mu-ic { width: 32px; height: 32px; }
+.mu-back:focus-visible, .mu-ib:focus-visible, .mu-seek:focus-visible, .mu-resume:focus-visible { outline: 2px solid var(--strong); outline-offset: 2px; }
+.mu-keys { display: flex; justify-content: center; align-items: center; gap: 20px; }
+
+/* The song card and cover */
+.mu-mid { display: grid; grid-template-columns: 420px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 64px; min-height: 0; }
+.mu-mid[data-solo] { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+.mu-mid[data-solo] .mu-card { width: 380px; text-align: center; }
+.mu-card {
+  display: grid; gap: 22px; align-content: center; min-height: 0; touch-action: pan-y; cursor: grab;
+  transition: translate .3s var(--ease), opacity .3s var(--ease);
+}
+.mu-card[data-drag] { transition: none; cursor: grabbing; }
+.mu-card[data-still] { cursor: default; }
+.mu-cover { aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: var(--bg-2); box-shadow: 0 24px 60px rgba(0, 0, 0, .55); }
+.mu-cover img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.mu-cover[data-none] { display: grid; place-items: center; color: var(--text-3); }
+.mu-cover[data-none] .mu-ic { width: 30%; height: 30%; }
+.mu-text { min-width: 0; }
+.mu-title { font: 800 34px/1.1 var(--f-body); color: var(--strong); letter-spacing: -.02em; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.mu-artist { margin-top: 4px; font: 600 19px/1.3 var(--f-body); color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mu-device { margin-top: 6px; font: 600 14px/1.3 var(--f-body); color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* The time bar */
+.mu-bot { display: grid; gap: 14px; }
+.mu-seek { position: relative; height: 28px; display: grid; align-items: center; cursor: pointer; touch-action: none; }
+.mu-seek[aria-disabled] { cursor: default; }
+.mu-track { position: relative; height: 4px; border-radius: 2px; background: var(--bg-3); }
+.mu-track i { position: absolute; inset: 0 auto 0 0; border-radius: 2px; background: var(--strong); }
+.mu-track b { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--strong); transition: scale .15s; }
+.mu-seek[data-drag] .mu-track b { scale: 1.3; }
+.mu-seek[aria-disabled] .mu-track b { display: none; }
+.mu-tt { display: flex; justify-content: space-between; margin-top: 2px; font: 600 14px var(--f-body); color: var(--text-3); }
+
+/* Lyrics */
+.mu-lywrap { position: relative; display: grid; grid-template-rows: minmax(0, 1fr); min-height: 0; overflow: hidden; }
+.mu-ly {
+  position: relative; min-height: 0; overflow-y: auto; scrollbar-width: none; overscroll-behavior: contain;
+  padding: 4px 0 60%; mask-image: linear-gradient(180deg, transparent 0, black 5%, black 80%, transparent);
+}
+.mu-ly::-webkit-scrollbar { display: none; }
+.mu-ly p { margin: 0 0 18px; font: 800 30px/1.3 var(--f-body); letter-spacing: -.01em; color: color-mix(in srgb, var(--strong) 34%, transparent); transition: color .35s var(--ease); }
+.mu-ly p.past { color: color-mix(in srgb, var(--strong) 55%, transparent); }
+.mu-ly p.now { color: var(--strong); }
+.mu-ly p[data-tap] { cursor: pointer; }
+.mu-ly[data-kind="plain"] p { margin-bottom: 8px; font: 600 22px/1.45 var(--f-body); color: var(--text-2); }
+.mu-ly .mu-ly-none { font: 600 18px var(--f-body); color: var(--text-3); }
+.mu-resume {
+  position: absolute; right: 0; bottom: 8px; height: 40px; padding: 0 16px; border: 0; border-radius: 99px;
+  background: var(--strong); color: var(--bg); font: 700 14px var(--f-body); cursor: pointer;
+}
+.mu-lywrap[data-size="panel"] .mu-ly p { font-size: 22px; line-height: 1.35; margin-bottom: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mu-lywrap[data-size="panel"] .mu-resume { height: 34px; font-size: 13px; }
+
+/* The song list beside the card */
+.mu-side { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 8px; min-height: 0; overflow: hidden; align-content: start; }
+.mu-side-head { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.mu-side-head h2 { margin: 0; font: 700 13px var(--f-body); color: var(--text-2); }
+.mu-list { margin: 0; padding: 4px 0 28px; list-style: none; overflow-y: auto; scrollbar-width: none; }
+.mu-row { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 8px 0; }
+.mu-thumb { width: 56px; height: 56px; border-radius: 6px; box-shadow: none; }
+.mu-row-n { font: 700 16px/1.25 var(--f-body); color: var(--strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mu-row-a, .mu-row-d { font: 600 14px var(--f-body); color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Controls and info */
+.mu[data-style="info"] .mu-mid { grid-template-columns: 460px minmax(0, 1fr); align-items: center; }
+.mu-info { display: grid; gap: 20px; align-content: center; min-height: 0; max-height: 100%; }
+.mu[data-style="info"] .mu-title { font-size: 42px; }
+.mu[data-style="info"] .mu-keys { justify-content: flex-start; margin-left: -12px; }
+.mu[data-style="info"] .mu-lywrap { height: 230px; }
+.mu[data-style="info"] .mu-ly { padding-bottom: 50%; }
+.mu[data-style="info"] .mu-ly p { font-size: 22px; margin-bottom: 10px; }
+.mu[data-style="info"] .mu-side { max-height: 250px; }
+.mu[data-style="info"] .mu-mid[data-solo] { grid-template-columns: 460px minmax(0, 520px); justify-content: center; justify-items: stretch; }
+.mu[data-style="info"] .mu-mid[data-solo] .mu-card { width: auto; text-align: left; }
+
+/* Nothing playing */
+.mu-idle { grid-row: 2 / -1; display: grid; place-items: center; align-content: center; gap: 12px; text-align: center; }
+.mu-big { font: 800 40px var(--f-body); color: var(--strong); }
+.mu-quiet { font: 500 var(--dk-small, 14px) var(--f-body); color: var(--text-3); }
+
+/* The add-on notice: here, on the music panel and in Settings. */
+.desk-addon-notice { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font: 500 14px/1.4 var(--f-body); color: var(--text-2); }
+.desk-addon-notice p { margin: 0; }
+.desk-addon-notice .desk-addon-failed { color: var(--warn); }
+.desk-addon-notice button {
+  height: 34px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: 99px; background: none; color: var(--strong);
+  font: 600 14px var(--f-body); cursor: pointer;
+}
+.desk-addon-notice button:disabled { opacity: .5; cursor: default; }
+
+/* A narrow screen (portrait): the card above, the rest below. */
+.desk[data-stack] .mu { padding: 20px 16px; overflow-y: auto; grid-template-rows: 48px auto auto; }
+.desk[data-stack] .mu-mid, .desk[data-stack] .mu[data-style="info"] .mu-mid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.desk[data-stack] .mu-card { width: min(100%, 360px); justify-self: center; }
+.desk[data-stack] .mu-lywrap { height: 320px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mu-card, .mu-ly p, .mu-ib, .mu-track b { transition: none; }
+}
+
+/* The queue tab: a handle on the right edge and a sheet that slides over the screen. */
+.mu-sheet {
+  position: absolute; top: 0; right: 0; bottom: 0; width: 440px; padding: 28px 28px 0; z-index: 20;
+  display: grid; grid-template-rows: auto minmax(0, 1fr); background: var(--bg-1);
+  border-left: 1px solid var(--line-2); translate: 100% 0; visibility: hidden; touch-action: pan-y;
+  transition: translate .35s var(--ease), visibility 0s .35s;
+}
+.mu-sheet[data-open] { translate: 0 0; visibility: visible; box-shadow: -30px 0 80px rgba(0, 0, 0, .5); transition: translate .35s var(--ease); }
+.mu-handle {
+  position: absolute; right: 0; top: 50%; width: 30px; height: 132px; margin-top: -66px; z-index: 19; display: grid; place-items: center;
+  border: 1px solid var(--line-2); border-right: 0; border-radius: 14px 0 0 14px; background: var(--bg-1); color: var(--text-2);
+  cursor: pointer; touch-action: none; transition: translate .35s var(--ease);
+}
+.mu-handle[data-open] { translate: -440px 0; z-index: 21; }
+.mu-handle span { writing-mode: vertical-rl; rotate: 180deg; font: 700 13px var(--f-body); letter-spacing: .02em; }
+.mu-handle:focus-visible, .mu-stabs button:focus-visible, .mu-srow:focus-visible { outline: 2px solid var(--strong); outline-offset: 2px; }
+.mu-stabs { display: flex; gap: 4px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.mu-stabs h2 { margin: 0; height: 40px; display: flex; align-items: center; font: 700 15px var(--f-body); color: var(--strong); }
+.mu-stabs button { height: 40px; padding: 0 16px; border: 0; border-radius: 99px; background: none; color: var(--text-2); font: 700 15px var(--f-body); cursor: pointer; }
+.mu-stabs button[aria-selected="true"] { background: var(--bg-3); color: var(--strong); }
+.mu-slist { margin: 0; padding: 12px 0 28px; list-style: none; overflow-y: auto; scrollbar-width: none; }
+.mu-srow {
+  display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 14px; align-items: center; width: calc(100% + 16px);
+  margin: 0 -8px; padding: 8px; border: 0; border-radius: 10px; background: none; color: inherit; text-align: left; font: inherit;
+}
+button.mu-srow { cursor: pointer; }
+button.mu-srow:hover { background: var(--bg-2); }
+.mu-srow[data-busy] { opacity: .6; cursor: progress; }
+.mu-srow[data-failed] .mu-row-a { color: var(--warn); }
+
+/* The Desk music panel: the player on the left, the scrolling lyrics on the right in a wide box and under it
+   otherwise. Everything clips; the panel never scrolls. */
+.mp { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 16px; min-width: 0; min-height: 0; font-family: var(--f-body); color: var(--text); cursor: pointer; border-radius: 16px; }
+.mp p { margin: 0; }
+/* The player column never gets less than its cover and controls need (a short, wide box such as Glance's music panel), so the lyrics never run over it. */
+.mp[data-side="right"] { grid-template-columns: minmax(420px, 5fr) minmax(0, 7fr); gap: 32px; }
+.mp[data-side="under"] { grid-template-rows: auto minmax(0, 1fr); }
+.mp-player { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 20px; align-items: center; min-width: 0; min-height: 0; }
+.mp-player .mu-cover { height: 100%; max-height: 168px; width: auto; aspect-ratio: 1; min-width: 0; min-height: 0; align-self: center; border-radius: 10px; box-shadow: 0 14px 40px rgba(0, 0, 0, .5); }
+.mp[data-side="under"] .mp-player .mu-cover { height: 96px; }
+.mp-main { display: grid; gap: 4px; min-width: 0; align-content: center; }
+.mp-title { font: 800 22px/1.15 var(--f-body); color: var(--strong); letter-spacing: -.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mp-artist { font: 600 15px/1.2 var(--f-body); color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mp-quiet { font: 700 13px var(--f-body); color: var(--text-2); }
+.mp-bar { height: 3px; border-radius: 2px; background: var(--bg-3); overflow: hidden; margin: 6px 0 2px; }
+.mp-bar i { display: block; height: 100%; background: var(--strong); }
+.mp-keys { display: flex; align-items: center; gap: 8px; }
+.mp-keys .mu-ib { width: 48px; height: 48px; }
+.mp-keys .mu-pp { width: 52px; height: 52px; }
+.mp-lines { display: grid; gap: 2px; min-width: 0; }
+.mp-now { font: 700 18px/1.25 var(--f-body); color: var(--strong); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mp-next { font: 600 16px/1.25 var(--f-body); color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mp-idle { align-content: center; }
+.mp-idle > p { text-align: center; }

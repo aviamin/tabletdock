@@ -1,0 +1,285 @@
+/* Desk mode: a full-screen layer over the shell and the dive-in, under the offline overlay, the approval
+   card and the cheat sheet (.ovl). Inside it, the Desk grid: panels on 12 columns whose rows fit the screen,
+   by default the first designed arrangement. One tight type scale, hairline dividers instead of boxes, and colour
+   only for meaning (green fine, amber needs you). Outlines and grid lines show only in edit mode. */
+.desk {
+  position: fixed;
+  inset: 0;
+  z-index: 77;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 14px/1.5 var(--f-body);
+  user-select: none;
+  /* The type scale. */
+  /* Figtree only (the Music screen sits inside this layer, so it takes the same two). */
+  --f-body: 'Figtree Variable', 'Segoe UI', system-ui, sans-serif;
+  --f-display: 'Figtree Variable', 'Segoe UI', system-ui, sans-serif;
+  --dk-label: 13px; --dk-small: 14px; --dk-body: 16px; --dk-lead: 18px; --dk-value: 22px;
+}
+.desk-view {
+  position: absolute;
+  inset: 0;
+  padding: 32px 40px;
+}
+/* The grid fills the view; each panel is placed in pixels by DeskGrid and clips what doesn't fit (never scrolls). */
+.desk-grid { position: relative; width: 100%; height: 100%; }
+.desk-panel { position: absolute; display: grid; min-width: 0; min-height: 0; border-radius: 10px; }
+.desk-pb { display: grid; min-width: 0; min-height: 0; overflow: hidden; }
+
+/* Edit mode: the grid lines, an outline on every panel, the corner handle, and the bar with Undo and Done
+   (along the bottom, over the panels: in edit mode nothing under it is tappable anyway). */
+.desk-cells { position: absolute; inset: 0; pointer-events: none; }
+.desk-cell { position: absolute; border-radius: 6px; border: 1px dashed var(--line); }
+.desk[data-edit] .desk-grid { touch-action: none; }
+.desk[data-edit] .desk-panel {
+  outline: 1px solid var(--line-2);
+  outline-offset: 4px;
+  /* See-through, so the grid lines show under every panel. */
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  cursor: grab;
+}
+.desk[data-edit] .desk-panel[data-drag] {
+  cursor: grabbing;
+  background: var(--bg);
+  outline-color: var(--text-3);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .45);
+}
+.desk-rz {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 18px;
+  height: 18px;
+  border-right: 2px solid var(--text-3);
+  border-bottom: 2px solid var(--text-3);
+  border-bottom-right-radius: 6px;
+  cursor: nwse-resize;
+}
+.desk-gear {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  background: var(--bg-1);
+  color: var(--text-2);
+  cursor: pointer;
+}
+.desk-editbar {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 16px;
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
+  background: var(--bg-1);
+  white-space: nowrap;
+}
+.desk-editbar > span { margin-right: 8px; }
+.desk-editbar button {
+  padding: 8px 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  background: none;
+  color: var(--text);
+  font: 500 var(--dk-small) var(--f-body);
+  cursor: pointer;
+}
+.desk-editbar .desk-done { background: var(--strong); border-color: var(--strong); color: var(--bg); }
+.desk-gear:focus-visible, .desk-editbar button:focus-visible { outline: 2px solid var(--strong); outline-offset: 2px; }
+
+/* Narrow screens: the panels stack in reading order, display only; the stack may scroll. */
+.desk[data-stack] .desk-view { padding: 24px 16px; overflow-y: auto; }
+.desk[data-stack] .desk-grid { height: auto; display: grid; gap: 32px; }
+.desk[data-stack] .desk-panel { position: static; }
+
+/* Shared pieces */
+.desk-k { font: 500 var(--dk-label)/1.2 var(--f-body); letter-spacing: .02em; color: var(--text-3); }
+.desk-num { font-variant-numeric: tabular-nums; }
+.desk-sub { margin: 0; font-size: var(--dk-small); color: var(--text-3); }
+.desk-sec { display: grid; gap: 16px; align-content: start; min-width: 0; }
+.desk-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+/* One header style on every panel: 13 px, 700, quiet white, a hairline under. */
+.desk-head .desk-k, .desk-uh .desk-k { font-weight: 700; color: var(--text-2); }
+.desk-uh { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+
+/* The clock (the leave button), the date and the weather */
+.desk-now { display: grid; gap: 16px; align-content: start; min-width: 0; }
+.desk-clock {
+  justify-self: start;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: 300 var(--dk-clock, 176px)/0.88 var(--f-display);
+  color: var(--strong);
+  letter-spacing: -.035em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-align: left;
+}
+/* The root takes focus when Desk opens (tabIndex -1): never a ring, so nothing bright sits on the always-on screen. */
+.desk:focus, .desk:focus-visible { outline: none; }
+.desk-clock:focus-visible { outline: 2px solid var(--strong); outline-offset: 6px; border-radius: 4px; }
+.desk-date { font: 500 var(--dk-lead)/1.3 var(--f-body); color: var(--text-2); }
+.desk-wx { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.desk-wt { font: 700 56px/1 var(--f-display); color: var(--strong); font-variant-numeric: tabular-nums; }
+.desk-wd { font-size: var(--dk-small); color: var(--text-2); }
+/* A one-row box: the temperature and the condition share one line. */
+.desk-wx[data-compact] { display: flex; align-items: center; gap: 14px; align-content: unset; flex-wrap: nowrap; overflow: hidden; }
+.desk-wx[data-compact] .desk-wt { font-size: 34px; flex: none; }
+.desk-wx[data-compact] .desk-wd { min-width: 0; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* Laptop stats: a strip of cells that wraps to a second row when the panel is narrow (never overlaps). */
+.desk-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+  gap: 18px 24px;
+  align-content: start;
+}
+.desk-meter { display: grid; gap: 8px; min-width: 0; align-content: start; }
+.desk-v { font: 800 var(--dk-value)/1 var(--f-body); color: var(--strong); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.desk-v small { font-size: var(--dk-small); color: var(--text-3); font-weight: 500; }
+.desk-v.desk-none { font-size: var(--dk-small); line-height: 22px; color: var(--text-3); }
+.desk-bar { display: block; height: 2px; background: var(--bg-3); }
+.desk-bar i { display: block; height: 100%; background: var(--text-2); }
+.desk-meter[data-hot] .desk-bar i { background: var(--warn); }
+.desk-msub { font-size: var(--dk-label); color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.desk-v.desk-wrap { white-space: normal; line-height: 1.3; }
+
+/* Claude usage: two thin meters in the stats style; stale greys the numbers. */
+.desk-usage { display: grid; gap: 16px; align-content: start; min-width: 0; }
+.desk-uh { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.desk-um { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 20px 28px; }
+/* A one-row box: each figure sits beside its label, the bar under it. */
+.desk-usage[data-compact] { gap: 8px; }
+.desk-usage[data-compact] .desk-uh { padding-bottom: 8px; }
+.desk-usage[data-compact] .desk-um { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
+.desk-usage[data-compact] .desk-meter { grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 4px 10px; }
+.desk-usage[data-compact] .desk-bar { grid-column: 1 / -1; }
+.desk-usage[data-stale] .desk-v, .desk-usage[data-stale] .desk-v small { color: var(--text-3); }
+.desk-usage[data-stale] .desk-bar i { background: var(--text-3); }
+
+/* Claude Code sessions: show-only, a tap names the laptop window */
+/* Whole rows only: the list is a column that wraps, in the height the panel leaves it, so a row that doesn't fit
+   whole moves into a second column that overflow hides, and is never cut through its text. A stacked Desk has no
+   fixed height, so there it is one plain column. */
+.desk-pb:has(> .desk-ss) { grid-template-rows: minmax(0, 1fr); }
+.desk-ss { grid-template-rows: auto minmax(0, 1fr); min-height: 0; }
+.desk-sl { display: flex; flex-flow: column wrap; align-content: flex-start; column-gap: 24px; min-height: 0; margin-bottom: calc(-1 * var(--sess-pad, 14px)); overflow: hidden; }
+.desk-sl > .desk-sess { flex: none; }
+.desk-sess {
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr) auto;
+  gap: 4px 14px;
+  align-items: center;
+  width: 100%;
+  padding: var(--sess-pad, 14px) 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.desk-sess:last-child { border-bottom: 0; }
+.desk-sess:focus-visible { outline: 2px solid var(--strong); outline-offset: 2px; }
+.desk-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-3); }
+.desk-sess[data-s='working'] .desk-dot { background: var(--strong); }
+.desk-sess[data-s='done'] .desk-dot { background: var(--good); }
+.desk-sess[data-s='approve'] .desk-dot { background: var(--warn); box-shadow: 0 0 0 4px color-mix(in srgb, var(--warn) 16%, transparent); }
+.desk-nm { font: 700 var(--dk-body)/1.3 var(--f-body); color: var(--strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.desk-st { font: 500 var(--dk-small) var(--f-body); color: var(--text-3); white-space: nowrap; }
+.desk-sess[data-s='approve'] .desk-st { color: var(--warn); }
+.desk-what { grid-column: 2 / 4; font-size: var(--dk-small); color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Today */
+.desk-tl { display: grid; gap: 12px; }
+.desk-it { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; align-items: baseline; }
+.desk-at { font: 500 var(--dk-small) var(--f-body); color: var(--text-3); font-variant-numeric: tabular-nums; }
+.desk-tx { font-size: var(--dk-body); color: var(--text); min-width: 0; }
+.desk-tx small { display: block; font-size: var(--dk-small); color: var(--text-3); }
+
+/* The apps: rounded squares that fill the panel, each the logo as-is (no tint, no border); with no logo, the
+   icon token. */
+.desk-dock { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 8px; min-width: 0; min-height: 0; }
+.desk-apps { display: flex; flex-wrap: wrap; align-content: start; gap: 16px; min-width: 0; }
+.desk-app {
+  flex: none;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 22%;
+  overflow: hidden;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+.desk-app img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.desk-app[data-token] { border: 1px solid var(--line-2); background: var(--bg-1); }
+.desk-app:active { opacity: .8; }
+.desk-app:focus-visible { outline: 2px solid var(--strong); outline-offset: 2px; }
+.desk-dock[data-off] .desk-app { opacity: .35; cursor: default; }
+.desk-why { font-size: var(--dk-small); color: var(--text-3); }
+
+/* Hide and Show music: a quiet icon button, a 44 px target. Hide sits at the right end of the
+   player's controls row (after Next), clear of the title and the lyrics; Show sits in the top-right corner of the
+   hidden music cell's app tiles. The look comes from mu-ib and the Desk tokens only, so a Desk design can restyle it. */
+.mp-hid { position: relative; display: grid; min-width: 0; min-height: 0; }
+.mp-keys .mu-ib.mp-hide { margin-left: auto; width: 44px; height: 44px; flex: none; color: var(--text-3); }
+.mu-ib.mp-corner { position: absolute; top: 0; right: 0; z-index: 1; width: 44px; height: 44px; color: var(--text-3); }
+.mu-ib.mp-hide:hover, .mu-ib.mp-corner:hover { color: var(--strong); }
+
+/* The app's toast, placed and drawn as designed: above the dock, a light pill. */
+.desk .btoast { bottom: 116px; z-index: 2; }
+.desk .btoast > span {
+  background: var(--strong);
+  border-color: var(--strong);
+  color: var(--bg);
+  font: 500 15px var(--f-body);
+  padding: 11px 20px;
+  white-space: nowrap;
+}
+
+/* Screen care: drift every 10 minutes, dim in Quiet hours, black in the screen-off hours. */
+.desk-view { transition: transform 2s ease, filter 2s ease; }
+.desk-view[data-dim] { filter: brightness(.45); }
+.desk-view[data-still] { transition: none; }
+.desk-off { position: absolute; inset: 0; z-index: 2; background: var(--bg); cursor: default; }
+.desk-off:focus-visible { outline: none; }
+
+/* To do: a list that scrolls inside its panel, with the add field kept under it. */
+.desk-pb:has(> .desk-todo) { grid-template-rows: minmax(0, 1fr); }
+.desk-todo { grid-template-rows: auto minmax(0, 1fr) auto; gap: 8px; min-height: 0; }
+.desk-clear { padding: 0; }
+.desk-tdl { margin: 0; padding: 0; list-style: none; overflow-y: auto; scrollbar-width: none; }
+.desk-td { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; align-items: center; width: 100%; min-height: 40px; text-align: left; font-size: var(--dk-body); color: var(--text); }
+.desk-td > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.desk-box { display: grid; place-items: center; width: 20px; height: 20px; border: 1.5px solid var(--text-3); border-radius: 6px; color: var(--bg); }
+.desk-td[aria-checked='true'] { color: var(--text-3); text-decoration: line-through; }
+.desk-td[aria-checked='true'] .desk-box { background: var(--text-3); }
+.desk-add { display: flex; align-items: center; gap: 8px; }
+.desk-add input { flex: 1; min-width: 0; padding: 8px 0; border: 0; border-top: 1px solid var(--line); background: none; outline: 0; font-size: var(--dk-body); color: var(--text); }
+.desk-add input::placeholder { color: var(--text-3); }
+.desk-add button { display: grid; place-items: center; width: 36px; height: 36px; }

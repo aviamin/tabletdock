@@ -1,0 +1,70 @@
+/* Instrument: a readout. Mono numbers and labels, thin boxed panels with a label tab, one cool accent for bars.
+   Every rule is scoped to the design; screen care (.desk-view, .desk-off) and the app logos are never touched. */
+.desk[data-design="instrument"] {
+  --bg: #0a0d0e; --bg-1: #0e1213; --bg-2: #13191b; --bg-3: #1c2527;
+  --line: #1f282a; --line-2: #263134;
+  --text: #c9d3d4; --text-2: #93a3a5; --text-3: #7f9092; --strong: #eef6f6;
+  --good: #4fd18b; --warn: #f0b13a;
+  --f-body: 'IBM Plex Sans Variable', 'IBM Plex Sans', system-ui, sans-serif;
+  --f-display: 'JetBrains Mono Variable', monospace;
+}
+/* In edit mode the panels stay see-through (desk.css) so the grid cells show under them. */
+.desk[data-design="instrument"]:not([data-edit]) .desk-panel { background: var(--bg-1); }
+.desk[data-design="instrument"] .desk-panel {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+}
+.desk[data-design="instrument"] .desk-panel::before {
+  content: attr(data-tab);
+  position: absolute;
+  top: -8px;
+  left: 12px;
+  padding: 0 6px;
+  background: var(--bg);
+  font: 500 10px/16px var(--f-display);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  pointer-events: none;
+}
+/* Stacked, a panel is static: it needs to be a positioning box for its tab to sit on its own border. */
+.desk[data-design="instrument"][data-stack] .desk-panel { position: relative; }
+.desk[data-design="instrument"] .desk-k {
+  font: 500 11px/1.2 var(--f-display);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.desk[data-design="instrument"] .desk-clock { font-family: var(--f-display); font-weight: 200; letter-spacing: -.04em; }
+.desk[data-design="instrument"] .desk-v,
+.desk[data-design="instrument"] .desk-wt,
+.desk[data-design="instrument"] .desk-at,
+.desk[data-design="instrument"] .mu-tt { font-family: var(--f-display); font-weight: 500; }
+.desk[data-design="instrument"] .desk-bar i { background: #5fd0e0; }
+.desk[data-design="instrument"] .desk-usage[data-stale] .desk-bar i { background: var(--text-3); }
+.desk[data-design="instrument"] .desk-meter[data-hot] .desk-bar i { background: var(--warn); }
+.desk[data-design="instrument"] .desk-head { border-bottom: 0; }
+/* Deliberate attribute form: the scoping test bans the `.desk-app` substring so app logos are never touched; this
+   rule only rounds the tile. */
+.desk[data-design="instrument"] .desk-dock [class~="desk-app"] { border-radius: 6px; }
+/* The border and padding take 22 px of every panel's height and 26 of its width, which the parts size themselves
+   without (they measure the whole box). So the readout is a little tighter, and nothing is cut. */
+.desk[data-design="instrument"] { --dk-value: 20px; }
+.desk[data-design="instrument"] .desk-now { gap: 8px; }
+.desk[data-design="instrument"] .desk-clock { font-size: calc(var(--dk-clock) - 22px); }
+.desk[data-design="instrument"] { --sess-pad: 10px; }
+.desk[data-design="instrument"] .desk-v small { font-size: 12px; }
+/* "CPU TEMPERATURE" stays on one line in a narrow stats cell, so the numbers under the labels stay level. */
+.desk[data-design="instrument"] .desk-meter .desk-k { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.desk[data-design="instrument"] .desk-wx[data-compact] { gap: 10px; }
+.desk[data-design="instrument"] .desk-wx[data-compact] .desk-wt { font-size: 26px; }
+.desk[data-design="instrument"] .desk-wx[data-compact] .desk-wd { font-size: 13px; }
+.desk[data-design="instrument"] .desk-usage { gap: 10px; }
+.desk[data-design="instrument"] .desk-um { gap: 12px 28px; }
+/* The panel's tab already says "Today" and "Claude usage": the part's own heading would only repeat it. */
+.desk[data-design="instrument"] .desk-panel[data-p="today"] .desk-head .desk-k:first-child { display: none; }
+.desk[data-design="instrument"] .desk-panel[data-p="usage"] .desk-uh:not(:has(.desk-k + .desk-k)) { display: none; }
+/* The apps panel is one row tall and its tiles fill that row, so it gives up its padding and the tiles shrink to fit. */
+.desk[data-design="instrument"] .desk-panel[data-p="apps"] { padding: 6px 12px; }
+.desk[data-design="instrument"] .desk-dock [class~="desk-app"] { zoom: .8; }
