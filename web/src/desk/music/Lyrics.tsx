@@ -57,6 +57,16 @@ export function Lyrics({ lyrics, positionMs, onSeek, size }: LyricsProps) {
   const cur = currentLine(lyrics, positionMs);
   const jumped = useRef(true);
   useEffect(() => { jumped.current = true; }, [key]);
+  // The panel gets its size after the first render (a new page, a resize): go straight to the line again then.
+  const [tall, setTall] = useState(0);
+  useEffect(() => {
+    const el = box.current;
+    if (!el || typeof ResizeObserver === 'undefined') return undefined;
+    let was = el.clientHeight;
+    const ro = new ResizeObserver(() => { if (el.clientHeight === was) return; was = el.clientHeight; jumped.current = true; setTall(was); });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   useEffect(() => {
     const el = box.current;
     if (!el || held || !synced) return;
@@ -67,7 +77,7 @@ export function Lyrics({ lyrics, positionMs, onSeek, size }: LyricsProps) {
     jumped.current = false;
     if (typeof el.scrollTo === 'function') el.scrollTo({ top, behavior: smooth ? 'smooth' : 'auto' });
     else el.scrollTop = top;
-  }, [cur, held, synced, key, reduce]);
+  }, [cur, held, synced, key, reduce, tall]);
 
   const kind = lyrics?.kind ?? null;
   return (
