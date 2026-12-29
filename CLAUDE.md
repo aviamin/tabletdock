@@ -18,4 +18,6 @@ Decisions:
 - **Live PC data and controls** come from `helper/pc-controls.ps1`, run by `server/pc.ts` (not by desk-helper). Never read window titles.
 - **Tablets press buttons by id only.** Definitions, calendar and custom feed links and startup are PC-only (`/api/setup/*`). A tablet must never pick an address the PC fetches, or keys it presses.
 - **Themes**: `web/src/desk/designs/`, one `.ts` and one `.css` each, scoped to `[data-design]`, plus a row in `DESIGN_INFO` (group, card padding, clock face, meters, graph, backdrop). Most come from Avi's own Claude Design files. Backdrops animate only transform and opacity, and stop when Movement is off.
+- **Online demo:** `npm run build:demo` writes a static site to `dist/demo` (the real app with a pretend PC in the page, `web/src/demo/main.ts`). A new API route needs an answer there too. Pictures go through `asset()` so it works in a sub-folder.
+- Text contrast is tested for every theme (`test/contrast.test.ts`), and tests run on every push.
 - Not done on purpose: approving Claude Code prompts from the tablet. It needs its own security design first.

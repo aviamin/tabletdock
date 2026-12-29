@@ -5,6 +5,7 @@ import {
 } from '@shared';
 import type { Box } from '../grid/snap';
 import { api } from '../lib/api';
+import { asset } from '../lib/asset';
 import { usePref } from '../lib/devicePrefs';
 import { applyExtras, showNotice, useExtras, usePc, useSamples } from '../lib/live';
 import { fullTime, shortTime } from '../lib/time';
@@ -437,10 +438,10 @@ export function PhotoShow({ ids, still = false }: { ids: readonly string[]; stil
     const img = new Image();
     img.onload = () => { if (live) setReady(r => (r.at(-1) === id ? r : [...r.slice(-1), id])); };
     img.onerror = () => { if (live) setI(n => n + 1); };
-    img.src = `/api/photos/${id}`;
+    img.src = asset(`/api/photos/${id}`);
     return () => { live = false; };
   }, [id]);
-  return <div className="ph-show" data-still={still ? '' : undefined}>{ready.map((r, k) => <img key={`${r}${k === ready.length - 1 ? '' : '-old'}`} src={`/api/photos/${r}`} alt="" draggable={false} />)}</div>;
+  return <div className="ph-show" data-still={still ? '' : undefined}>{ready.map((r, k) => <img key={`${r}${k === ready.length - 1 ? '' : '-old'}`} src={asset(`/api/photos/${r}`)} alt="" draggable={false} />)}</div>;
 }
 
 export function AddPhotos({ label = 'Add photos' }: { label?: string }) {

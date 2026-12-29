@@ -112,7 +112,7 @@ What leaves your PC: the song's artist, title, album and length go to [LRCLIB](h
 
 ## Development
 
-`npm test` runs the tests, `npm run check` checks types, and `npm run build` rebuilds. Everything it saves is in `~/.tabletdock`.
+`npm test` runs the tests, `npm run check` checks types, `npm run build` rebuilds, and `npm run build:demo` makes the demo website in `dist/demo`. Everything it saves is in `~/.tabletdock`.
 
 TabletDock grew out of the desk mode in [ARIA](https://github.com/aviamin/aria-assistant).
 

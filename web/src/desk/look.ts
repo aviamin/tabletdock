@@ -1,6 +1,7 @@
 /** What a screen's look comes to right now: the theme by day or night, the tint, and codes for sharing a look. */
 import { useEffect, useState } from 'react';
 import { sanitizeDeskLayout, type DeskLayoutDTO, type WeatherDTO } from '@shared';
+import { asset } from '../lib/asset';
 import { BACKDROPS, FACES, getPref, setPref, type BackdropChoice, type Remix } from '../lib/devicePrefs';
 import { DESIGN_INFO, DESK_DESIGNS, type ClockFace, type DeskDesign } from './designs';
 
@@ -53,7 +54,7 @@ export function useAlbumColors(art: string | null, on: boolean): Rgb[] | null {
         setGot({ art, colors: palette(g.getImageData(0, 0, 32, 32).data) });
       } catch { /* no canvas: the theme's own colours stay */ }
     };
-    img.src = `/api/desk/music/art/${art}`;
+    img.src = asset(`/api/desk/music/art/${art}`);
     return () => { live = false; };
   }, [art, on, got]);
   return on && art && got?.colors.length ? got.colors : null;

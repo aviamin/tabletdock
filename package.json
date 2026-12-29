@@ -25,7 +25,8 @@
   },
   "files": [
     "bin",
-    "dist",
+    "dist/web",
+    "dist/server.mjs",
     "helper"
   ],
   "engines": {
@@ -37,6 +38,7 @@
     "claude": "node bin/tabletdock.mjs claude",
     "spotify": "node bin/tabletdock.mjs spotify",
     "build": "vite build && esbuild server/index.ts --bundle --platform=node --format=esm --packages=external --target=node22 --outfile=dist/server.mjs --log-level=warning",
+    "build:demo": "vite build -c vite.demo.config.ts",
     "prepare": "npm run build",
     "check": "tsc --noEmit",
     "test": "vitest run"

@@ -4,6 +4,7 @@
  */
 import { useEffect, useState } from 'react';
 import { api } from '../../lib/api';
+import { asset } from '../../lib/asset';
 import { Glyph } from './icons';
 
 /** `3:34`, or `1:02:05` past an hour. */
@@ -19,7 +20,7 @@ export function mmss(ms: number): string {
  */
 export const COVER_HOLD_MS = 2500;
 
-const artUrl = (h: string) => `/api/desk/music/art/${h}`;
+const artUrl = (h: string) => asset(`/api/desk/music/art/${h}`);
 
 /**
  * A cover from the server by its id, or a plain square when there is none (or it fails to load). Given `keep` (the
