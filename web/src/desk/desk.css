@@ -109,7 +109,7 @@
 .desk-k { font: 500 var(--dk-label)/1.2 var(--f-body); letter-spacing: .02em; color: var(--text-3); }
 .desk-num { font-variant-numeric: tabular-nums; }
 .desk-sub { margin: 0; font-size: var(--dk-small); color: var(--text-3); }
-.desk-sec { display: grid; gap: 16px; align-content: start; min-width: 0; }
+.desk-sec { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; min-width: 0; }
 .desk-head {
   display: flex;
   justify-content: space-between;
@@ -169,7 +169,8 @@
 /* Claude usage: two thin meters in the stats style; stale greys the numbers. */
 .desk-usage { display: grid; gap: 16px; align-content: start; min-width: 0; }
 .desk-uh { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
-.desk-um { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 20px 28px; }
+.desk-um { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 28px; }
+.desk-usage[data-tiny] .desk-uh { display: none; }
 /* A one-row box: each figure sits beside its label, the bar under it. */
 .desk-usage[data-compact] { gap: 8px; }
 .desk-usage[data-compact] .desk-uh { padding-bottom: 8px; }

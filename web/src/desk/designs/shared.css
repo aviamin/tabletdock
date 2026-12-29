@@ -19,16 +19,23 @@
 .desk[data-cards][data-stack] .desk-grid { gap: 14px; }
 
 .desk:not([data-cards], [data-design='instrument'], .tprev) .desk-panel { padding: 0 18px 6px 0; }
+.desk[data-stack]:not([data-cards], [data-design='instrument']) .desk-panel { padding: 0; }
 
 /* A short stats strip: tighter, one line per figure. */
 .desk-stats[data-compact] { gap: 4px 20px; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); overflow: hidden; }
 .desk-stats[data-compact] .desk-meter { gap: 5px; }
 .desk-stats:is([data-compact], [data-short]) .desk-msub { display: none; }
+.desk-stats[data-short]:not([data-compact]) { gap: 8px 20px; align-content: space-evenly; }
+.desk-stats[data-short]:not([data-compact]) .desk-meter { gap: 5px; }
+.desk-stats[data-tiny] .desk-meter { gap: 2px; }
+.desk-stats[data-tiny] .desk-k { font-size: 11px; }
+.desk-stats[data-tiny] .desk-v { font-size: 17px; }
 .desk-meter .desk-k { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* Meters: --pct is the figure's share, 0 to 100. */
 .desk[data-meters='blocks'] .desk-bar { height: 9px; mask: repeating-linear-gradient(90deg, #000 0 7px, transparent 7px 10px); }
-.desk[data-meters='ring'] .desk-stats, .desk[data-meters='knob'] .desk-stats { grid-template-columns: repeat(auto-fit, minmax(124px, 1fr)); gap: 12px 14px; }
+.desk[data-meters='ring'] .desk-stats, .desk[data-meters='knob'] .desk-stats { gap: 10px 14px; }
+.desk[data-stack]:is([data-meters='ring'], [data-meters='knob']) .desk-stats { grid-template-columns: repeat(auto-fit, minmax(124px, 1fr)); }
 .desk[data-meters='ring'] .desk-stats .desk-meter, .desk[data-meters='knob'] .desk-stats .desk-meter { grid-template-columns: 44px minmax(0, 1fr); gap: 3px 10px; align-content: center; }
 .desk[data-meters='ring'] .desk-stats .desk-meter > *, .desk[data-meters='knob'] .desk-stats .desk-meter > * { grid-column: 2; }
 .desk[data-meters='ring'] .desk-stats .desk-bar, .desk[data-meters='knob'] .desk-stats .desk-bar { display: none; }

@@ -50,6 +50,23 @@ export function useDeskNarrow(): boolean {
   return narrow;
 }
 
+/** Under this height the panels would be cut, so the whole grid is drawn smaller to fit. */
+export const DESK_FULL_H = 740;
+/** How large the grid is drawn on this screen: 1, or less on a short one (never under 0.7: past that it is too small to read). */
+export const deskScale = (h: number): number => Math.round(Math.max(0.7, Math.min(1, h / DESK_FULL_H)) * 1000) / 1000;
+export function useDeskScale(narrow: boolean): number {
+  const [z, setZ] = useState(() => deskScale(window.innerHeight));
+  useEffect(() => {
+    const on = () => {
+      // An on-screen keyboard also makes the window short: typing must not shrink the desk.
+      if (!document.activeElement?.matches('input, textarea')) setZ(deskScale(window.innerHeight));
+    };
+    window.addEventListener('resize', on);
+    return () => window.removeEventListener('resize', on);
+  }, []);
+  return narrow ? 1 : z;
+}
+
 /** The element's content size, kept current. */
 function useBoxSize(ref: RefObject<HTMLElement | null>, on: boolean): { w: number; h: number } {
   const [size, setSize] = useState({ w: 0, h: 0 });
@@ -125,13 +142,15 @@ export interface DeskGridProps {
   panel(id: DeskPanelId, box: Box | null): ReactNode;
   /** What a card theme's padding and border take off each panel's box. */
   inset?: readonly [number, number];
+  /** The scale the grid is drawn at (CSS zoom on its parent): pointer distances are divided by it. */
+  scale?: number;
   /** A sideways swipe outside edit mode: 1 for the next page, -1 for the one before. */
   onSwipe?(dir: 1 | -1): void;
   /** A control in a panel's corner, shown only in edit mode (outside the inert content). */
   corner?(id: DeskPanelId): ReactNode;
 }
 
-export function DeskGrid({ layout, narrow, editing, onLongPress, onMove, onResize, panel, corner, inset, onSwipe }: DeskGridProps) {
+export function DeskGrid({ layout, narrow, editing, onLongPress, onMove, onResize, panel, corner, inset, onSwipe, scale = 1 }: DeskGridProps) {
   const gridRef = useRef<HTMLDivElement>(null);
   const guides = useRef<GuidesHandle>(null);
   const size = useBoxSize(gridRef, !narrow);
@@ -223,7 +242,7 @@ export function DeskGrid({ layout, narrow, editing, onLongPress, onMove, onResiz
     const W = DESK_COLS * m.cw + (DESK_COLS - 1) * GAP;
     const H = DESK_ROWS * m.rh + (DESK_ROWS - 1) * GAP;
     const s = p.start;
-    const dx = e.clientX - p.x0, dy = e.clientY - p.y0;
+    const dx = (e.clientX - p.x0) / scale, dy = (e.clientY - p.y0) / scale;
     const opts = { free: false, grid: { cw: m.cw, rh: m.rh }, boardW: W };
     let box: Box;
     if (p.resize) {

@@ -125,6 +125,14 @@ function MeterView({ m }: { m: Meter }) {
   );
 }
 
+/** The fewest even rows whose cells are wide enough, and never more rows than fit whole, so no figure is cut. `short`: no room for a second line in a cell. */
+export function statsGrid(n: number, box: Box | null): { cols: number; short: boolean } {
+  if (!box) return { cols: 0, short: false };
+  const most = Math.max(1, Math.floor((box.h + 8) / 58));
+  let rows = 1;
+  while (rows < most && box.w / Math.ceil(n / rows) < 104) rows++;
+  return { cols: Math.ceil(n / rows), short: (box.h + 18) / rows < 98 };
+}
 /** Under this height one row of stats goes tight. */
 const STATS_TIGHT_H = 74;
 
@@ -132,9 +140,8 @@ export function StatsPart({ stats, pc = null, box = null }: { stats: DeskStatsDT
   // The PC's live network is fresher than the helper's (2 s against 30 s).
   const list = meters(stats && pc && pc.downBps !== null ? { ...stats, netDownBps: Math.round(pc.downBps), netUpBps: pc.upBps === null ? null : Math.round(pc.upBps) } : stats);
   if (pc && pc.gpu !== null) list.splice(2, 0, { k: 'GPU', v: String(Math.round(pc.gpu)), unit: '%', pct: pc.gpu });
-  // As many even rows as fit whole, so the last figure is never cut; a cell too narrow for its figure falls back to the CSS grid.
-  const rows = box ? Math.max(1, Math.floor((box.h + 18) / 68)) : 0, cols = rows ? Math.ceil(list.length / rows) : 0, even = !!box && cols > 0 && box.w / cols >= 88;
-  return <div className="desk-stats" data-compact={box && box.h < STATS_TIGHT_H ? '' : undefined} data-short={box && (box.h + 18) / rows < 98 && rows > 1 ? '' : undefined} style={even ? { gridTemplateColumns: `repeat(${Math.max(cols, Math.min(list.length, 3))}, minmax(0, 1fr))` } : undefined} role="group" aria-label="PC stats">{list.map(m => <MeterView key={m.k} m={m} />)}</div>;
+  const grid = statsGrid(list.length, box);
+  return <div className="desk-stats" data-compact={box && box.h < STATS_TIGHT_H ? '' : undefined} data-tiny={box && box.h < 56 ? '' : undefined} data-short={grid.short ? '' : undefined} style={grid.cols ? { gridTemplateColumns: `repeat(${grid.cols}, minmax(0, 1fr))` } : undefined} role="group" aria-label="PC stats">{list.map(m => <MeterView key={m.k} m={m} />)}</div>;
 }
 
 // ---- Claude usage
@@ -158,18 +165,20 @@ function UsageMeter({ k, w, week, now, compact }: { k: string; w: DeskUsageWindo
 
 export function UsagePart({ usage, now, box = null }: { usage: DeskUsageDTO | null; now: Date; box?: Box | null }) {
   const compact = isCompact(box);
+  // No room for the title: the two labels say whose usage it is.
+  const tiny = !!box && box.h < 66;
   const at = usage ? new Date(usage.at) : null;
   const stale = !!at && now.getTime() - at.getTime() > USAGE_STALE_MS;
   return (
-    <section className="desk-usage" data-stale={stale ? '' : undefined} data-compact={compact ? '' : undefined}>
+    <section className="desk-usage" data-stale={stale ? '' : undefined} data-compact={compact ? '' : undefined} data-tiny={tiny ? '' : undefined}>
       <div className="desk-uh">
         <span className="desk-k">Claude usage</span>
         {stale && at && <span className="desk-k">{`as of ${shortTime(at)}`}</span>}
       </div>
       {usage ? (
         <div className="desk-um">
-          <UsageMeter k="5-hour" w={usage.fiveHour} week={false} now={now} compact={compact} />
-          <UsageMeter k="Week" w={usage.sevenDay} week now={now} compact={compact} />
+          <UsageMeter k={tiny ? 'Claude, 5-hour' : '5-hour'} w={usage.fiveHour} week={false} now={now} compact={compact} />
+          <UsageMeter k={tiny ? 'Claude, week' : 'Week'} w={usage.sevenDay} week now={now} compact={compact} />
         </div>
       ) : <p className="desk-sub">Shows after the next Claude Code reply</p>}
     </section>

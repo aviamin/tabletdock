@@ -1,5 +1,5 @@
 /** Background sounds made on the tablet itself with WebAudio: no files, no streams, no account. */
-export const SOUNDS = [['rain', 'Rain'], ['waves', 'Waves'], ['brown', 'Deep noise'], ['fan', 'Fan']] as const;
+export const SOUNDS = [['rain', 'Rain'], ['waves', 'Waves'], ['brown', 'Noise'], ['fan', 'Fan']] as const;
 export type SoundId = typeof SOUNDS[number][0];
 
 let ctx: AudioContext | null = null, out: GainNode | null = null;

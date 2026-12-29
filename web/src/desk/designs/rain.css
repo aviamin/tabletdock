@@ -14,3 +14,4 @@
 .desk[data-design="rain"] .desk-bar i, .desk[data-design="rain"] .mp-bar i { background: #22ff66; }
 .desk[data-design="rain"] .mu-pp { border-radius: 0; background: #22ff66; color: #000; }
 .desk[data-design="rain"] .mu-ly p, .desk[data-design="rain"] .mu-title { font-weight: 400; }
+.desk[data-design="rain"] .desk-panel[data-p='agenda'] { --dk-body: 18px; --dk-small: 16px; --dk-label: 15px; }

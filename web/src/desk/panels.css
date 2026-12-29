@@ -27,6 +27,7 @@
 .pr-v { text-align: right; color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 .lvs { display: grid; gap: 0; align-content: start; overflow: hidden; }
+.desk:not([data-cards]) .lvs { margin-top: -6px; }
 .lv { display: grid; grid-template-columns: 30px minmax(54px, 92px) minmax(0, 1fr) 30px; align-items: center; gap: 8px; height: 38px; font-size: var(--dk-small); }
 .lv button { display: grid; place-items: center; width: 30px; height: 36px; color: var(--text-2); opacity: 1; }
 .lv-n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -87,8 +88,15 @@
 .fo-r { position: relative; height: 4px; margin: 3px 0; border-radius: 2px; background: var(--bg-3); }
 .fo-r u { position: absolute; top: 0; bottom: 0; border-radius: 2px; background: var(--graph); }
 
-.wc { display: grid; gap: 6px; align-content: start; overflow: hidden; }
-.wc-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: var(--dk-body); line-height: 1.25; min-height: 34px; }
+.sn-b { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.sn.desk-sec { gap: 8px; }
+.sn .desk-head { padding-bottom: 8px; }
+.sn .pn-btn { padding: 8px 4px; }
+.sn .lv { height: 34px; }
+.sn .lv :is(button, input) { height: 32px; }
+.wc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; align-content: start; overflow: hidden; }
+.wc-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: var(--dk-body); line-height: 1.25; height: 31px; }
+.wc-row > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .wc-row small { margin-left: 8px; font-size: 12px; color: var(--text-3); }
 .wc-row b { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--strong); }
 .cd { display: grid; grid-template-columns: repeat(auto-fill, minmax(106px, 1fr)); gap: 12px; align-content: start; overflow: hidden; }
@@ -136,7 +144,7 @@
 .desk[data-still] .desk-dot { animation: none !important; }
 @keyframes jb-pulse { to { opacity: .25; } }
 .st { grid-template-rows: auto minmax(0, 1fr); }
-.st-b { display: grid; gap: 14px; grid-template-rows: minmax(50px, 1fr) auto; min-height: 0; }
+.st-b { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; grid-template-rows: minmax(50px, 1fr) auto; min-height: 0; }
 .st[data-wide] .st-b { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 28px; }
 .st .pr-v { white-space: nowrap; } .st .pr-row { grid-template-columns: minmax(0, 1fr) minmax(24px, .8fr) 82px; }
 

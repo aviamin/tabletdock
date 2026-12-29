@@ -27,7 +27,7 @@ import { useDesk } from './useDesk';
 import { playPing, unlockPing, useSessionPing } from './ping';
 import { driftOffset, inScreenOff, useWakeLock, WAKE_MS } from './screenCare';
 import { useDeskLayoutShared } from './DeskLayoutProvider';
-import { DeskGrid, useDeskNarrow } from './DeskGrid';
+import { DeskGrid, useDeskNarrow, useDeskScale } from './DeskGrid';
 import { idleLayout } from './layout';
 import { MusicPart } from './music/MusicPart';
 import { MusicScreen } from './music/MusicScreen';
@@ -88,7 +88,7 @@ export function Desk({ onLeave, onChangeApps, editRequest = 0, page = 0, pages =
   // The layout. Edit mode needs the shared layout and a wide screen; on a narrow one requests are ignored.
   const ctl = useDeskLayoutShared();
   const layout = ctl?.layout ?? FALLBACK;
-  const narrow = useDeskNarrow();
+  const narrow = useDeskNarrow(), scale = useDeskScale(narrow);
   const canEdit = !!ctl && !narrow;
   const [editOn, setEditOn] = useState(editRequest > 0);
   const seenRequest = useRef(editRequest);
@@ -314,7 +314,7 @@ export function Desk({ onLeave, onChangeApps, editRequest = 0, page = 0, pages =
       case 'news': return <NewsPart now={now} />;
       case 'jobs': return <JobsPart />;
       case 'screentime': return <ScreenTimePart box={box} />;
-      case 'world': return <WorldPart now={now} />;
+      case 'world': return <WorldPart box={box} now={now} />;
       case 'countdown': return <CountdownPart box={box} now={now} />;
       case 'habits': return <HabitsPart box={box} now={now} />;
       case 'sounds': return <SoundsPart />;
@@ -338,9 +338,9 @@ export function Desk({ onLeave, onChangeApps, editRequest = 0, page = 0, pages =
       <div className="desk-view" inert={off} style={{ transform: `translate(${dx}px, ${dy}px)` }} data-dim={dim ? '' : undefined} data-still={reduce ? '' : undefined}>
         {showMusic ? <MusicScreen onBack={toDesk} /> : (
           <OpenMusicContext.Provider value={openMusic}>
-            <div key={page} className="desk-page" data-dir={dir.current || undefined}>
+            <div key={page} className="desk-page" data-dir={dir.current || undefined} style={scale < 1 ? { zoom: scale } : undefined}>
             <DeskGrid
-              inset={inset} onSwipe={pages > 1 ? go : undefined}
+              inset={inset} scale={scale} onSwipe={pages > 1 ? go : undefined}
               layout={drawn} narrow={narrow} editing={editing} panel={panel} corner={corner}
               onLongPress={canEdit ? () => setEditOn(true) : undefined}
               onMove={(id, b, m) => ctl?.move(id, b, m)}

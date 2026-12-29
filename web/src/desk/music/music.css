@@ -177,8 +177,14 @@ button.mu-srow:hover { background: var(--bg-2); }
 .mp[data-side="right"] { grid-template-columns: minmax(420px, 5fr) minmax(0, 7fr); gap: 32px; }
 .mp[data-side="under"] { grid-template-rows: auto minmax(0, 1fr); }
 .mp-player { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 20px; align-items: center; min-width: 0; min-height: 0; }
-.mp-player .mu-cover { height: 100%; max-height: 168px; width: auto; aspect-ratio: 1; min-width: 0; min-height: 0; align-self: center; border-radius: 10px; box-shadow: 0 14px 40px rgba(0, 0, 0, .5); }
-.mp[data-side="under"] .mp-player .mu-cover { height: 96px; }
+.mp-player .mu-cover { height: var(--cv, 25vw); max-height: 168px; width: auto; aspect-ratio: 1; min-width: 0; min-height: 0; align-self: center; border-radius: 10px; box-shadow: 0 14px 40px rgba(0, 0, 0, .5); }
+/* A short panel: smaller buttons, so the title and the keys both fit whole. */
+.mp-player[data-short] .mp-main { gap: 2px; }
+.mp-player[data-short] .mp-title { font-size: 19px; }
+.mp-player[data-short] .mp-bar { margin: 3px 0 0; }
+.mp-player[data-short] .mp-keys .mu-ib { width: 42px; height: 42px; }
+.mp-player[data-bare] { grid-template-columns: minmax(0, 1fr); }
+.mp-player[data-bare] .mu-cover { display: none; }
 .mp-main { display: grid; gap: 4px; min-width: 0; align-content: center; }
 .mp-title { font: 800 22px/1.15 var(--f-body); color: var(--strong); letter-spacing: -.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mp-artist { font: 600 15px/1.2 var(--f-body); color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -193,3 +199,6 @@ button.mu-srow:hover { background: var(--bg-2); }
 .mp-next { font: 600 16px/1.25 var(--f-body); color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mp-idle { align-content: center; }
 .mp-idle > p { text-align: center; }
+.desk[data-stack] .mp-player .mu-cover { height: 22vw; }
+.desk[data-stack] .mp-keys { gap: 2px; }
+.desk[data-stack] .mp-keys .mu-ib:not(.mu-pp) { width: 42px; }

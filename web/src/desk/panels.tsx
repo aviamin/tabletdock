@@ -144,7 +144,7 @@ export function VolumePart({ box }: { box: Box | null }) {
   return (
     <section className="desk-sec">
       <Head title="Sound and screen">{pc.mic !== null && <button type="button" className="pn-chip" aria-pressed={!pc.mic} onClick={() => sendPc({ cmd: 'mic', on: !pc.mic })}><Icon name={pc.mic ? 'micOff' : 'mic'} size={15} />{pc.mic ? 'Mic off' : 'Mic on'}</button>}</Head>
-      <div className="lvs">{rows.slice(0, box ? Math.max(1, Math.floor((box.h - 40) / 38)) : 10)}</div>
+      <div className="lvs">{rows.slice(0, box ? Math.max(1, Math.floor((box.h - 52) / 38)) : 10)}</div>
     </section>
   );
 }
@@ -194,8 +194,8 @@ export function FocusPart({ box }: { box: Box | null }) {
   const f = x?.focus, now = useTick(!!f?.running);
   if (!f) return null;
   const left = f.endsAt ? f.endsAt - now : f.leftMs, whole = (f.mode === 'focus' ? f.focusMin : f.breakMin) * 60_000;
-  const h = box?.h ?? 300, w = box?.w ?? 340, side = Math.min(220, h - (w > h * 1.5 ? 6 : 64), w - 10);
-  const C = 2 * Math.PI * 46, wide = w > h * 1.5;
+  const h = box?.h ?? 300, w = box?.w ?? 340, wide = w > h * 1.5, chips = !f.running && h > 200, side = Math.max(60, Math.min(220, h - (w > h * 1.5 ? 6 : chips ? 104 : 60), w - 10));
+  const C = 2 * Math.PI * 46;
   return (
     <section className="fc" data-wide={wide ? '' : undefined} data-mode={f.mode}>
       <svg viewBox="0 0 100 100" style={{ width: side, height: side }} role="img" aria-label={`${mmss(left)} left`}>
@@ -209,7 +209,7 @@ export function FocusPart({ box }: { box: Box | null }) {
           <button type="button" className="pn-btn" data-main="" onClick={() => quiet(push(api.focus({ do: f.running ? 'pause' : 'start' })))}>{f.running ? 'Pause' : 'Start'}</button>
           {(f.running || left < whole || f.mode === 'break') && <button type="button" className="pn-btn" onClick={() => quiet(push(api.focus({ do: 'reset' })))}>Reset</button>}
         </div>
-        {!f.running && h > 130 && (
+        {(chips || (wide && !f.running && h > 110)) && (
           <div className="pn-row">{([[15, 3], [25, 5], [50, 10]] as const).map(([a, b]) => <button key={a} type="button" className="pn-chip" aria-pressed={f.focusMin === a} onClick={() => quiet(push(api.focus({ do: 'set', focusMin: a, breakMin: b })))}>{a} min</button>)}</div>
         )}
         {wide && h > 190 && <><Bars values={f.week} labels={weekLabels()} now={6} /><span className="desk-sub">{`${plural(f.doneToday, 'round')} today, ${duration(f.week.reduce((a, b) => a + b, 0) * 60_000)} this week`}</span></>}
@@ -221,9 +221,9 @@ export function FocusPart({ box }: { box: Box | null }) {
 export function SoundsPart() {
   const [on, setOn] = useState<SoundId[]>(playing), [level, setLevel] = useState(50);
   return (
-    <section className="desk-sec">
-      <Head title="Background sounds"><span className="desk-k">On this screen</span></Head>
-      <div className="pn-row">{SOUNDS.map(([id, label]) => <button key={id} type="button" className="pn-btn" aria-pressed={on.includes(id)} onClick={() => { toggleSound(id, level / 100); setOn(playing()); }}>{label}</button>)}</div>
+    <section className="desk-sec sn">
+      <Head title="Background sounds" />
+      <div className="sn-b">{SOUNDS.map(([id, label]) => <button key={id} type="button" className="pn-btn" aria-pressed={on.includes(id)} onClick={() => { toggleSound(id, level / 100); setOn(playing()); }}>{label}</button>)}</div>
       <Level label="Level" icon="speaker" value={level} onSet={(v) => { setLevel(v); setSoundLevel(v / 100); }} />
     </section>
   );
@@ -324,17 +324,20 @@ export function ForecastPart({ w, box, now }: { w: WeatherDTO | null; box: Box |
   );
 }
 
-export function WorldPart({ now }: { now: Date }) {
+/** Browsers still use some old names. */
+const CITY: Record<string, string> = { Calcutta: 'Kolkata', Saigon: 'Ho Chi Minh City', Katmandu: 'Kathmandu', Rangoon: 'Yangon', Dacca: 'Dhaka', Kiev: 'Kyiv', Godthab: 'Nuuk' };
+
+export function WorldPart({ box, now }: { box: Box | null; now: Date }) {
   const zones = useExtras()?.zones ?? [];
   const [edit, setEdit] = useState(false);
   const save = (z: string[]) => quiet(push(api.putLists({ zones: z })));
-  const place = (z: string) => z.split('/').pop()!.replace(/_/g, ' ');
+  const place = (z: string) => { const n = z.split('/').pop()!.replace(/_/g, ' '); return CITY[n] ?? n; };
   const all: string[] = edit || !zones.length ? Intl.supportedValuesOf?.('timeZone') ?? [] : [];
   return (
     <section className="desk-sec">
       <Head title="World clock">{zones.length > 0 && <Link onTap={() => setEdit(e => !e)}>{edit ? 'Done' : 'Edit'}</Link>}</Head>
       <div className="wc">
-        {zones.map((z) => {
+        {zones.slice(0, box && !edit ? Math.max(1, Math.floor((box.h - 38) / 31)) : 6).map((z) => {
           const there = new Date(now.toLocaleString('en-US', { timeZone: z })), diff = Math.round((there.getTime() - new Date(now.toLocaleString('en-US')).getTime()) / 900_000) / 4;
           return <div key={z} className="wc-row"><span>{place(z)}<small>{diff === 0 ? 'Same time' : `${diff > 0 ? '+' : ''}${diff} h`}</small></span>{edit ? <button type="button" aria-label={`Remove ${place(z)}`} onClick={() => save(zones.filter(q => q !== z))}><Icon name="close" size={18} /></button> : <b>{fullTime(there)}</b>}</div>;
         })}
@@ -379,7 +382,7 @@ export function HabitsPart({ box, now }: { box: Box | null; now: Date }) {
     <section className="desk-sec">
       <Head title="Habits">{list.length > 0 && <Link onTap={() => setEdit(e => !e)}>{edit ? 'Done' : 'Edit'}</Link>}</Head>
       <div className="hb">
-        {list.slice(0, box ? Math.max(1, Math.floor((box.h - (edit ? 86 : 36)) / 38)) : 8).map((h) => {
+        {list.slice(0, box ? Math.max(1, Math.floor((box.h - (edit ? 92 : 44)) / 38)) : 8).map((h) => {
           const done = h.days.includes(today);
           return (
             <div key={h.id} className="hb-row">
@@ -511,7 +514,7 @@ export function ScreenTimePart({ box }: { box: Box | null }) {
   const [week, setWeek] = useState(false);
   if (!s) return null;
   if (!s.on) return <section className="desk-sec"><Head title="Screen time" /><Empty>See which apps your day goes to. Turn it on in Settings on your PC. It stays on your PC, and only app names are kept.</Empty></section>;
-  const total = s.apps.reduce((a, b) => a + b.min, 0), top = s.apps[0]?.min ?? 1, h = new Date().getHours(), wide = !box || box.w > 460;
+  const total = s.apps.reduce((a, b) => a + b.min, 0), top = s.apps[0]?.min ?? 1, h = new Date().getHours(), wide = !!box && box.w > 460;
   return (
     <section className="desk-sec st" data-wide={wide ? '' : undefined}>
       <Head title={`Screen time, ${duration((week ? s.week.reduce((a, b) => a + b, 0) : total) * 60_000)} ${week ? 'this week' : 'today'}`}><Link onTap={() => setWeek(w => !w)}>{week ? 'Today' : 'Week'}</Link></Head>

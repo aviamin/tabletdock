@@ -5,7 +5,7 @@
   --f-body: 'Pixelify Sans Variable', monospace; --f-display: 'Press Start 2P', monospace;
   --card-line: #4a3a6b; --card-r: 0; --card-sh: 0 0 0 3px #0a0710; --accent: #ffcc4d; --graph: #3fa7e8; --graph-2: #e8433f; --dk-body: 18px; --dk-small: 15px;
 }
-.desk[data-design="rpg"] .desk-clock { font-weight: 400; letter-spacing: -.08em; line-height: 1.1; text-shadow: .06em .06em 0 #4a3a6b; }
+.desk[data-design="rpg"] .desk-clock { font-weight: 400; letter-spacing: -.08em; line-height: .98; text-shadow: .06em .06em 0 #4a3a6b; }
 .desk[data-design="rpg"] .desk-k { font-size: 14px; }
 .desk[data-design="rpg"] .desk-head .desk-k:first-child, .desk[data-design="rpg"] .desk-uh .desk-k:first-child { font: 400 11px/1.5 var(--f-display); color: #ffcc4d; text-transform: uppercase; }
 .desk[data-design="rpg"] .desk-v { font-weight: 500; }

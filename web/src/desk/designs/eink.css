@@ -6,7 +6,7 @@
 }
 .desk[data-design="eink"] *, .desk[data-design="eink"] *::before, .desk[data-design="eink"] *::after { transition: none !important; animation: none !important; }
 .desk[data-design="eink"] .desk-clock { font-weight: 500; }
-.desk[data-design="eink"] .desk-bar { height: 8px; background: none; border: 1.5px solid #000; }
+.desk[data-design="eink"] .desk-bar { height: 6px; background: none; border: 1.5px solid #000; }
 .desk[data-design="eink"] .desk-bar i { background: #000; }
 .desk[data-design="eink"] .desk-sess[data-s='approve'] .desk-nm { text-decoration: underline; text-decoration-thickness: 3px; }
 .desk[data-design="eink"] .mu-cover { box-shadow: none; border: 1.5px solid #000; border-radius: 0; }

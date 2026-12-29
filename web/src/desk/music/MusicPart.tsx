@@ -88,12 +88,16 @@ export function MusicPart({ box, prefs, onOpen, apps, onLaunch, offline = false,
   let next = cur + 1 < lines.length ? lines[cur + 1]?.text : (cur < 0 ? lines[0]?.text : undefined);
   if (lyrics?.kind === 'plain') { now = lyrics.lines[0]?.text; next = lyrics.lines[1]?.text; } // no timing: the first lines, static
 
+  // The cover gives way first: the title and the four buttons need about 232 px beside it.
+  const playerW = box ? (scroll && wide ? Math.max(420, ((box.w - 32) * 5) / 12) : box.w) : 0;
+  const cover = box ? Math.floor(Math.min(scroll && !wide ? 96 : 168, box.h, playerW - 20 - 232)) : null;
+
   const tap = (e: MouseEvent<HTMLDivElement>) => {
     if ((e.target as Element).closest('button, .mp-lines, .mu-lywrap')) return;
     open();
   };
   const player = (
-    <div className="mp-player">
+    <div className="mp-player" data-short={box && box.h < 132 ? '' : undefined} style={cover === null ? undefined : { ['--cv' as string]: `${cover}px` }} data-bare={cover !== null && cover < 48 ? '' : undefined}>
       <Cover art={music.track.art} keep={trackKey(music.track)} />
       <div className="mp-main">
         <p className="mp-title">{music.track.title}</p>

@@ -1,4 +1,4 @@
-import type { AgendaDTO, EventDTO, GithubDTO, NewsDTO } from '../shared';
+import { dayKey, type AgendaDTO, type EventDTO, type GithubDTO, type NewsDTO } from '../shared';
 
 /** Calendar links (iCalendar), news feeds (RSS and Atom) and GitHub's public contribution graph. No account or key for any. */
 
@@ -138,10 +138,12 @@ export function parseFeed(xml: string): NewsDTO['items'] {
 
 // ---- GitHub
 
-export async function fetchGithub(user: string, fetchFn: typeof fetch): Promise<GithubDTO> {
+export async function fetchGithub(user: string, fetchFn: typeof fetch, today = dayKey(new Date())): Promise<GithubDTO> {
   const html = await getText(`https://github.com/users/${encodeURIComponent(user)}/contributions`, fetchFn);
   const days = [...(html ?? '').matchAll(/<td[^>]*\bdata-date="(\d{4}-\d\d-\d\d)"[^>]*>/g)]
-    .map(m => ({ date: m[1]!, level: Math.min(4, Number(/data-level="(\d)"/.exec(m[0])?.[1] ?? 0)) })).sort((a, b) => a.date.localeCompare(b.date)).slice(-371);
+    .map(m => ({ date: m[1]!, level: Math.min(4, Number(/data-level="(\d)"/.exec(m[0])?.[1] ?? 0)) }))
+    // GitHub's day starts at midnight UTC, so its last square can be tomorrow here, which would end every streak.
+    .filter(d => d.date <= today).sort((a, b) => a.date.localeCompare(b.date)).slice(-371);
   const total = /([\d,]+)\s+contributions?\s+in the last year/i.exec(html ?? '')?.[1];
   return { user, error: !days.length, total: total ? Number(total.replace(/,/g, '')) : null, days };
 }

@@ -5,6 +5,8 @@ import { alertsFor, pageForApp } from '../web/src/desk/alerts';
 import { binaryRows, timeInWords } from '../web/src/desk/ClockFace';
 import { DESIGN_GROUPS, DESIGN_INFO, DESK_DESIGNS } from '../web/src/desk/designs';
 import { buckets, ceiling, series } from '../web/src/desk/Graph';
+import { deskScale } from '../web/src/desk/DeskGrid';
+import { statsGrid } from '../web/src/desk/parts';
 import { isNight, lookCode, palette, readable, readLook, type Look } from '../web/src/desk/look';
 import { duration, moonPhase } from '../web/src/desk/panels';
 
@@ -93,5 +95,18 @@ describe('pages, warnings and words', () => {
     expect([30_000, 45 * 60_000, 60 * 60_000, 135 * 60_000, 3 * 86_400_000].map(duration)).toEqual(['1 min', '45 min', '1 h', '2 h 15 min', '3 days']);
     expect(moonPhase(new Date('2026-08-12T17:37Z'))).toBe('New moon');
     expect(moonPhase(new Date('2026-08-28T04:18Z'))).toBe('Full moon');
+  });
+});
+
+describe('fitting the screen', () => {
+  it('spreads the stats in even rows, and never more rows than fit', () => {
+    const box = (w: number, h: number) => ({ l: 0, t: 0, w, h });
+    expect(statsGrid(7, null)).toEqual({ cols: 0, short: false });
+    expect(statsGrid(7, box(1200, 78))).toMatchObject({ cols: 7 });
+    expect(statsGrid(7, box(700, 165))).toEqual({ cols: 4, short: true });
+    expect(statsGrid(7, box(400, 60))).toMatchObject({ cols: 7 }); // one row is all there is
+  });
+  it('draws the desk smaller on a short screen, within reason', () => {
+    expect([deskScale(800), deskScale(740), deskScale(600), deskScale(300)]).toEqual([1, 1, 0.811, 0.7]);
   });
 });

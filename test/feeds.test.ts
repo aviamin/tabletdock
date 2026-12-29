@@ -57,7 +57,8 @@ describe('news and GitHub', () => {
   });
   it('reads the public contribution graph', async () => {
     const html = '<h2>1,234 contributions\n in the last year</h2><td data-date="2026-06-02" data-level="3"></td><td data-level="1" data-date="2026-06-01"></td>';
-    expect(await fetchGithub('a', async () => new Response(html))).toEqual({ user: 'a', error: false, total: 1234, days: [{ date: '2026-06-01', level: 1 }, { date: '2026-06-02', level: 3 }] });
+    expect(await fetchGithub('a', async () => new Response(html), '2026-06-02')).toEqual({ user: 'a', error: false, total: 1234, days: [{ date: '2026-06-01', level: 1 }, { date: '2026-06-02', level: 3 }] });
+    expect((await fetchGithub('a', async () => new Response(html), '2026-06-01')).days).toHaveLength(1); // tomorrow's empty square is left out
     expect((await fetchGithub('a', async () => new Response('', { status: 404 }))).error).toBe(true);
   });
 });
