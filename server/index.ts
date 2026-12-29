@@ -40,7 +40,7 @@ export async function start({ pkg, home, port, demo, open }: StartOptions): Prom
     // Started twice: show the one that is already running.
     const mine = err.code === 'EADDRINUSE' && await fetch(`http://127.0.0.1:${port}/api/me`, { signal: AbortSignal.timeout(2000) }).then(r => r.json()).then(m => (m as { ok?: unknown })?.ok === true, () => false);
     if (mine) { console.log(`TabletDock is already running at http://localhost:${port}`); if (open) openBrowser(`http://localhost:${port}/#connect`); setTimeout(() => process.exit(0), 300); return new Promise<void>(() => {}); }
-    console.error(err.code === 'EADDRINUSE' ? `Port ${port} is already in use. Is TabletDock already running? If not, try: tabletdock --port ${port + 1}` : `Could not start: ${err.message}`);
+    console.error(err.code === 'EADDRINUSE' ? `Port ${port} is already in use. Is TabletDock already running? If not, try: npm start -- --port ${port + 1}` : `Could not start: ${err.message}`);
     process.exit(1);
   });
 

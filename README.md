@@ -1,119 +1,137 @@
-# TabletDock
+<p align="center"><img src="web/public/icon-192.png" width="76" alt="TabletDock icon"></p>
 
-**Turn an old tablet into a smart desk display for your PC.** Live graphs, Spotify with lyrics, volume sliders, shortcut buttons, your calendar, a focus timer, a photo frame and more, in 43 themes, on the tablet that's been sitting in a drawer.
+<h1 align="center">TabletDock</h1>
 
-![TabletDock on a tablet: clock, PC stats, live graphs, running apps, volume sliders and an app dock](docs/desk.png)
+<p align="center"><b>Turn an old tablet into a desk display for your Windows PC.</b><br>
+Live PC graphs, Spotify with lyrics, volume and shortcut buttons, your calendar, a focus timer and photos.<br>
+Nothing to install on the tablet. No account. No cloud.</p>
 
-No account, no cloud, no app to install on the tablet. If it has a modern browser, it works.
+<p align="center">
+  <a href="#quick-start"><b>Quick start</b></a> ·
+  <a href="docs/GUIDE.md"><b>Everything it does</b></a> ·
+  <a href="docs/SETUP.md"><b>Setup help</b></a> ·
+  <a href="docs/HOW-IT-WORKS.md"><b>How it works</b></a>
+</p>
 
-## Start
+<p align="center">
+  <a href="https://github.com/aviamin/tabletdock/actions/workflows/test.yml"><img src="https://github.com/aviamin/tabletdock/actions/workflows/test.yml/badge.svg" alt="Test status"></a>
+  <img src="https://img.shields.io/badge/PC-Windows%2010%20%2F%2011-2b6cb0" alt="For Windows 10 and 11">
+  <img src="https://img.shields.io/badge/tablet-Chrome%20111%2B%20or%20Safari%2016.4%2B-2f855a" alt="Tablet: Chrome 111 or Safari 16.4, or newer">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-555" alt="MIT license"></a>
+</p>
 
-On Windows: download this repo as a ZIP (the green Code button), unzip it, and double-click **Start TabletDock**. If Node.js is missing, it installs that first.
+<p align="center"><img src="docs/hero.jpg" width="900" alt="A tablet on a desk showing the time, weather, calendar and to-dos, next to a monitor and keyboard"><br>
+<sub>The desk is a 3D render. The tablet's screen is the real app, with demo data.</sub></p>
 
-Or with [Node.js](https://nodejs.org) 22.13 or newer:
+## See it move
 
-```sh
-git clone https://github.com/aviamin/tabletdock.git
-cd tabletdock
-npm install
-npm start
+<!--
+  LAUNCH VIDEO GOES HERE.
+  Best way: edit this file on github.com and drag the .mp4 onto the line below. GitHub uploads it and shows a player.
+  Then delete the placeholder picture under it.
+-->
+
+<p align="center"><img src="docs/video.jpg" width="780" alt="The launch video is coming soon"></p>
+
+## Quick start
+
+You need a Windows 10 or 11 PC, a tablet with a fairly recent browser, and both on the same Wi-Fi.
+
+**1. Install it on the PC.** Paste this into PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/aviamin/tabletdock/main/setup.ps1 | iex
 ```
 
-A QR code opens. Scan it with the tablet, on the same Wi-Fi, and you're done. To have it start with Windows, flip the switch in Settings on your PC.
+It needs no administrator rights for TabletDock itself, adds a desktop shortcut, and starts it. If Node.js is missing, it installs that too, and Windows may ask you to allow it. Run the same line again to update. You can [read the script first](setup.ps1).
 
-Just looking? `npm run demo` runs it with made-up data and touches nothing on your PC.
+**2. Scan the QR code** that opens on your PC, with the tablet's camera.
 
-## What it shows
+**3. That's it.** Tap the clock to pick a theme and a layout. In the browser menu, choose **Add to Home screen** so it opens full screen.
+
+<details>
+<summary><b>Rather not use PowerShell?</b></summary>
+
+- **Download it:** click the green **Code** button, then **Download ZIP**. Right-click the ZIP and choose **Extract All**, then double-click **Start TabletDock** in the new folder. Windows may warn you because the file came from the internet; choose **More info**, then **Run anyway**.
+- **With Git and [Node.js](https://nodejs.org) 22.13 or newer:**
+
+  ```sh
+  git clone https://github.com/aviamin/tabletdock.git
+  cd tabletdock
+  npm install
+  npm start
+  ```
+
+</details>
+
+**Just looking?** `npm run demo` in the TabletDock folder runs it with made-up data and doesn't read or change anything on your PC.
+
+**Page won't load on the tablet?** Set your Wi-Fi to **Private** in Windows network settings, then allow Node.js through the firewall. [More fixes](docs/SETUP.md#fix-a-problem)
+
+## What you can do with it
 
 | | |
 |---|---|
-| **Music** | What Spotify is playing, with cover, controls and synced lyrics. Works with the normal Spotify desktop app, free or Premium. |
-| **Your PC** | Half an hour of live graphs for CPU, memory, GPU, network, disk, temperature and ping. What's using it most. A banner when it runs hot or low on something. |
-| **Controls** | Volume for the PC and for each app, screen brightness, mic mute. Buttons you make yourself: open a site, press a shortcut, type a line, lock the PC. |
-| **Apps** | Tap to open any app from your Start menu on the PC. |
-| **Your day** | Next events from any calendar link, month view, hourly and 6-day forecast, to-dos, notes, countdowns, habits, world clock, headlines. |
-| **Focus** | A focus timer shared by every screen, rain and noise made on the tablet, and screen time per app if you turn it on. |
-| **Photos** | A photo frame. Add pictures straight from your phone; they stay on your PC. |
-| **Coding** | Claude Code sessions and usage, your GitHub graph, and any slow command you're waiting for. |
+| **See your PC** | Half an hour of live graphs for CPU, memory, GPU, network, disk and ping. What is using it most. A banner when it runs low on something. |
+| **Control your PC** | Volume for the PC and for each app, screen brightness, mic mute, and your own buttons: open a site, press a shortcut, type a line, lock the PC. |
+| **Play music** | What Spotify is playing, with its cover, controls and synced lyrics. Works with the desktop app, free or Premium. |
+| **Open apps** | Tap any app from your Start menu and it opens on the PC. |
+| **Plan your day** | Next events from a calendar link, a month view, the forecast, to-dos, notes, countdowns, habits, world clock and headlines. |
+| **Focus** | A focus timer shared by every screen, plus rain, waves and noise. |
+| **Show photos** | A photo frame. Add pictures from your phone; they stay on your PC. |
+| **Keep an eye on work** | Your GitHub graph, slow commands you're waiting for, and Claude Code sessions. |
 
-Swipe between up to six pages. Hold a finger on any panel to move or resize it. Tap the clock for settings.
+There are 26 panels and 15 ready-made layouts. Swipe between up to six pages, and hold a finger on any panel to move or resize it. **[See everything it does](docs/GUIDE.md)**
 
-## 43 themes, 15 layouts
+| Everyday | PC monitor |
+|---|---|
+| ![Clock, weather, to-dos, PC stats, music with lyrics and apps](docs/everyday.png) | ![Live graphs, the apps using the PC, sliders and an app dock](docs/pc-monitor.png) |
+| **Control deck** | **Planner** |
+| ![Volume sliders for each app, and a grid of shortcut buttons](docs/control-deck.png) | ![Month, next events, forecast, countdowns, to-dos and notes](docs/planner.png) |
+| **Study** | **Builder** |
+| ![Focus timer, events, background sounds and habits](docs/study.png) | ![GitHub graph, Claude Code sessions, jobs and live graphs](docs/builder.png) |
 
-![Nine of the themes: Synthwave, Nightfall, Brutalist, Market, Bento, Hi-Fi, RPG, Chrono and Turntable](docs/themes.png)
+<p align="center"><sub>Screenshots use demo data.</sub></p>
 
-They aren't just recolors: Market draws your CPU as candlesticks, Turntable spins the album as a record, Hi-Fi turns your stats into knobs, and Chrono is a watch.
+## 43 themes that aren't just recolors
 
-- **Colors from the album.** Bars, graphs and glows take the cover's colors while music plays.
-- **Real weather behind your desk.** It rains on the tablet when it rains outside.
+![Six of the themes: Synthwave, Market, Hi-Fi, Turntable, RPG and Swiss](docs/themes.png)
+
+Market draws your CPU as candlesticks. Turntable spins the album as a record. Hi-Fi turns your stats into knobs, and Chrono is a watch.
+
+- **Colors from the album.** Bars, graphs and glows can take the cover's colors while music plays.
+- **Your weather behind the desk.** When it rains outside, it can rain on the tablet.
+- **Pages that follow you.** Pick the apps for each page, so opening your photo editor brings up your buttons for it.
 - **Day and night themes** that switch at your city's sunset.
-- **Clocks** with digits, hands, flip cards, a day ring, plain words ("quarter past eight") or binary.
-- **Share codes.** Copy a short code and a friend gets your look and page layout.
-- **Pages that follow you.** Pick the apps that bring a page up, so opening Photoshop can bring up your buttons and opening a game your graphs.
-
-Each tablet keeps its own look, so the one by your bed can be dim and amber while the one on your desk shows everything.
-
-## Send things to the tablet
-
-```sh
-node bin/tabletdock.mjs run npm test        # shows it running, then a banner: Done or Failed
-node bin/tabletdock.mjs say "Dinner's ready"
-```
-
-![The full-screen music view with lyrics](docs/music.png)
-
-## Optional extras
-
-**Claude Code sessions and usage**
-
-```sh
-npm run claude
-```
-
-This adds a few hooks to `~/.claude/settings.json`, after backing it up. To undo it: `npm run claude -- --remove`. Then turn on the Claude panels in Settings.
-
-**Spotify queue and playlists**
-
-Install [Spicetify](https://spicetify.app), then run `npm run spotify`. Everything else about music works without it.
-
-**CPU temperature**
-
-Windows doesn't share it with normal apps. Run [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor) and turn on Options, Remote Web Server, Run. It shows up within 30 seconds.
+- **A look for every tablet.** The one by your bed can be dim and amber. Share a look with a short code.
 
 ## Is it safe?
 
-TabletDock can open apps on your PC, so it is careful about who gets in.
+It can open apps on your PC, so it's careful about who gets in.
 
-- A tablet must be paired with a one-time code that only your PC can show. It runs out after 10 minutes.
-- Tablets can only open apps from your Start menu, or ones you add to `~/.tabletdock/data/desk-apps.json`. They can never send a command to run.
-- Tablets can press your buttons but can't see or change what they do. Buttons, calendar links and your own news feeds are set on the PC only.
-- It knows the name of the app in front, never window titles or what you type. Screen time is off until you turn it on, and never leaves the PC.
-- Other websites can't reach it, even from a paired tablet's browser.
-- You can remove a tablet at any time from the PC.
+- A tablet pairs with a one-time code that only your PC shows, and you can remove a tablet at any time.
+- Tablets can press your buttons, but can't see or change what they do. They can never send a command to run.
+- It never reads window titles or what you type.
+- Everything stays on your PC and tablet. Only a few lookups, such as lyrics and weather, go online.
 
-It uses plain `http` on your home network, so use it on Wi-Fi you trust and don't open its port to the internet.
+It uses plain `http` on your home network, so use it on Wi-Fi you trust and never open its port to the internet. The [security page](SECURITY.md) has the details, including exactly what leaves your PC.
 
-What leaves your PC: the song's artist, title, album and length go to [LRCLIB](https://lrclib.net) for lyrics, and your city goes to [Open-Meteo](https://open-meteo.com) if you set one. It pings `1.1.1.1` for the ping graph. If you turn them on, it also fetches your calendar link, your news source, and your public GitHub page.
+## Good to know
 
-## If something's wrong
+- **Windows first.** On macOS and Linux only the basics work, and they're untested.
+- **Very old tablets may not work.** It needs about Chrome 111 or Safari 16.4.
+- **The tablet falls asleep?** Set its screen timeout to never, or to the longest it has. Browsers don't let a page like this keep the screen on.
+- **CPU temperature** needs a free helper program. [How to turn it on](docs/SETUP.md#cpu-temperature)
 
-| Problem | Try this |
+## More
+
+| | |
 |---|---|
-| The tablet can't load the page | Check both are on the same Wi-Fi. Then allow Node.js on private networks in Windows Firewall. Guest Wi-Fi often blocks this. |
-| The tablet goes to sleep | Set its screen timeout to never, or the longest it has. Browsers only let a page keep the screen on over `https`. |
-| Spotify doesn't show | Use the desktop app, not the web player. |
-| Port already in use | `npm start -- --port 9000` |
-| Something else | Look in `~/.tabletdock/data/helper.log`. |
+| [Setup help](docs/SETUP.md) | Start with Windows, updates, optional extras, fixing problems, uninstalling |
+| [Guide](docs/GUIDE.md) | Every panel, layout, theme and command |
+| [How it works](docs/HOW-IT-WORKS.md) | The parts, how they talk, and the harder problems |
+| [Security](SECURITY.md) | Who can do what, and what leaves your PC |
+| [Contributing](CONTRIBUTING.md) | Run it from source, test it, add a theme or a panel |
+| [Changelog](CHANGELOG.md) · [Credits](CREDITS.md) | What changed, and the work this builds on |
 
-## Limits
-
-- Opening apps, Spotify, graphs beyond CPU and memory, volume and buttons need Windows. On macOS and Linux only the basics work, and they're untested.
-- Very old tablets may not work: it needs roughly Chrome 111 or Safari 16.4.
-
-## Development
-
-`npm test` runs the tests, `npm run check` checks types, `npm run build` rebuilds, and `npm run build:demo` makes the demo website in `dist/demo`. Everything it saves is in `~/.tabletdock`.
-
-TabletDock grew out of the desk mode in [ARIA](https://github.com/aviamin/aria-assistant).
-
-MIT licensed. Not affiliated with Spotify or Anthropic.
+MIT licensed. Not affiliated with Spotify, Anthropic, GitHub or Microsoft.

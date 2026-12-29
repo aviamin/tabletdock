@@ -68,7 +68,7 @@ export function Connect({ onClose }: { onClose(): void }) {
         </ol>
         {pair?.url && <p className="sub">No camera? Open <b>{pair.url}</b> and type <b className="code">{pair.code}</b></p>}
         {pair && pair.others.length > 0 && <p className="sub">Doesn't load? Try {pair.others.join(' or ')}</p>}
-        <p className="sub">If it still doesn't load, Windows Firewall may be blocking Node.js on private networks.</p>
+        <p className="sub">If it still doesn't load, set this Wi-Fi to Private in Windows network settings, and allow Node.js through Windows Firewall.</p>
         {screens.length > 0 && (
           <>
             <h2>Connected screens</h2>

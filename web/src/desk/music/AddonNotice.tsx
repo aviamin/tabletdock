@@ -10,7 +10,7 @@ import { api } from '../../lib/api';
 
 export const ADDON_LIMITED = 'Spotify updated. Music controls are limited.';
 export const ADDON_FIX_FAILED =
-  "Fix didn't work. On your PC, run spicetify backup apply, then tabletdock spotify.";
+  "Fix didn't work. On your PC, run spicetify backup apply, then npm run spotify in the TabletDock folder.";
 
 export function AddonNotice({ musicAddon, musicFix }: { musicAddon: MusicAddon; musicFix: MusicFixState }) {
   const [asking, setAsking] = useState(false);

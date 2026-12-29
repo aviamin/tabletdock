@@ -21,3 +21,5 @@ Decisions:
 - **Online demo:** `npm run build:demo` writes a static site to `dist/demo` (the real app with a pretend PC in the page, `web/src/demo/main.ts`). A new API route needs an answer there too. Pictures go through `asset()` so it works in a sub-folder.
 - Text contrast is tested for every theme (`test/contrast.test.ts`), and tests run on every push.
 - Not done on purpose: approving Claude Code prompts from the tablet. It needs its own security design first.
+- **Setup:** `setup.ps1` (one PowerShell line, installs or updates in `%LOCALAPPDATA%\TabletDock`), `Start TabletDock.cmd`, and `bin/ready.mjs`, which rebuilds when sources are newer than `dist`. The one-line install and ZIP links work only while the repo is public.
+- **Docs:** README is the front page; details go in `docs/SETUP.md`, `docs/GUIDE.md` and `docs/HOW-IT-WORKS.md`. The launch video replaces `docs/video.jpg` in the README. Only claim what the app really does.

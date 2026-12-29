@@ -503,7 +503,7 @@ export function JobsPart() {
   return (
     <section className="desk-sec">
       <Head title="Jobs"><span className="desk-k">{jobs.length ? plural(jobs.filter(j => j.state === 'running').length, 'running').replace(/s$/, '') : ''}</span></Head>
-      {!jobs.length ? <Empty>On your PC, put tabletdock run before any slow command. It shows here, and you get a banner when it finishes.</Empty> : (
+      {!jobs.length ? <Empty>In the TabletDock folder on your PC, put .\tabletdock run before any slow command. It shows here, and you get a banner when it finishes.</Empty> : (
         <div className="jb">{jobs.map(j => <div key={j.id} className="jb-row" data-s={j.state}><span className="desk-dot" /><span className="desk-nm">{j.label}</span><span className="desk-st">{j.state === 'running' ? mmss(now - j.startedAt) : j.state === 'ok' ? `Done in ${mmss((j.endedAt ?? 0) - j.startedAt)}` : 'Failed'}</span></div>)}</div>
       )}
     </section>

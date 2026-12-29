@@ -8,7 +8,7 @@ const post = async (port, what, body) => {
     return r.ok;
   } catch { return false; }
 };
-const OFF = "TabletDock isn't running on this PC. Start it with: tabletdock";
+const OFF = "TabletDock isn't running on this PC. Start it first: double-click Start TabletDock, or run npm start.";
 
 export async function say(port, words) {
   const text = words.join(' ').trim();

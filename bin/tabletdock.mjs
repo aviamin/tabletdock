@@ -19,6 +19,10 @@ const own = args[0] === 'say' || args[0] === 'run';
 const has = f => !own && args.includes(f);
 const load = f => import(pathToFileURL(path.join(pkg, f)).href);
 
+// The port it last started on, so `say` and `run` find it after --port.
+const portFile = path.join(home, 'port');
+const lastPort = () => { try { return Number(fs.readFileSync(portFile, 'utf8')) || 8916; } catch { return 8916; } };
+
 const HELP = `TabletDock: turn an old tablet into a smart desk display for your PC.
 
   tabletdock                  start it, and show a QR code for your tablet
@@ -31,11 +35,12 @@ const HELP = `TabletDock: turn an old tablet into a smart desk display for your 
   tabletdock claude           show Claude Code sessions and usage (--remove to undo)
   tabletdock spotify          add the Spotify queue and playlists (needs Spicetify)
 
+From the TabletDock folder, type .\\tabletdock in place of tabletdock.
 Settings are kept in ${home}`;
 
 if (has('--help') || has('-h')) console.log(HELP);
 else if (args[0] === 'claude') { if (!(await load('helper/claude-install.mjs')).main(home, { remove: has('--remove') })) process.exitCode = 1; }
-else if (own) process.exitCode = await (await load('helper/tell.mjs'))[args[0]](Number(process.env.TABLETDOCK_PORT) || 8916, args.slice(1));
+else if (own) process.exitCode = await (await load('helper/tell.mjs'))[args[0]](Number(process.env.TABLETDOCK_PORT) || lastPort(), args.slice(1));
 else if (args[0] === 'startup') {
   const on = !has('--remove');
   const ok = await (await load('helper/startup.mjs')).setStartup(on, { bin: fileURLToPath(import.meta.url) });
@@ -49,5 +54,6 @@ else {
   const i = args.indexOf('--port');
   const port = Number(i >= 0 ? args[i + 1] : process.env.TABLETDOCK_PORT || 8916);
   if (!Number.isInteger(port) || port < 1 || port > 65535) { console.error('--port must be a number from 1 to 65535'); process.exit(1); }
+  if (!has('--demo')) try { fs.mkdirSync(home, { recursive: true }); fs.writeFileSync(portFile, String(port)); } catch { /* say and run then use the default port */ }
   await (await import(pathToFileURL(server).href)).start({ pkg, home, port, demo: has('--demo'), open: !has('--no-open') });
 }

@@ -20,7 +20,7 @@ export function partFits(l: DeskLayoutDTO, id: DeskPanelId): boolean {
   });
 }
 
-export const ADDON_OFF = 'Not needed for play, skip and lyrics. To add the queue and playlists, install Spicetify, then run tabletdock spotify on your PC.';
+export const ADDON_OFF = 'Not needed for play, skip and lyrics. To add the queue and playlists, install Spicetify, then run npm run spotify in the TabletDock folder on your PC.';
 
 /** Music, for this screen. */
 export function MusicRows({ ctl, setPending }: { ctl: DeskLayoutCtl; setPending(p: DeskPresetName | null): void }) {

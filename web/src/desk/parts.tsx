@@ -210,7 +210,7 @@ export function SessionsPart({ sessions: all, now, onTap }: { sessions: DeskSess
   return (
     <section className="desk-sec desk-ss">
       <div className="desk-head"><span className="desk-k">Claude Code</span><span className="desk-k">{plural(sessions.length, 'session')}</span></div>
-      {sessions.length === 0 ? <p className="desk-sub">No sessions right now. To connect Claude Code, run tabletdock claude on your PC.</p> : (
+      {sessions.length === 0 ? <p className="desk-sub">No sessions right now. To connect Claude Code, run npm run claude in the TabletDock folder on your PC.</p> : (
         <div className="desk-sl">
           {sessions.map(s => (
             <button key={s.id} type="button" className="desk-sess" data-s={s.state} onClick={() => onTap(s)}>
