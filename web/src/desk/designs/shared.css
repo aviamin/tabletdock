@@ -32,6 +32,12 @@
 .desk-stats[data-tiny] .desk-v { font-size: 17px; }
 .desk-meter .desk-k { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+/* The words round a unit go when the cell is narrow; a ring or a knob takes 54 px of it. */
+.desk-stats .desk-meter { container-type: inline-size; }
+.desk-xu { font-style: normal; white-space: pre; }
+@container (max-width: 138px) { .desk-xu { display: none; } }
+@container (max-width: 192px) { .desk:is([data-meters='ring'], [data-meters='knob']) .desk-xu { display: none; } }
+
 /* Meters: --pct is the figure's share, 0 to 100. */
 .desk[data-meters='blocks'] .desk-bar { height: 9px; mask: repeating-linear-gradient(90deg, #000 0 7px, transparent 7px 10px); }
 .desk[data-meters='ring'] .desk-stats, .desk[data-meters='knob'] .desk-stats { gap: 10px 14px; }

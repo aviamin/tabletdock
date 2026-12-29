@@ -175,7 +175,7 @@
 .desk-usage[data-compact] { gap: 8px; }
 .desk-usage[data-compact] .desk-uh { padding-bottom: 8px; }
 .desk-usage[data-compact] .desk-um { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
-.desk-usage[data-compact] .desk-meter { grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 4px 10px; }
+.desk-usage[data-compact] .desk-meter { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 4px 10px; }
 .desk-usage[data-compact] .desk-bar { grid-column: 1 / -1; }
 .desk-usage[data-stale] .desk-v, .desk-usage[data-stale] .desk-v small { color: var(--text-3); }
 .desk-usage[data-stale] .desk-bar i { background: var(--text-3); }

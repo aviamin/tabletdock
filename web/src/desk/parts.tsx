@@ -112,13 +112,19 @@ export function meters(s: DeskStatsDTO | null): Meter[] {
   ];
 }
 
+/** "of 32 GB", "GB free", "% charging": the words around the unit go first when the cell is narrow (shared.css), never the number. */
+function Unit({ u }: { u: string }) {
+  const m = /^(of \d+ )?(\S+)( .+)?$/.exec(u);
+  return m ? <>{m[1] && <i className="desk-xu">{m[1]}</i>}{m[2]}{m[3] && <i className="desk-xu">{m[3]}</i>}</> : u;
+}
+
 function MeterView({ m }: { m: Meter }) {
   return (
     <div className="desk-meter" data-hot={m.hot ? '' : undefined} style={{ ['--pct' as string]: Math.round(clamp(m.v === null ? 0 : m.pct)) }}>
       <span className="desk-k">{m.k}</span>
       {m.v === null
         ? <span className={m.none ? 'desk-v desk-none' : 'desk-v'}>{m.none ?? NO_VALUE}</span>
-        : <span className="desk-v">{m.v}<small>{m.unit && !/^[%°]/.test(m.unit) ? ` ${m.unit}` : m.unit}</small></span>}
+        : <span className="desk-v">{m.v}<small>{m.unit && !/^[%°]/.test(m.unit) ? ' ' : ''}<Unit u={m.unit ?? ''} /></small></span>}
       <span className="desk-bar"><i style={{ width: `${clamp(m.v === null ? 0 : m.pct)}%` }} /></span>
       {m.sub && <span className="desk-msub">{m.sub}</span>}
     </div>
@@ -130,7 +136,7 @@ export function statsGrid(n: number, box: Box | null): { cols: number; short: bo
   if (!box) return { cols: 0, short: false };
   const most = Math.max(1, Math.floor((box.h + 8) / 58));
   let rows = 1;
-  while (rows < most && box.w / Math.ceil(n / rows) < 104) rows++;
+  while (rows < most && box.w / Math.ceil(n / rows) < 150) rows++;
   return { cols: Math.ceil(n / rows), short: (box.h + 18) / rows < 98 };
 }
 /** Under this height one row of stats goes tight. */
@@ -177,8 +183,8 @@ export function UsagePart({ usage, now, box = null }: { usage: DeskUsageDTO | nu
       </div>
       {usage ? (
         <div className="desk-um">
-          <UsageMeter k={tiny ? 'Claude, 5-hour' : '5-hour'} w={usage.fiveHour} week={false} now={now} compact={compact} />
-          <UsageMeter k={tiny ? 'Claude, week' : 'Week'} w={usage.sevenDay} week now={now} compact={compact} />
+          <UsageMeter k={tiny ? 'Claude 5h' : '5-hour'} w={usage.fiveHour} week={false} now={now} compact={compact} />
+          <UsageMeter k={tiny ? 'Claude 7d' : 'Week'} w={usage.sevenDay} week now={now} compact={compact} />
         </div>
       ) : <p className="desk-sub">Shows after the next Claude Code reply</p>}
     </section>
