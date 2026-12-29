@@ -1,0 +1,15 @@
+/* Radar: phosphor green over a turning sweep. */
+.desk[data-design="radar"] {
+  --bg: #020804; --bg-1: #04120a; --bg-2: #0a2414; --bg-3: #0f3a1f; --line: #0f3a1f; --line-2: #1f7a43;
+  --text: #b8ffd0; --text-2: #8fe0aa; --text-3: #48b571; --strong: #dcffe8; --good: #4bff8a; --warn: #ffd23f;
+  --f-body: 'Share Tech Mono', monospace; --f-display: var(--f-body);
+  --card: #020804cc; --card-r: 0; --accent: #ffd23f; --graph: #4bff8a; --graph-2: #5ac8ff;
+}
+.desk[data-design="radar"] .desk-clock { color: #4bff8a; text-shadow: 0 0 18px #4bff8a80; font-weight: 400; }
+.desk[data-design="radar"] .desk-panel[data-p='clock'] { --card: none; --card-line: transparent; }
+.desk[data-design="radar"] .desk-k, .desk[data-design="radar"] .desk-nm, .desk[data-design="radar"] .desk-st, .desk[data-design="radar"] .desk-td, .desk[data-design="radar"] .desk-date, .desk[data-design="radar"] .mp-title { text-transform: uppercase; font-weight: 400; }
+.desk[data-design="radar"] .desk-v { font-weight: 400; color: #dcffe8; }
+.desk[data-design="radar"] .desk-at { color: #ffd23f; }
+.desk[data-design="radar"] .desk-bar { height: 4px; } .desk[data-design="radar"] .desk-bar i, .desk[data-design="radar"] .mp-bar i { background: #4bff8a; }
+.desk[data-design="radar"] .mu-pp { background: #4bff8a; color: #020804; }
+.desk[data-design="radar"] .mu-cover img { filter: grayscale(1) sepia(1) hue-rotate(75deg) saturate(3.4) brightness(.85); }

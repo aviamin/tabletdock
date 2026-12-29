@@ -231,7 +231,10 @@ function parseIcon(v: unknown): HelperIcon | null {
 // ------------------------------------------------------------ the Desk layout
 
 /** The Desk's panels, in catalog order. The clock is always shown. */
-export const DESK_PANELS = ['clock', 'stats', 'usage', 'weather', 'sessions', 'today', 'music', 'apps'] as const;
+export const DESK_CORE = ['clock', 'stats', 'usage', 'weather', 'sessions', 'today', 'music', 'apps'] as const;
+export const DESK_PANELS = [
+  ...DESK_CORE, 'graphs', 'procs', 'volume', 'deck', 'focus', 'agenda', 'month', 'forecast', 'notes', 'photos', 'github', 'news', 'jobs', 'screentime', 'world', 'countdown', 'habits', 'sounds',
+] as const;
 export type DeskPanelId = typeof DESK_PANELS[number];
 /** The Desk grid: 12 columns, and a fixed number of rows sized to fit the screen, so Desk never scrolls. */
 export const DESK_COLS = 12;
@@ -245,10 +248,16 @@ export interface DeskLayoutReplyDTO { layout: DeskLayoutDTO | null; version: num
 
 /**
  * The ready-made Desk arrangements, at 12 x 8: no overlaps, no gaps. A preset places only the
- * panels it shows (the clock always); bottom, beside, command and overview show all nine.
+ * panels it shows (the clock always); bottom, beside, command and overview show all the first eight (DESK_CORE).
  */
-export type DeskPresetName = 'everyday' | 'bottom' | 'beside' | 'command' | 'focus' | 'overview' | 'glance';
-export const DESK_PRESET_NAMES: readonly DeskPresetName[] = ['everyday', 'bottom', 'beside', 'command', 'focus', 'overview', 'glance'];
+export const DESK_PRESET_NAMES = [
+  'everyday', 'bottom', 'beside', 'command', 'focus', 'overview', 'glance', 'monitor', 'controls', 'study', 'planner', 'maker', 'morning', 'recap', 'frame',
+] as const;
+export type DeskPresetName = typeof DESK_PRESET_NAMES[number];
+/** A screen has up to this many pages to swipe between. */
+export const DESK_PAGES_MAX = 6;
+/** What each page shows until it is changed. */
+export const DESK_PAGE_PRESETS: readonly DeskPresetName[] = ['everyday', 'monitor', 'controls', 'planner', 'frame', 'study'];
 export const DESK_PRESETS: Readonly<Record<DeskPresetName, Readonly<DeskPlacement>>> = Object.freeze({
   /** The default: no coding panels, so it is useful to anyone. */
   everyday: Object.freeze({
@@ -319,6 +328,39 @@ export const DESK_PRESETS: Readonly<Record<DeskPresetName, Readonly<DeskPlacemen
     music: { x: 0, y: 6, w: 8, h: 2 },
     sessions: { x: 8, y: 6, w: 4, h: 2 },
   }),
+  /** The PC's health: graphs and what is using it. */
+  monitor: Object.freeze({
+    clock: { x: 0, y: 0, w: 4, h: 2 }, stats: { x: 4, y: 0, w: 8, h: 2 }, graphs: { x: 0, y: 2, w: 8, h: 4 }, procs: { x: 8, y: 2, w: 4, h: 4 },
+    volume: { x: 0, y: 6, w: 5, h: 2 }, apps: { x: 5, y: 6, w: 7, h: 2 },
+  }),
+  /** Buttons, sliders and music. */
+  controls: Object.freeze({
+    clock: { x: 0, y: 0, w: 4, h: 2 }, volume: { x: 0, y: 2, w: 4, h: 3 }, deck: { x: 4, y: 0, w: 8, h: 5 }, music: { x: 0, y: 5, w: 12, h: 3 },
+  }),
+  study: Object.freeze({
+    clock: { x: 0, y: 0, w: 5, h: 2 }, focus: { x: 0, y: 2, w: 5, h: 4 }, sounds: { x: 0, y: 6, w: 5, h: 2 }, agenda: { x: 5, y: 0, w: 4, h: 4 },
+    today: { x: 9, y: 0, w: 3, h: 4 }, notes: { x: 5, y: 4, w: 7, h: 2 }, habits: { x: 5, y: 6, w: 7, h: 2 },
+  }),
+  planner: Object.freeze({
+    clock: { x: 0, y: 0, w: 4, h: 2 }, month: { x: 0, y: 2, w: 4, h: 3 }, today: { x: 0, y: 5, w: 4, h: 3 }, agenda: { x: 4, y: 0, w: 4, h: 8 },
+    forecast: { x: 8, y: 0, w: 4, h: 3 }, countdown: { x: 8, y: 3, w: 4, h: 2 }, notes: { x: 8, y: 5, w: 4, h: 3 },
+  }),
+  maker: Object.freeze({
+    clock: { x: 0, y: 0, w: 4, h: 2 }, github: { x: 4, y: 0, w: 8, h: 2 }, sessions: { x: 0, y: 2, w: 4, h: 4 }, jobs: { x: 4, y: 2, w: 4, h: 4 },
+    graphs: { x: 8, y: 2, w: 4, h: 4 }, usage: { x: 0, y: 6, w: 4, h: 2 }, music: { x: 4, y: 6, w: 8, h: 2 },
+  }),
+  morning: Object.freeze({
+    clock: { x: 0, y: 0, w: 6, h: 3 }, forecast: { x: 6, y: 0, w: 6, h: 3 }, news: { x: 0, y: 3, w: 6, h: 5 }, agenda: { x: 6, y: 3, w: 3, h: 5 },
+    world: { x: 9, y: 3, w: 3, h: 2 }, today: { x: 9, y: 5, w: 3, h: 3 },
+  }),
+  recap: Object.freeze({
+    clock: { x: 0, y: 0, w: 4, h: 3 }, screentime: { x: 4, y: 0, w: 8, h: 3 }, habits: { x: 0, y: 3, w: 6, h: 3 }, countdown: { x: 6, y: 3, w: 6, h: 3 },
+    sounds: { x: 0, y: 6, w: 4, h: 2 }, music: { x: 4, y: 6, w: 8, h: 2 },
+  }),
+  /** A photo frame with the time and the song. */
+  frame: Object.freeze({
+    photos: { x: 0, y: 0, w: 12, h: 6 }, clock: { x: 0, y: 6, w: 4, h: 2 }, music: { x: 4, y: 6, w: 8, h: 2 },
+  }),
 });
 
 /** A preset as a layout: the panels it places, in DESK_PANELS order, fresh. */
@@ -343,8 +385,14 @@ export function deskArrangementOf(layout: DeskLayoutDTO): DeskPresetName | 'mine
   return 'mine';
 }
 
-/** Every panel's fallback spot (the bottom preset, which shows them all). These rects never overlap, so they are the last resort of the packer. */
-export const DESK_DEFAULT_PLACE = DESK_PRESETS.bottom as Readonly<Record<DeskPanelId, Readonly<Rect>>>;
+/** Every panel's own spot, tried first when it is added. The first eight are the bottom preset and never overlap each other. */
+export const DESK_DEFAULT_PLACE: Readonly<Record<DeskPanelId, Readonly<Rect>>> = {
+  ...(DESK_PRESETS.bottom as Record<typeof DESK_CORE[number], Rect>),
+  graphs: { x: 0, y: 2, w: 6, h: 3 }, procs: { x: 8, y: 2, w: 4, h: 3 }, volume: { x: 0, y: 6, w: 5, h: 2 }, deck: { x: 6, y: 2, w: 6, h: 3 }, focus: { x: 0, y: 2, w: 4, h: 3 },
+  agenda: { x: 8, y: 0, w: 4, h: 3 }, month: { x: 0, y: 2, w: 4, h: 3 }, forecast: { x: 6, y: 0, w: 6, h: 3 }, notes: { x: 8, y: 5, w: 4, h: 3 }, photos: { x: 6, y: 2, w: 6, h: 4 },
+  github: { x: 4, y: 0, w: 8, h: 2 }, news: { x: 0, y: 3, w: 6, h: 3 }, jobs: { x: 8, y: 2, w: 4, h: 2 }, screentime: { x: 0, y: 5, w: 6, h: 3 }, world: { x: 8, y: 6, w: 4, h: 2 },
+  countdown: { x: 8, y: 3, w: 4, h: 2 }, habits: { x: 0, y: 6, w: 6, h: 2 }, sounds: { x: 0, y: 6, w: 5, h: 2 },
+};
 
 export function defaultDeskLayout(): DeskLayoutDTO {
   return deskPreset('everyday');
@@ -412,9 +460,9 @@ export function packDesk(panels: readonly DeskPanelId[], place: DeskPlacement, f
 
 /**
  * Turns anything (a request body, a stored value, a cached copy) into a valid Desk layout; never throws. Unknown
- * and repeated panels are dropped and the clock is always added; a missing `panels` means every panel. Rects are
- * clamped into the grid and overlaps are re-packed (packDesk); with no room at all, every panel takes its default
- * spot. Rects of panels not shown are dropped.
+ * and repeated panels are dropped and the clock is always added; a missing `panels` means the first eight. Rects are
+ * clamped into the grid and overlaps are re-packed (packDesk); with no room, every panel is placed afresh from its
+ * default spot, and the last ones that still don't fit are left out. Rects of panels not shown are dropped.
  */
 export function sanitizeDeskLayout(raw: unknown): DeskLayoutDTO {
   try { return sanitizeDesk(raw); } catch { return defaultDeskLayout(); } // hostile getters or proxies only
@@ -423,7 +471,7 @@ export function sanitizeDeskLayout(raw: unknown): DeskLayoutDTO {
 function sanitizeDesk(raw: unknown): DeskLayoutDTO {
   if (!isObject(raw)) return defaultDeskLayout();
   if (!Array.isArray(raw.panels) && !isObject(raw.place)) return defaultDeskLayout();
-  let panels: DeskPanelId[] = [...DESK_PANELS];
+  let panels: DeskPanelId[] = [...DESK_CORE];
   if (Array.isArray(raw.panels)) {
     panels = raw.panels.filter((p, i, a): p is DeskPanelId => isDeskPanel(p) && a.indexOf(p) === i);
     if (!panels.includes('clock')) panels.unshift('clock');
@@ -437,9 +485,9 @@ function sanitizeDesk(raw: unknown): DeskLayoutDTO {
     }
   }
   let place = packDesk(panels, given);
-  if (!place) {
-    place = {};
-    for (const id of panels) place[id] = { ...DESK_DEFAULT_PLACE[id] };
+  while (!place) {
+    place = packDesk(panels, {});
+    if (!place) panels = panels.filter((id, i) => id === 'clock' || i !== panels.findLastIndex(p => p !== 'clock'));
   }
   return { v: 1, panels, place };
 }

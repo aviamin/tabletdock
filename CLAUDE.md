@@ -14,3 +14,8 @@ Decisions:
 - Hide controls that can't work (queue and playlists without Spicetify); never show a broken button.
 - No emoji. Icons are in `web/src/ui/icons.tsx`.
 - Windows first.
+- **New panels** (`web/src/desk/panels.tsx`, `server/extras.ts`): a new one needs `DESK_PANELS`, a default place and a preset in `shared/desk.ts`, `PANEL_TABS` in DeskGrid, `panel()` in Desk.tsx, and `PANELS`/`SHORT` in Settings.tsx. Each asks for what it needs inside the panel.
+- **Live PC data and controls** come from `helper/pc-controls.ps1`, run by `server/pc.ts` (not by desk-helper). Never read window titles.
+- **Tablets press buttons by id only.** Definitions, calendar and custom feed links and startup are PC-only (`/api/setup/*`). A tablet must never pick an address the PC fetches, or keys it presses.
+- **Themes**: `web/src/desk/designs/`, one `.ts` and one `.css` each, scoped to `[data-design]`, plus a row in `DESIGN_INFO` (group, card padding, clock face, meters, graph, backdrop). Most come from Avi's own Claude Design files. Backdrops animate only transform and opacity, and stop when Movement is off.
+- Not done on purpose: approving Claude Code prompts from the tablet. It needs its own security design first.

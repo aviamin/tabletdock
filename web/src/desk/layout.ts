@@ -61,10 +61,7 @@ export function snapResize(l: DeskLayoutDTO, id: DeskPanelId, box: Box, m: DeskM
   return snapped(l, id, box, m, true, free);
 }
 
-/** The default layout (the Everyday preset), fresh. */
-export function resetDeskLayout(): DeskLayoutDTO {
-  return defaultDeskLayout();
-}
+
 
 /**
  * What Desk draws while nothing plays. With `idle: 'apps'` the dock's apps show as big tiles inside the music

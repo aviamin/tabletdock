@@ -6,6 +6,7 @@ export const ICON_NAMES = [
   'mic', 'speaker', 'speakerOff', 'eye', 'eyeOff', 'grip', 'close', 'search', 'plus', 'copy', 'send', 'menu', 'arrowLeft',
   'home', 'board', 'talk', 'world', 'settings',
   'claude', 'code', 'terminal', 'globe', 'folder', 'music', 'app',
+  'micOff', 'sun', 'lock', 'moon', 'desktop', 'crop', 'windows', 'paste', 'keyboard', 'star', 'bolt', 'camera', 'mail', 'chat', 'book', 'gauge',
 ] as const;
 
 export type IconName = (typeof ICON_NAMES)[number];
@@ -106,6 +107,22 @@ const PATHS: Record<IconName, ReactNode> = {
   folder: <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />,
   music: <><path d="M9 18V5l11-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="17" cy="16" r="3" /></>,
   app: <><rect x="4" y="4" width="16" height="16" rx="3" /><path d="M4 9h16" /></>,
+  micOff: <path d="M9 9.5V11a3 3 0 0 0 4.6 2.5M15 10.5V6a3 3 0 0 0-5.6-1.5M5.5 11.5a6.5 6.5 0 0 0 10.4 5.2M18.5 11.5a6.5 6.5 0 0 1-.6 2.7M12 18v3M4 4l16 16" />,
+  sun: <><circle cx="12" cy="12" r="4" /><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" /></>,
+  lock: <><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></>,
+  moon: <path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10Z" />,
+  desktop: <><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M12 16v4M8 20h8" /></>,
+  crop: <path d="M7 3v14h14M3 7h14v14" />,
+  windows: <><rect x="3.5" y="4" width="11" height="9" rx="1.5" /><path d="M17.5 8.5H19a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H9.5A1.5 1.5 0 0 1 8 18v-1.5" /></>,
+  paste: <><rect x="5" y="5" width="14" height="16" rx="2" /><path d="M9 5a3 3 0 0 1 6 0v1H9ZM9 12h6M9 16h4" /></>,
+  keyboard: <><rect x="3" y="6" width="18" height="12" rx="2" /><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8" /></>,
+  star: <path d="m12 4 2.4 5 5.6.7-4.1 3.8 1.1 5.5-5-2.7L7 19l1.1-5.5L4 9.7 9.600 9Z" />,
+  bolt: <path d="M13 3 5 14h6l-1 7 8-11h-6Z" />,
+  camera: <><path d="M4 8h3l1.500-2.500h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z" /><circle cx="12" cy="13" r="3.500" /></>,
+  mail: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></>,
+  chat: <path d="M5 5h14a1.500 1.500 0 0 1 1.500 1.500v9A1.500 1.500 0 0 1 19 17h-7l-4.500 3.500V17H5a1.500 1.500 0 0 1-1.500-1.500v-9A1.500 1.500 0 0 1 5 5Z" />,
+  book: <path d="M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500ZM12 6.500v13" />,
+  gauge: <path d="M4 17a8.500 8.500 0 1 1 16 0M12 15l4-5" />,
 };
 
 export function Icon({ name, size = 18, title }: { name: IconName; size?: number; title?: string }): JSX.Element {

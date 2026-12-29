@@ -1,0 +1,13 @@
+/* Console: a thin clock and mono captions on true black. */
+.desk[data-design="console"] {
+  --bg: #0b0b0c; --bg-1: #0b0b0c; --bg-2: #161617; --bg-3: #ffffff14; --line: #ffffff14; --line-2: #ffffff2b;
+  --text: #ededed; --text-2: #cfcfcf; --text-3: #8a8a8a; --strong: #ffffff; --good: #7fd49a; --warn: #ff8f4d;
+  --f-body: 'Inter Tight Variable', system-ui, sans-serif; --f-display: var(--f-body); --f-num: 'JetBrains Mono Variable', monospace;
+  --card-r: 6px; --accent: #9cc3f0; --graph: #9cc3f0; --graph-2: #ffb27a;
+}
+.desk[data-design="console"] .desk-clock { font-weight: 200; }
+.desk[data-design="console"] .desk-k, .desk[data-design="console"] .desk-at, .desk[data-design="console"] .desk-st, .desk[data-design="console"] .desk-what, .desk[data-design="console"] .desk-msub { font-family: var(--f-num); font-weight: 400; font-size: 12px; }
+.desk[data-design="console"] .desk-k { text-transform: uppercase; letter-spacing: .06em; }
+.desk[data-design="console"] .desk-v { font-family: var(--f-num); font-weight: 500; font-size: 20px; letter-spacing: -.03em; }
+.desk[data-design="console"] .desk-bar { height: 3px; }
+.desk[data-design="console"] .desk-bar i { background: linear-gradient(90deg, #9cc3f0, #ffb27a); }

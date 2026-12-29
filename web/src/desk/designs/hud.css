@@ -1,0 +1,15 @@
+/* HUD: cyan readouts with bracket corners. */
+.desk[data-design="hud"] {
+  --bg: #040a12; --bg-1: #07131d; --bg-2: #0e2230; --bg-3: #123142; --line: #123142; --line-2: #1d5e6e;
+  --text: #cff6ff; --text-2: #a5d3df; --text-3: #6fa3b3; --strong: #ffffff; --good: #4dffa6; --warn: #ffc24b;
+  --f-body: 'Rajdhani', 'Segoe UI', sans-serif; --f-display: var(--f-body);
+  --card: #3be8ff08; --card-r: 0; --accent: #ff3d7f; --ring: #3be8ff; --graph: #3be8ff; --graph-2: #ff3d7f; --dk-body: 18px; --dk-small: 15px;
+}
+.desk[data-design="hud"] { background: radial-gradient(60% 70% at 50% 45%, #0a2230, #040a12); }
+.desk[data-design="hud"]:not([data-edit]) .desk-panel::before { content: ''; position: absolute; inset: -1px; pointer-events: none; background: linear-gradient(#3be8ff, #3be8ff) 0 0 / 14px 2px, linear-gradient(#3be8ff, #3be8ff) 0 0 / 2px 14px, linear-gradient(#3be8ff, #3be8ff) 100% 100% / 14px 2px, linear-gradient(#3be8ff, #3be8ff) 100% 100% / 2px 14px; background-repeat: no-repeat; }
+.desk[data-design="hud"] .desk-clock { font-weight: 700; letter-spacing: -.02em; text-shadow: 0 0 22px #3be8ff80; }
+.desk[data-design="hud"] .desk-date { text-transform: uppercase; font-weight: 600; letter-spacing: .06em; color: #3be8ff; }
+.desk[data-design="hud"] .desk-k { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #3be8ff; }
+.desk[data-design="hud"] .desk-nm, .desk[data-design="hud"] .desk-st, .desk[data-design="hud"] .mp-title { text-transform: uppercase; font-weight: 700; }
+.desk[data-design="hud"] .desk-at { color: #ffc24b; font-weight: 700; }
+.desk[data-design="hud"] .mu-pp { border-radius: 0; background: #3be8ff; color: #040a12; } .desk[data-design="hud"] .mp-bar i { background: #ff3d7f; }

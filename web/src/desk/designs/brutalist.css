@@ -1,0 +1,24 @@
+/* Brutalist: yellow page, thick black boxes, hard shadows. */
+.desk[data-design="brutalist"] {
+  --bg: #ffe14d; --bg-1: #ffffff; --bg-2: #fff3b0; --bg-3: #ffffff; --line: #111111; --line-2: #111111;
+  --text: #111111; --text-2: #222222; --text-3: #4a4a4a; --strong: #111111; --good: #1d8a4a; --warn: #d63a17;
+  --f-body: 'Space Mono', ui-monospace, monospace; --f-display: 'Archivo Black', Impact, sans-serif;
+  --card: #fff; --card-line: #111; --card-r: 0; --card-sh: 6px 6px 0 #111; --accent: #ff7ab6; --graph: #4d7cff; --graph-2: #ff7ab6; --dk-value: 19px; color-scheme: light;
+}
+.desk[data-design="brutalist"] .desk-view { padding: 16px 24px 22px 18px; }
+.desk[data-design="brutalist"] .desk-clock { font-weight: 400; letter-spacing: -.03em; }
+.desk[data-design="brutalist"] .desk-date { font-size: 15px; font-weight: 700; text-transform: uppercase; }
+.desk[data-design="brutalist"] .desk-k { font: 400 13px/1.2 var(--f-display); text-transform: uppercase; color: #111; }
+.desk[data-design="brutalist"] .desk-v { font-weight: 700; letter-spacing: -.04em; }
+.desk[data-design="brutalist"] .desk-v small { font-size: 11px; }
+.desk[data-design="brutalist"] .desk-nm, .desk[data-design="brutalist"] .mp-title, .desk[data-design="brutalist"] .mu-title, .desk[data-design="brutalist"] .desk-wt { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; }
+.desk[data-design="brutalist"] .desk-bar { height: 11px; border: 2px solid #111; }
+.desk[data-design="brutalist"] .desk-meter:nth-child(3n+1) .desk-bar i { background: #7cf2a8; }
+.desk[data-design="brutalist"] .desk-meter:nth-child(3n+2) .desk-bar i { background: #4d7cff; }
+.desk[data-design="brutalist"] .desk-meter:nth-child(3n) .desk-bar i { background: #ff7ab6; }
+.desk[data-design="brutalist"] .desk-panel[data-p='weather'], .desk[data-design="brutalist"] .desk-panel[data-p='notes'], .desk[data-design="brutalist"] .desk-panel[data-p='focus'] { --card: #ff9ac8; --bg-3: #fff; }
+.desk[data-design="brutalist"] .desk-panel[data-p='music'] { --card: #111; --text: #fff; --strong: #fff; --text-2: #ffe14d; --text-3: #c9c9c9; --bg-3: #444; --bg: #111; --card-sh: 6px 6px 0 #4d7cff; }
+.desk[data-design="brutalist"] .mu-pp { border-radius: 0; background: #ffe14d; color: #111; }
+.desk[data-design="brutalist"] .mp .mu-cover, .desk[data-design="brutalist"] .mu .mu-cover { border-radius: 0; box-shadow: none; border: 3px solid #ffe14d; }
+.desk[data-design="brutalist"] .desk-sess[data-s='approve'] { background: #ffe14d; }
+.desk[data-design="brutalist"] .desk-box { border-radius: 0; border-width: 2px; border-color: #111; }

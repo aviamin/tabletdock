@@ -1,0 +1,18 @@
+/* IDE: the desk as an open file, coloured like code. */
+.desk[data-design="ide"] {
+  --bg: #21252b; --bg-1: #282c34; --bg-2: #2c313a; --bg-3: #3a404b; --line: #181a1f; --line-2: #4b5263;
+  --text: #abb2bf; --text-2: #c0c6d0; --text-3: #8b919d; --strong: #ffffff; --good: #98c379; --warn: #e5c07b;
+  --f-body: 'JetBrains Mono Variable', monospace; --f-display: var(--f-body);
+  --card-r: 6px; --accent: #61afef; --graph: #61afef; --graph-2: #c678dd; --dk-value: 19px; --dk-body: 15px; --dk-small: 13px;
+}
+.desk[data-design="ide"] .desk-clock { font-weight: 800; letter-spacing: -.07em; }
+.desk[data-design="ide"] .desk-date::before { content: '// '; } .desk[data-design="ide"] .desk-date { color: #7f848e; font-size: 15px; font-weight: 400; }
+.desk[data-design="ide"] .desk-head .desk-k:first-child::before, .desk[data-design="ide"] .desk-uh .desk-k:first-child::before { content: 'const '; color: #c678dd; }
+.desk[data-design="ide"] .desk-head .desk-k:first-child, .desk[data-design="ide"] .desk-uh .desk-k:first-child { color: #61afef; text-transform: lowercase; }
+.desk[data-design="ide"] .desk-nm, .desk[data-design="ide"] .desk-td, .desk[data-design="ide"] .mp-title { color: #98c379; font-size: 15px; font-weight: 500; }
+.desk[data-design="ide"] .desk-v { color: #d19a66; letter-spacing: -.05em; }
+.desk[data-design="ide"] .desk-v small { font-size: 12px; }
+.desk[data-design="ide"] .desk-at { color: #e5c07b; }
+.desk[data-design="ide"] .mp-artist { color: #56b6c2; }
+.desk[data-design="ide"] .desk-bar i, .desk[data-design="ide"] .mp-bar i { background: #61afef; }
+.desk[data-design="ide"] .mu-pp { border-radius: 6px; background: #61afef; color: #21252b; }

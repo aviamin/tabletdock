@@ -1,0 +1,17 @@
+/* Timeline: dark tiles with coloured event chips. */
+.desk[data-design="timeline"] {
+  --bg: #0b0b0e; --bg-1: #141419; --bg-2: #1e1e26; --bg-3: #2a2a34; --line: #22222a; --line-2: #3a3a46;
+  --text: #ededf2; --text-2: #c5c5d0; --text-3: #8e8e9c; --strong: #ffffff; --good: #6ee7a8; --warn: #ffc24b;
+  --f-body: 'Manrope Variable', system-ui, sans-serif; --f-display: var(--f-body);
+  --card-r: 18px; --accent: #ff3b5c; --graph: #6ea8ff; --graph-2: #6ee7a8;
+}
+.desk[data-design="timeline"] .desk-clock { font-weight: 800; letter-spacing: -.05em; }
+.desk[data-design="timeline"] .desk-k { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
+.desk[data-design="timeline"] .desk-bar { height: 8px; border-radius: 4px; overflow: hidden; }
+.desk[data-design="timeline"] .desk-meter:nth-child(4n+1) .desk-bar i { background: #6ea8ff; }
+.desk[data-design="timeline"] .desk-meter:nth-child(4n+2) .desk-bar i { background: #6ee7a8; }
+.desk[data-design="timeline"] .desk-meter:nth-child(4n+3) .desk-bar i { background: #ff7a59; }
+.desk[data-design="timeline"] .desk-meter:nth-child(4n) .desk-bar i { background: #b9a6ff; }
+.desk[data-design="timeline"] .desk-panel[data-p='music'] { --card: #1d1633; --text-2: #b9a6ff; --bg-3: #3a2f63; }
+.desk[data-design="timeline"] .desk-panel[data-p='focus'] { --card: #10271c; --ring: #6ee7a8; }
+.desk[data-design="timeline"] .desk-at { color: #ff7a59; font-weight: 700; }

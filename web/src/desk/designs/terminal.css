@@ -1,0 +1,17 @@
+/* Terminal: mint on black, brackets round every title. */
+.desk[data-design="terminal"] {
+  --bg: #07090a; --bg-1: #0b0e0f; --bg-2: #141c18; --bg-3: #1f2a24; --line: #1f2a24; --line-2: #34463c;
+  --text: #d6e5db; --text-2: #b4c6bb; --text-3: #7e9487; --strong: #7cffb2; --good: #7cffb2; --warn: #ffb547;
+  --f-body: 'JetBrains Mono Variable', ui-monospace, monospace; --f-display: var(--f-body);
+  --card-r: 6px; --accent: #6fd3ff; --graph: #7cffb2; --graph-2: #6fd3ff; --dk-value: 19px; --dk-body: 15px; --dk-small: 13px;
+}
+.desk[data-design="terminal"] .desk-clock { font-weight: 300; letter-spacing: -.06em; }
+.desk[data-design="terminal"] :is(.desk-head, .desk-uh) .desk-k:first-child::before { content: '[ '; color: var(--text-3); }
+.desk[data-design="terminal"] :is(.desk-head, .desk-uh) .desk-k:first-child::after { content: ' ]'; color: var(--text-3); }
+.desk[data-design="terminal"] :is(.desk-head, .desk-uh) .desk-k:first-child { color: #7cffb2; text-transform: lowercase; }
+.desk[data-design="terminal"] .desk-nm, .desk[data-design="terminal"] .mp-title { font-size: 15px; color: var(--text); }
+.desk[data-design="terminal"] .desk-v { font-weight: 600; letter-spacing: -.05em; }
+.desk[data-design="terminal"] .desk-v small { font-size: 12px; }
+.desk[data-design="terminal"] .desk-bar i { background: #7cffb2; }
+.desk[data-design="terminal"] .desk-meter:nth-child(even) .desk-bar i { background: #6fd3ff; }
+.desk[data-design="terminal"] .mu-pp { border-radius: 8px; }

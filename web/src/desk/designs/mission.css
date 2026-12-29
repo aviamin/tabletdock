@@ -1,0 +1,18 @@
+/* Mission: flight control. Green for go, amber for hold. */
+.desk[data-design="mission"] {
+  --bg: #0b0d10; --bg-1: #12161b; --bg-2: #1c2229; --bg-3: #232a33; --line: #232a33; --line-2: #3a4552;
+  --text: #d8dee6; --text-2: #aeb7c2; --text-3: #7d8896; --strong: #ffffff; --good: #3ddc84; --warn: #ffb020;
+  --f-body: 'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif; --f-display: 'IBM Plex Mono', monospace;
+  --card-r: 0; --accent: #ffb020; --graph: #3ddc84; --graph-2: #ffb020; --dk-value: 20px;
+}
+.desk[data-design="mission"] .desk-clock { font-weight: 400; letter-spacing: -.06em; }
+.desk[data-design="mission"] .desk-k { font: 400 12px/1.2 var(--f-display); letter-spacing: .1em; text-transform: uppercase; }
+.desk[data-design="mission"] .desk-v { font-family: var(--f-display); font-weight: 500; letter-spacing: -.04em; }
+.desk[data-design="mission"] .desk-v small { font-size: 12px; }
+.desk[data-design="mission"] .desk-at { font-family: var(--f-display); color: #ffb020; }
+.desk[data-design="mission"] .desk-nm, .desk[data-design="mission"] .mp-title { font-weight: 600; font-size: 18px; }
+.desk[data-design="mission"] .desk-st { padding: 2px 8px; background: #3ddc84; color: #0b0d10; font: 500 12px var(--f-display); text-transform: uppercase; }
+.desk[data-design="mission"] .desk-sess[data-s='approve'] .desk-st { background: #ffb020; color: #0b0d10; }
+.desk[data-design="mission"] .desk-sess[data-s='idle'] .desk-st { background: #3a4552; color: #fff; }
+.desk[data-design="mission"] .desk-bar { height: 4px; } .desk[data-design="mission"] .desk-bar i, .desk[data-design="mission"] .mp-bar i { background: #3ddc84; }
+.desk[data-design="mission"] .mu-pp { border-radius: 2px; background: #3ddc84; color: #0b0d10; }

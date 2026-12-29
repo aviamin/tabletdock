@@ -1,9 +1,15 @@
 import type { DeskDTO } from './desk';
+import type { ExtrasDTO, PcDTO, SampleDTO } from './extras';
 
 /** HH:MM, 24-hour. */
 export const HHMM = /^([01]\d|2[0-3]):[0-5]\d$/;
 
-export interface WeatherDTO { city: string; updatedAt: string; now: { tempC: number; condition: string; highC: number; lowC: number } }
+export interface WeatherDTO { city: string; updatedAt: string; now: { tempC: number; condition: string; highC: number; lowC: number };
+  /** The next 24 hours and 6 days, and today's sun (ms). Missing when the forecast didn't come. */
+  hours?: { t: number; tempC: number; rain: number; condition: string }[];
+  days?: { t: number; highC: number; lowC: number; rain: number; condition: string }[];
+  sunrise?: number; sunset?: number;
+}
 export interface TodoDTO { id: string; text: string; done: boolean }
 export const TODO_MAX = 50;
 export const TODO_TEXT_MAX = 200;
@@ -19,7 +25,12 @@ export type ServerEvent =
   | { type: 'desk'; desk: DeskDTO }
   | { type: 'todos'; todos: TodoDTO[] }
   | { type: 'weather'; weather: WeatherDTO | null }
-  | { type: 'settings'; settings: AppSettingsDTO };
+  | { type: 'settings'; settings: AppSettingsDTO }
+  | { type: 'pc'; pc: PcDTO | null }
+  | { type: 'sample'; sample: SampleDTO }
+  | { type: 'extras'; extras: ExtrasDTO }
+  /** A line to show now, from `tabletdock say`, a finished job or the focus timer. */
+  | { type: 'notice'; text: string; good: boolean | null };
 
 /** To-dos from anything: bad rows dropped, text trimmed and capped, ids unique. Null when it isn't a list. */
 export function parseTodos(v: unknown): TodoDTO[] | null {

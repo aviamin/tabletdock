@@ -1,0 +1,19 @@
+/* RPG: a pixel status screen, with health bars. */
+.desk[data-design="rpg"] {
+  --bg: #120e1a; --bg-1: #1e1730; --bg-2: #2a2140; --bg-3: #0a0710; --line: #3a2d56; --line-2: #6a559a;
+  --text: #f1e9ff; --text-2: #d6c9f0; --text-3: #a99bc9; --strong: #ffffff; --good: #6cde4e; --warn: #ffcc4d;
+  --f-body: 'Pixelify Sans Variable', monospace; --f-display: 'Press Start 2P', monospace;
+  --card-line: #4a3a6b; --card-r: 0; --card-sh: 0 0 0 3px #0a0710; --accent: #ffcc4d; --graph: #3fa7e8; --graph-2: #e8433f; --dk-body: 18px; --dk-small: 15px;
+}
+.desk[data-design="rpg"] .desk-clock { font-weight: 400; letter-spacing: -.08em; line-height: 1.1; text-shadow: .06em .06em 0 #4a3a6b; }
+.desk[data-design="rpg"] .desk-k { font-size: 14px; }
+.desk[data-design="rpg"] .desk-head .desk-k:first-child, .desk[data-design="rpg"] .desk-uh .desk-k:first-child { font: 400 11px/1.5 var(--f-display); color: #ffcc4d; text-transform: uppercase; }
+.desk[data-design="rpg"] .desk-v { font-weight: 500; }
+.desk[data-design="rpg"] .desk-bar { height: 10px; border: 2px solid #0a0710; mask: none; background: #0a0710; }
+.desk[data-design="rpg"] .desk-meter:nth-child(3n+1) .desk-bar i { background: linear-gradient(#ff7a76 40%, #e8433f 40%); }
+.desk[data-design="rpg"] .desk-meter:nth-child(3n+2) .desk-bar i { background: linear-gradient(#7fcaf5 40%, #3fa7e8 40%); }
+.desk[data-design="rpg"] .desk-meter:nth-child(3n) .desk-bar i { background: linear-gradient(#a4f08d 40%, #6cde4e 40%); }
+.desk[data-design="rpg"] .desk-at { color: #ffcc4d; }
+.desk[data-design="rpg"] .mu-pp, .desk[data-design="rpg"] .desk-box, .desk[data-design="rpg"] .mp .mu-cover { border-radius: 0; } .desk[data-design="rpg"] .mu-pp { background: #ffcc4d; color: #120e1a; }
+.desk[data-design="rpg"] .mu-cover img { image-rendering: pixelated; }
+.desk[data-design="rpg"] .mp-bar { height: 10px; mask: repeating-linear-gradient(90deg, #000 0 9px, transparent 9px 12px); } .desk[data-design="rpg"] .mp-bar i { background: #ffcc4d; }

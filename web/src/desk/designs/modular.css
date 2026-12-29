@@ -1,0 +1,14 @@
+/* Modular: a synth rack. Aluminium, black and orange faceplates with screws. */
+.desk[data-design="modular"] {
+  --bg: #141416; --bg-1: #1f1f22; --bg-2: #2b2b2f; --bg-3: #3f3f45; --line: #3a3a40; --line-2: #5e5e64;
+  --text: #f2f2f2; --text-2: #d2d2d6; --text-3: #a3a3aa; --strong: #ffffff; --good: #6cde4e; --warn: #ffb020;
+  --f-body: 'Inter Variable', system-ui, sans-serif; --f-display: 'Space Mono', monospace;
+  --card: #222224; --card-r: 3px; --accent: #e8642c; --graph: #ffc08a; --graph-2: #6cde4e;
+}
+.desk[data-design="modular"] .desk-panel[data-p='stats'], .desk[data-design="modular"] .desk-panel[data-p='today'], .desk[data-design="modular"] .desk-panel[data-p='weather'] { --card: #d9d9d6; --text: #1a1a1a; --text-2: #333; --text-3: #55555a; --strong: #1a1a1a; --line: #b9b9b5; --line-2: #8a8a8a; --bg: #d9d9d6; --bg-1: #d9d9d6; --bg-3: #b9b9b5; }
+.desk[data-design="modular"] .desk-panel[data-p='music'], .desk[data-design="modular"] .desk-panel[data-p='focus'] { --card: #e8642c; --text: #1a1a1a; --text-2: #2b1206; --text-3: #40200e; --strong: #1a1a1a; --bg-3: #1a1a1a40; --bg: #e8642c; --ring: #1a1a1a; --line: #1a1a1a44; }
+.desk[data-design="modular"] .desk-panel { color: var(--text); }
+.desk[data-design="modular"]:not([data-edit]) .desk-panel::before { content: ''; position: absolute; inset: 4px; pointer-events: none; background: radial-gradient(circle at 3px 3px, #8a8a8a 0 2.5px, transparent 3px), radial-gradient(circle at calc(100% - 3px) 3px, #8a8a8a 0 2.5px, transparent 3px), radial-gradient(circle at 3px calc(100% - 3px), #8a8a8a 0 2.5px, transparent 3px), radial-gradient(circle at calc(100% - 3px) calc(100% - 3px), #8a8a8a 0 2.5px, transparent 3px); }
+.desk[data-design="modular"] .desk-clock { color: #ff5146; font-weight: 700; letter-spacing: -.06em; text-shadow: 0 0 16px #ff3b3066; }
+.desk[data-design="modular"] .desk-k { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.desk[data-design="modular"] .desk-nm, .desk[data-design="modular"] .mp-title { font-weight: 800; }

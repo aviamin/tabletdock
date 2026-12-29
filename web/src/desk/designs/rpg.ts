@@ -1,0 +1,3 @@
+import '@fontsource/press-start-2p/latin-400.css';
+import '@fontsource-variable/pixelify-sans';
+import './rpg.css';

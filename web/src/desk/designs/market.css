@@ -1,0 +1,18 @@
+/* Market: a trading terminal. Amber on black, blue title tabs, candles for graphs. */
+.desk[data-design="market"] {
+  --bg: #000000; --bg-1: #0a0a0a; --bg-2: #1a1a1a; --bg-3: #2a2a2a; --line: #262626; --line-2: #553300;
+  --text: #ff9f1c; --text-2: #ffb859; --text-3: #b98238; --strong: #ffffff; --good: #2bd46a; --warn: #ff5d5d;
+  --f-body: 'IBM Plex Mono', monospace; --f-display: var(--f-body);
+  --card: #000; --card-r: 0; --accent: #ffd000; --graph: #2bd46a; --graph-2: #ff4d4d; --dk-value: 19px; --dk-body: 15px; --dk-small: 13px;
+}
+.desk[data-design="market"] .desk-clock { font-weight: 700; letter-spacing: -.06em; }
+.desk[data-design="market"] .desk-k { text-transform: uppercase; font-size: 12px; font-weight: 400; }
+.desk[data-design="market"] .desk-head, .desk[data-design="market"] .desk-uh { border-bottom: 0; }
+.desk[data-design="market"] .desk-head .desk-k:first-child, .desk[data-design="market"] .desk-uh .desk-k:first-child { padding: 2px 8px; background: #1e3a8a; color: #fff; }
+.desk[data-design="market"] .desk-nm, .desk[data-design="market"] .desk-td, .desk[data-design="market"] .mp-title { text-transform: uppercase; font-size: 15px; }
+.desk[data-design="market"] .desk-v { letter-spacing: -.05em; color: #2bd46a; }
+.desk[data-design="market"] .desk-meter[data-hot] .desk-v { color: #ff5d5d; }
+.desk[data-design="market"] .desk-v small { font-size: 12px; }
+.desk[data-design="market"] .desk-bar { height: 5px; }
+.desk[data-design="market"] .desk-bar i, .desk[data-design="market"] .mp-bar i { background: #ff9f1c; }
+.desk[data-design="market"] .mu-pp { border-radius: 0; background: #ff9f1c; color: #000; }

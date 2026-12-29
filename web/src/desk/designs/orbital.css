@@ -1,0 +1,13 @@
+/* Orbital: moons round a small sun. */
+.desk[data-design="orbital"] {
+  --bg: #03050a; --bg-1: #0a1020; --bg-2: #121a30; --bg-3: #1a2540; --line: #1a2540; --line-2: #33456e;
+  --text: #e6eeff; --text-2: #bccae8; --text-3: #8a97bf; --strong: #ffffff; --good: #6ee7a8; --warn: #ffb347;
+  --f-body: 'Exo 2 Variable', system-ui, sans-serif; --f-display: var(--f-body);
+  --card: #0a1020c4; --card-r: 18px; --accent: #ffb347; --graph: #4fd1ff; --graph-2: #b69cff;
+}
+.desk[data-design="orbital"] .desk-clock { font-weight: 800; letter-spacing: -.04em; }
+.desk[data-design="orbital"] .desk-panel[data-p='clock'] { --card: none; --card-line: transparent; }
+.desk[data-design="orbital"] .desk-k { font-size: 12px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+.desk[data-design="orbital"] .desk-bar { height: 4px; border-radius: 2px; } .desk[data-design="orbital"] .desk-bar i { background: #4fd1ff; }
+.desk[data-design="orbital"] .desk-meter:nth-child(3n) .desk-bar i { background: #ffb347; } .desk[data-design="orbital"] .desk-meter:nth-child(3n+2) .desk-bar i { background: #b69cff; }
+.desk[data-design="orbital"] .mu-pp { background: #d9c6ff; color: #120e24; } .desk[data-design="orbital"] .mp-bar i { background: #b69cff; }

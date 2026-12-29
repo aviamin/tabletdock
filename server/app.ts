@@ -8,16 +8,18 @@ import type { WSContext } from 'hono/ws';
 import QRCode from 'qrcode';
 import { parseTodos, type AppSettingsDTO, type MeDTO, type PairDTO, type ServerEvent, type TodoDTO, type WeatherDTO } from '../shared';
 import { getDeskApps } from './dockApps';
+import { registerExtras, type Startup } from './extras';
 import { createDeskIconStore } from './icons';
 import { createLyrics, type Lyrics } from './lyrics';
 import { createMusicArtCache } from './music';
 import { allowedHost, hostName, isLoopbackAddress, isLoopbackName, lanAddresses } from './net';
 import { createPairing, type Pairing } from './pairing';
+import type { Pc } from './pc';
 import { registerDeskRoutes } from './routes';
 import { createDeskState } from './state';
 import { createStaticServer, SECURITY_HEADERS, type StaticFile } from './static';
 import { BodyTooLargeError, InputError, objectBody, readJson, writeSetting } from './store';
-import { fetchWeather, findCity } from './weather';
+import { demoForecast, fetchWeather, findCity } from './weather';
 
 export const COOKIE = 'tabletdock';
 /** The socket close code that means "pair again". */
@@ -27,7 +29,7 @@ const MAX_CITY = 100;
 
 export interface AppOptions {
   db: DatabaseSync; helperToken: string; port: number; demo: boolean; webDir: string; dataDir: string;
-  lyrics?: Lyrics; log(line: string): void; fetchFn?: typeof fetch;
+  lyrics?: Lyrics; pc?: Pc | null; photoDir?: string | null; startup?: Startup; log(line: string): void; fetchFn?: typeof fetch;
   /** Tests stand in for the socket's address. */
   remoteAddress?: (c: Context) => string | undefined;
 }
@@ -133,7 +135,7 @@ export function createApp(o: AppOptions) {
   // ---- weather and its city
 
   const savedCity = () => { const v = readJson(db, 'city'); return typeof v === 'string' ? v : ''; };
-  let weather: WeatherDTO | null = demo ? { city: 'Demo City', updatedAt: new Date().toISOString(), now: { tempC: 18, highC: 21, lowC: 12, condition: 'Partly cloudy' } } : null;
+  let weather: WeatherDTO | null = demo ? { city: 'Demo City', updatedAt: new Date().toISOString(), now: { tempC: 18, highC: 21, lowC: 12, condition: 'Partly cloudy' }, ...demoForecast(Date.now()) } : null;
   const settings = (): AppSettingsDTO => ({ city: demo ? 'Demo City' : savedCity() });
   const refreshWeather = async () => {
     const city = savedCity();
@@ -179,6 +181,9 @@ export function createApp(o: AppOptions) {
   registerDeskRoutes(app as unknown as Hono, {
     db, bus: { emit }, activity: { log: (_kind, line) => o.log(line) }, cfg: { helperToken: o.helperToken }, desk, icons, musicArt, lyrics, upgradeWebSocket, now,
   });
+  const extras = registerExtras({
+    app: app as unknown as Hono, db, pc: o.pc ?? null, demo, photoDir: o.photoDir ?? null, startup: o.startup, fetchFn, emit, isLocal, badBody, stats: () => desk.dto().stats,
+  });
   app.all('/api/*', c => c.json({ error: 'not found' }, 404));
 
   // ---- the web app
@@ -191,7 +196,7 @@ export function createApp(o: AppOptions) {
   });
   app.onError((err, c) => { o.log(`error: ${err.message}`); return c.json({ error: 'Something went wrong on the PC.' }, 500); });
 
-  return { app, injectWebSocket, pairing, close() { clearInterval(weatherTimer); for (const ws of sockets.keys()) { try { ws.close(1001, 'stopping'); } catch { /* gone */ } } } };
+  return { app, injectWebSocket, pairing, close() { clearInterval(weatherTimer); extras.close(); for (const ws of sockets.keys()) { try { ws.close(1001, 'stopping'); } catch { /* gone */ } } } };
 }
 
 function badBody(c: Context, err: unknown) {

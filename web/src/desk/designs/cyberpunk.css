@@ -1,0 +1,21 @@
+/* Cyberpunk: a cut yellow plate, cyan and red wiring. */
+.desk[data-design="cyberpunk"] {
+  --bg: #0a0a0c; --bg-1: #121217; --bg-2: #1c1c24; --bg-3: #2e2e38; --line: #26262e; --line-2: #00a4ae;
+  --text: #e8f7f8; --text-2: #bcd4d6; --text-3: #8fa6a8; --strong: #ffffff; --good: #39ff88; --warn: #fcee0a;
+  --f-body: 'Chakra Petch', sans-serif; --f-display: var(--f-body);
+  --card-r: 0; --card-line: #26262e; --accent: #ff003c; --graph: #00f0ff; --graph-2: #ff003c;
+}
+.desk[data-design="cyberpunk"] .desk-panel:not([data-p='clock']) { border-top: 2px solid #00f0ff; padding-top: calc(var(--pad-y) - 1px); }
+.desk[data-design="cyberpunk"] .desk-panel[data-p='music'] { border-top-color: #ff003c; }
+.desk[data-design="cyberpunk"] .desk-panel[data-p='clock'] { --card: #fcee0a; --card-line: transparent; --strong: #0a0a0c; --text-2: #0a0a0c; --text-3: #3a3800; --bg-1: #fcee0a; --bg-3: #0a0a0c33; }
+.desk[data-design="cyberpunk"]:not([data-edit]) .desk-panel[data-p='clock'] { clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 24px 100%, 0 calc(100% - 24px)); }
+.desk[data-design="cyberpunk"] .desk-clock { font-weight: 700; letter-spacing: -.04em; }
+.desk[data-design="cyberpunk"] .desk-date { font-weight: 700; text-transform: uppercase; font-size: 15px; letter-spacing: .06em; padding-left: 12px; }
+.desk[data-design="cyberpunk"] .desk-k { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #00f0ff; }
+.desk[data-design="cyberpunk"] .desk-nm, .desk[data-design="cyberpunk"] .desk-st, .desk[data-design="cyberpunk"] .mp-title { text-transform: uppercase; font-weight: 700; }
+.desk[data-design="cyberpunk"] .desk-at { color: #fcee0a; }
+.desk[data-design="cyberpunk"] .desk-bar { transform: skewX(-20deg); } .desk[data-design="cyberpunk"] .desk-bar i { background: #00f0ff; }
+.desk[data-design="cyberpunk"] .desk-meter[data-hot] .desk-bar i { background: #ff003c; }
+.desk[data-design="cyberpunk"] .mu-pp { border-radius: 0; background: #00f0ff; color: #0a0a0c; clip-path: polygon(16% 0, 100% 0, 84% 100%, 0 100%); }
+.desk[data-design="cyberpunk"] .mp-bar i { background: #ff003c; }
+.desk[data-design="cyberpunk"] .mp .mu-cover, .desk[data-design="cyberpunk"] .mu .mu-cover { border-radius: 0; box-shadow: 0 0 0 1px #ff003c; }

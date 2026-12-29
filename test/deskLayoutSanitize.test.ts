@@ -1,6 +1,6 @@
 import { test, expect } from 'vitest';
 import {
-  DESK_COLS, DESK_DEFAULT_PLACE, DESK_PANELS, DESK_ROWS, defaultDeskLayout, packDesk, sanitizeDeskLayout, type DeskPanelId, type Rect,
+  DESK_COLS, DESK_CORE, DESK_DEFAULT_PLACE, DESK_PANELS, DESK_ROWS, defaultDeskLayout, packDesk, sanitizeDeskLayout, type DeskPanelId, type Rect,
 } from '@shared';
 
 const overlaps = (a: Rect, b: Rect) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
@@ -26,11 +26,15 @@ function valid(l: ReturnType<typeof sanitizeDeskLayout>) {
 }
 
 test('desk: the catalog and the default', () => {
-  expect(DESK_PANELS).toEqual(['clock', 'stats', 'usage', 'weather', 'sessions', 'today', 'music', 'apps']);
+  expect(DESK_CORE).toEqual(['clock', 'stats', 'usage', 'weather', 'sessions', 'today', 'music', 'apps']);
+  expect(DESK_PANELS.slice(0, 8)).toEqual([...DESK_CORE]); // saved layouts name these
+  expect(new Set(DESK_PANELS).size).toBe(26);
   expect(DESK_COLS).toBe(12);
   const d = defaultDeskLayout();
   valid(d);
-  valid({ v: 1, panels: [...DESK_PANELS], place: { ...DESK_DEFAULT_PLACE } });
+  const core = (ids: readonly DeskPanelId[]) => Object.fromEntries(ids.map(id => [id, DESK_DEFAULT_PLACE[id]]));
+  valid({ v: 1, panels: [...DESK_CORE], place: core(DESK_CORE) });
+  for (const id of DESK_PANELS) valid(sanitizeDeskLayout({ panels: ['clock', id] }));
   // A fresh copy each time.
   d.place.clock!.x = 5;
   expect(defaultDeskLayout().place.clock!.x).toBe(0);
@@ -57,8 +61,9 @@ test('desk: a missing clock comes back; unknown and duplicate ids are dropped', 
 });
 
 test('desk: a panel with no rect takes its default spot when free', () => {
-  const l = sanitizeDeskLayout({ panels: [...DESK_PANELS] });
-  expect(l.place).toEqual(DESK_DEFAULT_PLACE);
+  const l = sanitizeDeskLayout({ panels: [...DESK_CORE] });
+  expect(l.place).toEqual(Object.fromEntries(DESK_CORE.map(id => [id, DESK_DEFAULT_PLACE[id]])));
+  expect(sanitizeDeskLayout({ place: {} }).panels).toEqual([...DESK_CORE]); // no list: the first eight, not all 26
   const two = sanitizeDeskLayout({ panels: ['clock', 'apps'] });
   expect(two.place).toEqual({ clock: DESK_DEFAULT_PLACE.clock, apps: DESK_DEFAULT_PLACE.apps });
 });
@@ -131,4 +136,14 @@ test('desk: packDesk puts the first panel first, and is null when there is no ro
   expect(overlaps(p.clock!, p.stats!)).toBe(false);
   expect(Object.keys(p)).toEqual(['clock', 'stats']); // panel order, not packing order
   expect(packDesk(['clock', 'stats'], { clock: { x: 0, y: 0, w: 12, h: DESK_ROWS } }, 'clock')).toBeNull();
+});
+
+test('desk: more panels than a page can hold keeps the clock and as many as fit', () => {
+  const l = sanitizeDeskLayout({ panels: [...DESK_PANELS] });
+  valid(l);
+  expect(l.panels).toContain('clock');
+  expect(l.panels).toEqual([...DESK_CORE]); // the first eight fill the page
+  const big = sanitizeDeskLayout({ panels: [...DESK_PANELS], place: Object.fromEntries(DESK_PANELS.map(id => [id, { x: 0, y: 0, w: 12, h: 8 }])) });
+  valid(big);
+  expect(sanitizeDeskLayout(l)).toEqual(l);
 });

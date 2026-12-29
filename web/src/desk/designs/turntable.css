@@ -1,0 +1,20 @@
+/* Turntable: the cover is the label of a record that turns while the song plays. */
+.desk[data-design="turntable"] {
+  --bg: #0e0c0b; --bg-1: #1a1513; --bg-2: #2a1d15; --bg-3: #3a2a20; --line: #2a221d; --line-2: #4a3a30;
+  --text: #f1e9df; --text-2: #d6cabd; --text-3: #a99b8e; --strong: #f8f1e8; --good: #9ad29a; --warn: #f59e0b;
+  --f-body: 'DM Sans Variable', system-ui, sans-serif; --f-display: 'DM Serif Display', Georgia, serif;
+  --card-r: 16px; --accent: #f59e0b; --graph: #f59e0b; --graph-2: #c2410c;
+}
+.desk[data-design="turntable"] .desk-clock { color: #f59e0b; font-weight: 400; }
+.desk[data-design="turntable"] .desk-nm, .desk[data-design="turntable"] .desk-at, .desk[data-design="turntable"] .mp-title, .desk[data-design="turntable"] .mu-title, .desk[data-design="turntable"] .desk-wt { font-family: var(--f-display); font-weight: 400; }
+.desk[data-design="turntable"] .desk-at { color: #f59e0b; }
+.desk[data-design="turntable"] .desk-bar i, .desk[data-design="turntable"] .mp-bar i { background: #f59e0b; }
+.desk[data-design="turntable"] .desk-panel[data-p='music'] { --card: repeating-linear-gradient(91deg, #2f2018 0 3px, #2a1c14 3px 7px, #33231a 7px 9px); }
+.desk[data-design="turntable"] .mp-player .mu-cover, .desk[data-design="turntable"] .mu-card .mu-cover {
+  position: relative; margin: 4px; border-radius: 50%; padding: 17%; overflow: visible;
+  background: repeating-radial-gradient(circle, #0c0c0c 0 2px, #1f1f1f 2px 3px); box-shadow: 0 0 0 3px #2c2c2c, 0 16px 34px #000a;
+  animation: bk-turn 6s linear infinite; animation-play-state: paused;
+}
+.desk[data-design="turntable"] :is(.mp, .mu)[data-playing] :is(.mp-player, .mu-card) .mu-cover { animation-play-state: running; }
+.desk[data-design="turntable"] .mp-player .mu-cover img, .desk[data-design="turntable"] .mu-card .mu-cover img { border-radius: 50%; }
+.desk[data-design="turntable"][data-still] .mu-cover { animation: none !important; }

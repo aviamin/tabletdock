@@ -1,0 +1,16 @@
+/* Code rain: glyphs falling behind a green terminal. */
+.desk[data-design="rain"] {
+  --bg: #000000; --bg-1: #020a04; --bg-2: #06200d; --bg-3: #0f3a1c; --line: #0f5a26; --line-2: #1f8f45;
+  --text: #a8ffb8; --text-2: #7ce89a; --text-3: #49bd6b; --strong: #c8ffd4; --good: #22ff66; --warn: #ffe066;
+  --f-body: 'VT323', monospace; --f-display: var(--f-body);
+  --card: #000000b0; --card-r: 0; --accent: #ffe066; --graph: #22ff66; --graph-2: #ffe066;
+  --dk-label: 17px; --dk-small: 18px; --dk-body: 21px; --dk-lead: 23px; --dk-value: 26px;
+}
+.desk[data-design="rain"] .desk-clock { text-shadow: 0 0 14px #22ff66b0; font-weight: 400; letter-spacing: 0; }
+.desk[data-design="rain"] .desk-v, .desk[data-design="rain"] .desk-nm, .desk[data-design="rain"] .desk-k, .desk[data-design="rain"] .mp-title, .desk[data-design="rain"] .mp-artist { font-weight: 400; }
+.desk[data-design="rain"] .mp-title { font-size: 28px; } .desk[data-design="rain"] .mp-artist { font-size: 20px; }
+.desk[data-design="rain"] .desk-head .desk-k:first-child::before, .desk[data-design="rain"] .desk-uh .desk-k:first-child::before { content: '> '; }
+.desk[data-design="rain"] .desk-k { text-transform: lowercase; }
+.desk[data-design="rain"] .desk-bar i, .desk[data-design="rain"] .mp-bar i { background: #22ff66; }
+.desk[data-design="rain"] .mu-pp { border-radius: 0; background: #22ff66; color: #000; }
+.desk[data-design="rain"] .mu-ly p, .desk[data-design="rain"] .mu-title { font-weight: 400; }

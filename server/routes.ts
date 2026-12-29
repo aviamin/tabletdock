@@ -3,7 +3,7 @@ import type { Context, Hono } from 'hono';
 import type { WSContext } from 'hono/ws';
 import type { NodeWebSocket } from '@hono/node-ws';
 import {
-  DESK_APP_ID, DESK_STALE_MS, MUSIC_ART_MAX_BYTES, MUSIC_RECENT_MAX, parseHelperCatalog, parseHelperIcon, parseHelperReport, parseMusic,
+  DESK_APP_ID, DESK_PAGES_MAX, DESK_STALE_MS, MUSIC_ART_MAX_BYTES, MUSIC_RECENT_MAX, parseHelperCatalog, parseHelperIcon, parseHelperReport, parseMusic,
   parseMusicCommand, parseMusicLists, type DeskAppsDTO, type MusicAddon, type MusicCan, type MusicCommand, type MusicDTO,
   type LyricsDTO, type MusicFixState, type MusicListsDTO, type ServerEvent, trackKey,
 } from '../shared';
@@ -494,13 +494,19 @@ export function registerDeskRoutes(app: Hono, deps: DeskRouteDeps): void {
     throw err;
   };
 
+  /** The device, and the page when it isn't the first (?page=1 to 5), which keeps layouts saved before pages. */
+  const pageId = (c: Context): string => {
+    const id = deviceId(c.req.param('id')), page = Number(c.req.query('page') ?? 0);
+    if (!Number.isInteger(page) || page < 0 || page >= DESK_PAGES_MAX) throw new InputError('page must be a small whole number');
+    return page ? `${id}.${page}` : id;
+  };
   app.get('/api/desk/layout/:id', (c) => {
-    try { return c.json(getDeskLayout(db, deviceId(c.req.param('id')))); } catch (err) { return layoutError(c, err); }
+    try { return c.json(getDeskLayout(db, pageId(c))); } catch (err) { return layoutError(c, err); }
   });
 
   app.put('/api/desk/layout/:id', async (c) => {
     try {
-      const id = deviceId(c.req.param('id'));
+      const id = pageId(c);
       const b = await objectBody(c, MAX_LAYOUT_BODY_BYTES);
       if (typeof b.layout !== 'object' || b.layout === null || Array.isArray(b.layout)) throw new InputError('layout must be an object');
       if (typeof b.version !== 'number' || !Number.isSafeInteger(b.version) || b.version < 0) {

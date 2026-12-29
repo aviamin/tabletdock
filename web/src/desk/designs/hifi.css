@@ -1,0 +1,17 @@
+/* Hi-Fi: a cream receiver with an amber display and real knobs. */
+.desk[data-design="hifi"] {
+  --bg: #d9d4c8; --bg-1: #e6e2d8; --bg-2: #f1eee7; --bg-3: #c9c3b5; --line: #c4beb0; --line-2: #a8a193;
+  --text: #24221e; --text-2: #4a463f; --text-3: #6a645a; --strong: #24221e; --good: #2f8f4e; --warn: #c8371a;
+  --f-body: 'Inter Variable', system-ui, sans-serif; --f-display: 'Share Tech Mono', monospace;
+  --card: #e6e2d8; --card-line: #cdc7b9; --card-r: 14px; --card-sh: inset 0 1px 0 #fff9, 0 1px 3px #0003; --accent: #ee5a24; --graph: #ee5a24; --graph-2: #4a463f; color-scheme: light;
+}
+.desk[data-design="hifi"] .desk-panel[data-p='clock'], .desk[data-design="hifi"] .desk-panel[data-p='graphs'], .desk[data-design="hifi"] .desk-panel[data-p='agenda'] {
+  --card: #15160f; --card-line: #2e2b26; --text: #ffb23f; --text-2: #e09a33; --text-3: #b98035; --strong: #ffb23f; --line: #4a3410; --line-2: #6a4a18; --bg-1: #15160f; --bg-2: #221d10; --bg-3: #3a2c12; --graph: #ffb23f; --graph-2: #ee7a24; --card-sh: inset 0 3px 12px #000c;
+  font-family: var(--f-display); --f-body: var(--f-display);
+}
+.desk[data-design="hifi"] .desk-clock { color: #ffb23f; text-shadow: 0 0 14px #ffb23f77; font-weight: 400; }
+.desk[data-design="hifi"] .desk-k { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+.desk[data-design="hifi"] .desk-at { font-family: var(--f-display); color: #c8371a; }
+.desk[data-design="hifi"] .mu-pp { background: #ee5a24; color: #fff; box-shadow: 0 3px 0 #a83a12; }
+.desk[data-design="hifi"] .mp-bar { height: 8px; mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 9px); }
+.desk[data-design="hifi"] .mp-bar i { background: #ee5a24; }

@@ -1,0 +1,22 @@
+/* The colours people already use in their editor, on one simple card look. */
+.desk[data-design="catppuccin"] { --bg: #11111b; --bg-1: #1e1e2e; --bg-2: #313244; --bg-3: #45475a; --line: #45475a; --line-2: #6c7086; --text: #cdd6f4; --text-2: #bac2de; --text-3: #a6adc8; --strong: #f5e0dc; --good: #a6e3a1; --warn: #f9e2af; --accent: #cba6f7; --graph: #cba6f7; --graph-2: #89b4fa; }
+.desk[data-design="dracula"] { --bg: #21222c; --bg-1: #282a36; --bg-2: #343746; --bg-3: #44475a; --line: #44475a; --line-2: #6272a4; --text: #f8f8f2; --text-2: #dcdce4; --text-3: #a3b0d8; --strong: #ffffff; --good: #50fa7b; --warn: #ffb86c; --accent: #bd93f9; --graph: #bd93f9; --graph-2: #ff79c6; }
+.desk[data-design="nord"] { --bg: #2e3440; --bg-1: #3b4252; --bg-2: #434c5e; --bg-3: #4c566a; --line: #4c566a; --line-2: #6b7892; --text: #e5e9f0; --text-2: #d8dee9; --text-3: #b0bbcf; --strong: #eceff4; --good: #a3be8c; --warn: #ebcb8b; --accent: #88c0d0; --graph: #88c0d0; --graph-2: #b48ead; }
+.desk[data-design="gruvbox"] { --bg: #1d2021; --bg-1: #282828; --bg-2: #3c3836; --bg-3: #504945; --line: #504945; --line-2: #7c6f64; --text: #ebdbb2; --text-2: #d5c4a1; --text-3: #a89984; --strong: #fbf1c7; --good: #b8bb26; --warn: #fabd2f; --accent: #fe8019; --graph: #fe8019; --graph-2: #8ec07c; }
+.desk[data-design="tokyo"] { --bg: #16161e; --bg-1: #1a1b26; --bg-2: #24283b; --bg-3: #343a55; --line: #343a55; --line-2: #565f89; --text: #c0caf5; --text-2: #a9b1d6; --text-3: #8088b0; --strong: #d5dcff; --good: #9ece6a; --warn: #e0af68; --accent: #7aa2f7; --graph: #7aa2f7; --graph-2: #bb9af7; }
+.desk[data-design="rosepine"] { --bg: #191724; --bg-1: #1f1d2e; --bg-2: #26233a; --bg-3: #403d52; --line: #403d52; --line-2: #6e6a86; --text: #e0def4; --text-2: #c4c0dc; --text-3: #918dab; --strong: #ffffff; --good: #9ccfd8; --warn: #f6c177; --accent: #ebbcba; --graph: #ebbcba; --graph-2: #c4a7e7; }
+.desk[data-design="solarized"] { --bg: #002b36; --bg-1: #073642; --bg-2: #0d4351; --bg-3: #1f5563; --line: #1f5563; --line-2: #586e75; --text: #a9b8b8; --text-2: #93a1a1; --text-3: #839496; --strong: #eee8d5; --good: #a5b800; --warn: #e0a100; --accent: #2aa198; --graph: #2aa198; --graph-2: #6c71c4; }
+.desk[data-design="latte"] { --bg: #dce0e8; --bg-1: #eff1f5; --bg-2: #e6e9ef; --bg-3: #ccd0da; --line: #ccd0da; --line-2: #9ca0b0; --text: #4c4f69; --text-2: #5c5f77; --text-3: #65687f; --strong: #363850; --good: #2f7d20; --warn: #b3541e; --accent: #8839ef; --graph: #8839ef; --graph-2: #1e66f5; color-scheme: light; }
+.desk:is([data-design="catppuccin"], [data-design="dracula"], [data-design="nord"], [data-design="gruvbox"], [data-design="tokyo"], [data-design="rosepine"], [data-design="solarized"], [data-design="latte"]) {
+  --f-body: 'Inter Variable', system-ui, sans-serif; --f-display: var(--f-body); --card-line: transparent;
+  & .desk-clock { font-weight: 700; color: var(--accent); }
+  & .desk-head .desk-k:first-child, & .desk-uh .desk-k:first-child { color: var(--graph-2); }
+  & .desk-v { font-weight: 700; }
+  & .desk-at { color: var(--accent); }
+  & .desk-bar { height: 4px; border-radius: 2px; overflow: hidden; }
+  & .desk-bar i { background: var(--accent); }
+  & .desk-meter:nth-child(even) .desk-bar i { background: var(--graph-2); }
+  & .desk-meter[data-hot] .desk-bar i { background: var(--warn); }
+  & .mu-pp { background: var(--accent); color: var(--bg); }
+  & .mp-bar i { background: var(--accent); }
+}

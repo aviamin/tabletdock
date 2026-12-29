@@ -1,0 +1,14 @@
+/* Night sky: an old-style serif clock under quiet stars. */
+.desk[data-design="nightsky"] {
+  --bg: #050814; --bg-1: #0e1430; --bg-2: #161e44; --bg-3: #2a3466; --line: #a0b4ff1f; --line-2: #a0b4ff45;
+  --text: #e8ecff; --text-2: #c9d4ff; --text-3: #9aa6d6; --strong: #ffffff; --good: #7ef0b8; --warn: #ffd27a;
+  --f-body: 'Inter Variable', system-ui, sans-serif; --f-display: 'Cormorant Variable', Georgia, serif;
+  --card: #141c408c; --card-line: #a0b4ff2e; --card-r: 22px; --accent: #ffd27a; --graph: #9fb0ff; --graph-2: #ffd27a;
+}
+.desk[data-design="nightsky"] .desk-panel[data-p='clock'] { --card: none; --card-line: transparent; }
+.desk[data-design="nightsky"] .desk-clock, .desk[data-design="nightsky"] .desk-wt { font-variant-numeric: lining-nums tabular-nums; }
+.desk[data-design="nightsky"] .desk-clock { font-weight: 500; letter-spacing: -.02em; }
+.desk[data-design="nightsky"] .desk-k { font-size: 11px; letter-spacing: .13em; text-transform: uppercase; }
+.desk[data-design="nightsky"] .desk-v { font-weight: 600; }
+.desk[data-design="nightsky"] .mp-title, .desk[data-design="nightsky"] .mu-title, .desk[data-design="nightsky"] .desk-wt { font-family: var(--f-display); font-weight: 600; } .desk[data-design="nightsky"] .mp-title { font-size: 28px; }
+.desk[data-design="nightsky"] .desk-bar { height: 3px; border-radius: 2px; } .desk[data-design="nightsky"] .desk-bar i { background: #7c8cff; }

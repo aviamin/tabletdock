@@ -1,5 +1,5 @@
 import type {
-  AppSettingsDTO, DeskAppsDTO, DeskDTO, DeskLayoutDTO, DeskLayoutReplyDTO, LyricsDTO, MeDTO, MusicCommand, MusicListsDTO, PairDTO, PairedDTO, TodoDTO, WeatherDTO,
+  AppSettingsDTO, ButtonDef, CountdownDTO, ExtrasDTO, HabitDTO, PcCommand, PcDTO, SampleDTO, DeskAppsDTO, DeskDTO, DeskLayoutDTO, DeskLayoutReplyDTO, LyricsDTO, MeDTO, MusicCommand, MusicListsDTO, PairDTO, PairedDTO, TodoDTO, WeatherDTO,
 } from '@shared';
 
 /** A refused request. `body` is the parsed reply (a layout 409 carries the newer layout there). */
@@ -25,6 +25,8 @@ async function call<T>(path: string, method = 'GET', body?: unknown, keepalive =
 }
 
 const id = encodeURIComponent;
+/** What only the PC itself may see and change. `startup` is null where starting with the PC isn't possible. */
+export interface SetupDTO { buttons: ButtonDef[]; ics: boolean; feed: string; screenTime: boolean; startup: boolean | null; photos: boolean }
 
 export const api = {
   me: () => call<MeDTO>('/api/me'),
@@ -41,11 +43,32 @@ export const api = {
   deskLaunch: (app: string) => call<{ ok: true }>('/api/desk/launch', 'POST', { app }),
   deskApps: () => call<DeskAppsDTO>('/api/desk/apps'),
   putDeskApps: (chosen: string[] | null) => call<DeskAppsDTO>('/api/desk/apps', 'PUT', { chosen }),
-  deskLayout: (device: string) => call<DeskLayoutReplyDTO>(`/api/desk/layout/${id(device)}`),
-  putDeskLayout: (device: string, layout: DeskLayoutDTO, version: number, o: { keepalive?: boolean } = {}) =>
-    call<{ version: number }>(`/api/desk/layout/${id(device)}`, 'PUT', { layout, version }, o.keepalive),
+  deskLayout: (device: string, page = 0) => call<DeskLayoutReplyDTO>(`/api/desk/layout/${id(device)}${page ? `?page=${page}` : ''}`),
+  putDeskLayout: (device: string, layout: DeskLayoutDTO, version: number, o: { keepalive?: boolean; page?: number } = {}) =>
+    call<{ version: number }>(`/api/desk/layout/${id(device)}${o.page ? `?page=${o.page}` : ''}`, 'PUT', { layout, version }, o.keepalive),
   sendMusic: (c: MusicCommand) => call<{ ok: boolean }>('/api/desk/music', 'POST', c),
   fixMusicAddon: () => call<{ ok: boolean }>('/api/desk/music/fix', 'POST', {}),
   getMusicLists: () => call<MusicListsDTO>('/api/desk/music/lists'),
+  history: () => call<SampleDTO[]>('/api/history'),
+  pc: () => call<{ pc: PcDTO | null }>('/api/pc'),
+  sendPc: (c: PcCommand) => call<{ ok: true }>('/api/pc', 'POST', c),
+  extras: () => call<ExtrasDTO>('/api/extras'),
+  focus: (b: { do: 'start' | 'pause' | 'reset' } | { do: 'set'; focusMin: number; breakMin: number }) => call<ExtrasDTO>('/api/focus', 'POST', b),
+  putNotes: (notes: string) => call<ExtrasDTO>('/api/notes', 'PUT', { notes }),
+  putLists: (l: { countdowns?: CountdownDTO[]; habits?: HabitDTO[]; zones?: string[] }) => call<ExtrasDTO>('/api/lists', 'PUT', l),
+  putSources: (s: { github?: string; feed?: string }) => call<ExtrasDTO>('/api/sources', 'PUT', s),
+  press: (button: string) => call<{ ok: true }>('/api/buttons/press', 'POST', { id: button }),
+  addPhoto: async (f: Blob): Promise<ExtrasDTO> => {
+    const r = await fetch('/api/photos', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/octet-stream' }, body: f });
+    const d = await r.json().catch(() => null) as (ExtrasDTO & { error?: string }) | null;
+    if (!r.ok || !d) throw new ApiError(r.status, d?.error ?? "Couldn't send that photo.");
+    return d;
+  },
+  setup: () => call<SetupDTO>('/api/setup/all'),
+  putButtons: (buttons: ButtonDef[] | null) => call<SetupDTO>('/api/setup/buttons', 'PUT', { buttons }),
+  putCalendar: (url: string) => call<SetupDTO>('/api/setup/calendar', 'PUT', { url }),
+  putScreenTime: (on: boolean) => call<SetupDTO>('/api/setup/screentime', 'PUT', { on }),
+  putStartup: (on: boolean) => call<SetupDTO>('/api/setup/startup', 'PUT', { on }),
+  openPhotos: () => call<{ ok: true }>('/api/setup/photos', 'POST', {}),
   getLyrics: () => call<LyricsDTO>('/api/desk/lyrics'),
 };

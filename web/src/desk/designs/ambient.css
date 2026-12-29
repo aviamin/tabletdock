@@ -1,0 +1,13 @@
+/* Ambient: frosted glass over slow colour. The glow takes the album's colours when that is on. */
+.desk[data-design="ambient"] {
+  --bg: #1c1026; --bg-1: #2a1838; --bg-2: #ffffff14; --bg-3: #ffffff24; --line: #ffffff1f; --line-2: #ffffff40;
+  --text: #ffffff; --text-2: #ffffffc7; --text-3: #ffffffa3; --strong: #ffffff; --good: #9cf2c6; --warn: #ffcb6b;
+  --f-body: 'Outfit Variable', system-ui, sans-serif; --f-display: var(--f-body);
+  --card: #ffffff14; --card-line: #ffffff24; --card-r: 24px; --accent: #ffcb6b; --graph: #8fd3ff; --graph-2: #ffcb6b;
+}
+.desk[data-design="ambient"] .desk-clock { font-weight: 200; }
+.desk[data-design="ambient"] .desk-v { font-weight: 600; }
+.desk[data-design="ambient"] .desk-bar, .desk[data-design="ambient"] .mp-bar { height: 4px; border-radius: 2px; overflow: hidden; }
+.desk[data-design="ambient"] .desk-bar i { background: #8fd3ff; }
+.desk[data-design="ambient"] .desk-meter:nth-child(3n) .desk-bar i { background: #9cf2c6; }
+.desk[data-design="ambient"] .desk-meter:nth-child(3n+1) .desk-bar i { background: #ffcb6b; }

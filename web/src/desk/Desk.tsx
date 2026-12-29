@@ -5,16 +5,26 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { defaultDeskLayout, type DeskAppDTO, type DeskPanelId } from '@shared';
+import { alertsFor } from './alerts';
+import { Backdrop } from './Backdrop';
+import { WeatherBack, skyOf } from './WeatherBack';
+import { isLight, isNight, tintStyle, useAlbumColors } from './look';
+import {
+  AgendaPart, CountdownPart, DeckPart, FocusPart, ForecastPart, GithubPart, GraphsPart, HabitsPart, JobsPart, MonthPart, NewsPart, NotesPart, PhotoShow, PhotosPart, ProcsPart, ScreenTimePart, SoundsPart, VolumePart, WorldPart,
+} from './panels';
+import { clearNotice, showNotice, useExtras, useNotice, usePc } from '../lib/live';
+import { shortTime } from '../lib/time';
 import { useLayerEscape } from '../lib/keys';
 import { useMinute, usePrefersReducedMotion } from '../lib/hooks';
 import { setPref, usePref } from '../lib/devicePrefs';
-import { loadDesign } from './designs';
+import { DESIGN_INFO, designInset, loadDesign } from './designs';
+import './designs/shared.css';
 import { useApp } from '../lib/app';
 import type { Box } from '../grid/snap';
 import { UndoToast } from '../grid/UndoToast';
 import { Icon } from '../ui/icons';
 import { useDesk } from './useDesk';
-import { unlockPing, useSessionPing } from './ping';
+import { playPing, unlockPing, useSessionPing } from './ping';
 import { driftOffset, inScreenOff, useWakeLock, WAKE_MS } from './screenCare';
 import { useDeskLayoutShared } from './DeskLayoutProvider';
 import { DeskGrid, useDeskNarrow } from './DeskGrid';
@@ -44,17 +54,34 @@ export interface DeskProps {
    * leaves, so Desk coming back later on its own is not in edit mode.
    */
   editRequest?: number;
+  /** The page on show and how many there are. */
+  page?: number;
+  pages?: number;
+  /** Another page. `by` says who asked: a person's choice wins over the app in front for a while. */
+  onPage?(page: number): void;
 }
 
-export function Desk({ onLeave, onChangeApps, editRequest = 0 }: DeskProps) {
+export function Desk({ onLeave, onChangeApps, editRequest = 0, page = 0, pages = 1, onPage }: DeskProps) {
   const root = useRef<HTMLDivElement>(null);
   const now = useMinute();
   const { desk, launch } = useDesk();
   const app = useApp();
   const ping = usePref('deskPing');
-  const design = usePref('deskDesign');
-  // A design's fonts and styles load when it is chosen; until then the root shows the Studio look, never a broken one.
-  useEffect(() => { loadDesign(design).catch(() => {}); }, [design]);
+  const pc = usePc(), extras = useExtras(), notice = useNotice();
+  const day = usePref('deskDesign'), nightly = usePref('nightDesign'), night = isNight(now, app.weather);
+  const wanted = night && nightly ? nightly : day;
+  // A theme's fonts and styles load when it is chosen; the one before stays until they are here, so nothing half-dressed shows.
+  const [design, setDesign] = useState(wanted);
+  useEffect(() => {
+    let live = true;
+    loadDesign(wanted).then(() => { if (live) setDesign(wanted); }, () => {});
+    return () => { live = false; };
+  }, [wanted]);
+  const info = DESIGN_INFO[design], face = usePref('clockFace'), back = usePref('backdrop'), motion = usePref('motion');
+  const album = useAlbumColors(desk?.music?.track.art ?? null, usePref('albumColors'));
+  const remix = usePref('remix');
+  const tint = useMemo(() => tintStyle(album, remix, isLight(design)), [album, remix, design]);
+  const inset = useMemo(() => designInset(design), [design]);
   const [toast, setToast] = useState<{ label: string; n: number } | null>(null);
   const show = useCallback((label: string) => setToast(t => ({ label, n: (t?.n ?? 0) + 1 })), []);
 
@@ -198,6 +225,52 @@ export function Desk({ onLeave, onChangeApps, editRequest = 0 }: DeskProps) {
   }, [off]);
   useWakeLock(true);
   const [dx, dy] = driftOffset(now);
+  const still = reduce || !motion;
+
+  // Pages: which way the new one slides in, the arrow keys, and turning by themselves (never while editing or touched lately).
+  const from = useRef(page), dir = useRef(0);
+  if (from.current !== page) { dir.current = page > from.current ? 1 : -1; from.current = page; }
+  const go = useCallback((d: 1 | -1) => { if (pages > 1) onPage?.((page + d + pages) % pages); }, [page, pages, onPage]);
+  const touched = useRef(Date.now());
+  const [frame, setFrame] = useState(false);
+  const photosAfter = usePref('photosAfter'), hasPhotos = (extras?.photos.length ?? 0) > 0;
+  useEffect(() => {
+    const on = () => { touched.current = Date.now(); };
+    window.addEventListener('pointerdown', on, true);
+    window.addEventListener('keydown', on, true);
+    const t = setInterval(() => { if (photosAfter && hasPhotos && Date.now() - touched.current > photosAfter * 60_000) setFrame(true); }, 5000);
+    return () => { window.removeEventListener('pointerdown', on, true); window.removeEventListener('keydown', on, true); clearInterval(t); };
+  }, [photosAfter, hasPhotos]);
+  const turn = usePref('pages').turn;
+  useEffect(() => {
+    if (!turn || pages < 2 || editing || showMusic) return undefined;
+    const t = setInterval(() => { if (Date.now() - touched.current > 30_000) go(1); }, turn * 1000);
+    return () => clearInterval(t);
+  }, [turn, pages, editing, showMusic, go]);
+  useEffect(() => {
+    const down = (e: KeyboardEvent) => {
+      if (editing || showMusic || (e.target as Element).closest?.('input, textarea, select')) return;
+      if (e.key === 'ArrowRight') go(1);
+      if (e.key === 'ArrowLeft') go(-1);
+    };
+    window.addEventListener('keydown', down);
+    return () => window.removeEventListener('keydown', down);
+  }, [go, editing, showMusic]);
+
+  // Banners: from the PC, a finished job, the focus timer, or something running low. The sound follows the ping setting.
+  useEffect(() => {
+    if (!notice) return undefined;
+    if (ping) playPing();
+    const t = setTimeout(clearNotice, 9000);
+    return () => clearTimeout(t);
+  }, [notice, ping]);
+  const alerts = usePref('alerts'), warned = useRef<Set<string>>(new Set());
+  useEffect(() => {
+    if (!alerts) return;
+    const hits = alertsFor(desk?.stats ?? null);
+    for (const a of hits) if (!warned.current.has(a.id)) showNotice(a.text, false);
+    warned.current = new Set(hits.map(a => a.id));
+  }, [alerts, desk?.stats]);
 
   const offline = !app.online || desk?.laptop.online !== true;
   // Nothing playing: the music panel shows the dock's tiles, the last song, or nothing (idleLayout). Hidden:
@@ -214,9 +287,9 @@ export function Desk({ onLeave, onChangeApps, editRequest = 0 }: DeskProps) {
   const onShow = buttonMode && musicHidden ? () => setPref('musicHidden', null) : undefined;
   const panel = (id: DeskPanelId, box: Box | null) => {
     switch (id) {
-      case 'clock': return <ClockPart now={now} box={box} onLeave={onLeave} />;
+      case 'clock': return <ClockPart now={now} box={box} onLeave={onLeave} face={face === 'theme' ? info.face : face} em={info.em} />;
       case 'weather': return <WeatherPart w={app.weather} box={box} noCity={app.city === ''} />;
-      case 'stats': return <StatsPart stats={desk?.stats ?? null} />;
+      case 'stats': return <StatsPart stats={desk?.stats ?? null} pc={pc} box={box} />;
       case 'usage': return <UsagePart usage={desk?.usage ?? null} now={now} box={box} />;
       case 'sessions': return <SessionsPart sessions={desk?.sessions ?? []} now={now} onTap={s => show(sessionToast(s))} />;
       case 'today': return <TodoPart todos={app.todos} onChange={app.setTodos} />;
@@ -227,6 +300,24 @@ export function Desk({ onLeave, onChangeApps, editRequest = 0 }: DeskProps) {
         />
       );
       case 'apps': return <AppDock apps={desk?.apps ?? []} offline={offline} onLaunch={a => { void onLaunch(a); }} box={box} />;
+      case 'graphs': return <GraphsPart box={box} kind={info.graph ?? 'area'} />;
+      case 'procs': return <ProcsPart box={box} />;
+      case 'volume': return <VolumePart box={box} />;
+      case 'deck': return <DeckPart box={box} />;
+      case 'focus': return <FocusPart box={box} />;
+      case 'agenda': return <AgendaPart box={box} now={now} />;
+      case 'month': return <MonthPart now={now} />;
+      case 'forecast': return <ForecastPart w={app.weather} box={box} now={now} />;
+      case 'notes': return <NotesPart />;
+      case 'photos': return <PhotosPart />;
+      case 'github': return <GithubPart box={box} />;
+      case 'news': return <NewsPart now={now} />;
+      case 'jobs': return <JobsPart />;
+      case 'screentime': return <ScreenTimePart box={box} />;
+      case 'world': return <WorldPart now={now} />;
+      case 'countdown': return <CountdownPart box={box} now={now} />;
+      case 'habits': return <HabitsPart box={box} now={now} />;
+      case 'sounds': return <SoundsPart />;
     }
   };
   const corner = (id: DeskPanelId) => (id === 'apps' && onChangeApps ? (
@@ -237,20 +328,37 @@ export function Desk({ onLeave, onChangeApps, editRequest = 0 }: DeskProps) {
   return (
     <div
       ref={root} className="desk" data-design={design} role="dialog" aria-modal="true" aria-label="Desk" tabIndex={-1}
-      data-edit={editing ? '' : undefined} data-stack={narrow ? '' : undefined}
+      data-edit={editing ? '' : undefined} data-stack={narrow ? '' : undefined} data-cards={info.pad ? '' : undefined} data-meters={info.meters ?? 'bar'}
+      data-still={still ? '' : undefined} data-tint={tint?.['--tint'] ? '' : undefined}
+      style={{ ...(info.pad ? { ['--pad-x' as string]: `${info.pad[0]}px`, ['--pad-y' as string]: `${info.pad[1]}px`, ['--card-bw' as string]: `${info.line ?? 1}px` } : {}), ...tint }}
     >
+      {back === 'photos' ? (hasPhotos && <div className="desk-back back-photos"><PhotoShow ids={extras!.photos} still={still} /></div>)
+        : back === 'weather' ? <WeatherBack sky={skyOf(app.weather?.now.condition, night)} storm={/thunder/i.test(app.weather?.now.condition ?? '')} still={still} />
+          : <Backdrop name={back === 'theme' ? info.back ?? 'none' : back} />}
       <div className="desk-view" inert={off} style={{ transform: `translate(${dx}px, ${dy}px)` }} data-dim={dim ? '' : undefined} data-still={reduce ? '' : undefined}>
         {showMusic ? <MusicScreen onBack={toDesk} /> : (
           <OpenMusicContext.Provider value={openMusic}>
+            <div key={page} className="desk-page" data-dir={dir.current || undefined}>
             <DeskGrid
+              inset={inset} onSwipe={pages > 1 ? go : undefined}
               layout={drawn} narrow={narrow} editing={editing} panel={panel} corner={corner}
               onLongPress={canEdit ? () => setEditOn(true) : undefined}
               onMove={(id, b, m) => ctl?.move(id, b, m)}
               onResize={(id, b, m) => ctl?.resize(id, b, m)}
             />
+            </div>
           </OpenMusicContext.Provider>
         )}
       </div>
+      {pages > 1 && !editing && !showMusic && (
+        <nav className="desk-dots" aria-label="Pages" inert={off}>
+          {Array.from({ length: pages }, (_, i) => <button key={i} type="button" aria-label={`Page ${i + 1}`} aria-current={i === page ? 'page' : undefined} onClick={() => onPage?.(i)} />)}
+        </nav>
+      )}
+      {notice && !off && <button type="button" className="desk-note" role="status" data-good={notice.good ?? undefined} onClick={clearNotice}>{notice.good !== null && <span className="desk-dot" />}{notice.text}</button>}
+      {frame && hasPhotos && !off && (
+        <div className="desk-frame" role="button" tabIndex={0} aria-label="Back to the desk" onClick={() => setFrame(false)} onKeyDown={() => setFrame(false)}><PhotoShow ids={extras!.photos} still={still} /><span>{shortTime(now)}</span></div>
+      )}
       {editing && (
         <div className="desk-editbar">
           <span className="desk-k">Drag to move, corner to resize</span>

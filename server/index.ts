@@ -7,6 +7,7 @@ import { serve } from '@hono/node-server';
 import QRCode from 'qrcode';
 import { createApp } from './app';
 import { lanAddresses } from './net';
+import { createDemoPc, createWindowsPc } from './pc';
 import { openStore } from './store';
 import type { Lyrics } from './lyrics';
 
@@ -20,7 +21,11 @@ export async function start({ pkg, home, port, demo, open }: StartOptions): Prom
     startDemo(o: { url: string; token: string }): { stop(): void }; demoLyrics: Lyrics;
   } : null;
 
+  const pc = demo ? createDemoPc() : process.platform === 'win32' ? createWindowsPc(pkg, line => console.log(line)) : null;
+  const st = await import(pathToFileURL(path.join(pkg, 'helper', 'startup.mjs')).href) as { startupOn(): boolean; setStartup(on: boolean, o: { bin: string; port: number }): Promise<boolean> };
   const { app, injectWebSocket, pairing, close } = createApp({
+    pc, photoDir: demo ? path.join(pkg, 'helper', 'demo-photos') : path.join(home, 'photos'),
+    startup: demo || process.platform !== 'win32' ? undefined : { on: st.startupOn, set: on => st.setStartup(on, { bin: path.join(pkg, 'bin', 'tabletdock.mjs'), port }) },
     db, helperToken, port, demo, webDir: path.join(pkg, 'dist', 'web'), dataDir: demo ? '' : path.join(home, 'data'),
     lyrics: demoKit?.demoLyrics, log: line => console.log(line),
   });
@@ -30,7 +35,11 @@ export async function start({ pkg, home, port, demo, open }: StartOptions): Prom
   await new Promise<void>((resolve, reject) => {
     server.once('listening', () => resolve());
     server.once('error', reject);
-  }).catch((err: NodeJS.ErrnoException) => {
+  }).catch(async (err: NodeJS.ErrnoException) => {
+    pc?.stop();
+    // Started twice: show the one that is already running.
+    const mine = err.code === 'EADDRINUSE' && await fetch(`http://127.0.0.1:${port}/api/me`, { signal: AbortSignal.timeout(2000) }).then(r => r.json()).then(m => (m as { ok?: unknown })?.ok === true, () => false);
+    if (mine) { console.log(`TabletDock is already running at http://localhost:${port}`); if (open) openBrowser(`http://localhost:${port}/#connect`); setTimeout(() => process.exit(0), 300); return new Promise<void>(() => {}); }
     console.error(err.code === 'EADDRINUSE' ? `Port ${port} is already in use. Is TabletDock already running? If not, try: tabletdock --port ${port + 1}` : `Could not start: ${err.message}`);
     process.exit(1);
   });
@@ -83,6 +92,7 @@ export async function start({ pkg, home, port, demo, open }: StartOptions): Prom
     if (stopping) return;
     stopping = true;
     stopHelper();
+    pc?.stop();
     close();
     server.close();
     setTimeout(() => process.exit(0), 300).unref();

@@ -1,0 +1,16 @@
+/* Broadsheet: a morning paper. */
+.desk[data-design="broadsheet"] {
+  --bg: #f2ede3; --bg-1: #e9e1d2; --bg-2: #e2d9c8; --bg-3: #d8cfbf; --line: #cfc6b6; --line-2: #a89f90;
+  --text: #1c1a17; --text-2: #443f37; --text-3: #6b645a; --strong: #1c1a17; --good: #42704a; --warn: #b8361f;
+  --f-body: 'Inter Variable', system-ui, sans-serif; --f-display: 'Fraunces Variable', Georgia, serif; --accent: #b8361f; --graph: #1c1a17; --graph-2: #b8361f; color-scheme: light;
+}
+.desk[data-design="broadsheet"] .desk-clock { font-weight: 400; letter-spacing: -.06em; }
+.desk[data-design="broadsheet"] .desk-date { font-family: var(--f-display); font-style: italic; font-size: 22px; }
+.desk[data-design="broadsheet"] .desk-k { font-size: 11px; letter-spacing: .13em; text-transform: uppercase; }
+.desk[data-design="broadsheet"] .desk-head .desk-k:first-child, .desk[data-design="broadsheet"] .desk-uh .desk-k:first-child { color: #b8361f; }
+.desk[data-design="broadsheet"] .desk-head, .desk[data-design="broadsheet"] .desk-uh { border-bottom: 1px solid #1c1a17; padding-bottom: 7px; }
+.desk[data-design="broadsheet"] .desk-nm, .desk[data-design="broadsheet"] .desk-tx, .desk[data-design="broadsheet"] .desk-td, .desk[data-design="broadsheet"] .desk-wt { font-family: var(--f-display); font-weight: 600; }
+.desk[data-design="broadsheet"] .desk-v { font-family: var(--f-display); font-weight: 600; }
+.desk[data-design="broadsheet"] .desk-at { color: #b8361f; font-weight: 700; }
+.desk[data-design="broadsheet"] .mp-title, .desk[data-design="broadsheet"] .mu-title, .desk[data-design="broadsheet"] .mu-ly p { font-family: var(--f-display); font-style: italic; font-weight: 600; }
+.desk[data-design="broadsheet"] .mp .mu-cover, .desk[data-design="broadsheet"] .mu .mu-cover { border-radius: 0; box-shadow: none; }

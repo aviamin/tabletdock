@@ -1,0 +1,19 @@
+/* Transit: a departures board. Split-flap clock, yellow times, line colours. */
+.desk[data-design="transit"] {
+  --bg: #08090b; --bg-1: #111215; --bg-2: #18181b; --bg-3: #26272c; --line: #1f1f23; --line-2: #3a3b42;
+  --text: #f3f3f3; --text-2: #c9c9d0; --text-3: #9a9aa3; --strong: #ffffff; --good: #2ecc71; --warn: #ffb020;
+  --f-body: 'Inter Variable', system-ui, sans-serif; --f-display: 'Roboto Mono Variable', monospace;
+  --card-r: 12px; --accent: #ffd23f; --graph: #3d8bff; --graph-2: #e056fd;
+}
+.desk[data-design="transit"] .desk-clock, .desk[data-design="transit"] .desk-at { color: #ffd23f; }
+.desk[data-design="transit"] .desk-at, .desk[data-design="transit"] .desk-v { font-family: var(--f-display); font-weight: 700; }
+.desk[data-design="transit"] .desk-k { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+.desk[data-design="transit"] .desk-nm { font-weight: 800; }
+.desk[data-design="transit"] .desk-bar { height: 4px; }
+.desk[data-design="transit"] .desk-meter:nth-child(6n+1) .desk-bar i { background: #2ecc71; }
+.desk[data-design="transit"] .desk-meter:nth-child(6n+2) .desk-bar i { background: #3d8bff; }
+.desk[data-design="transit"] .desk-meter:nth-child(6n+3) .desk-bar i { background: #e056fd; }
+.desk[data-design="transit"] .desk-meter:nth-child(6n+4) .desk-bar i { background: #ffb020; }
+.desk[data-design="transit"] .desk-meter:nth-child(6n+5) .desk-bar i { background: #14c4d8; }
+.desk[data-design="transit"] .desk-meter:nth-child(6n) .desk-bar i { background: #a3e635; }
+.desk[data-design="transit"] .mu-pp, .desk[data-design="transit"] .mp-bar i { background: #e056fd; }

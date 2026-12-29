@@ -4,14 +4,14 @@
  * layout for this screen) takes that layout and clears the undo history.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { defaultDeskLayout, sanitizeDeskLayout } from '@shared';
+import { DESK_PAGE_PRESETS, deskPreset, sanitizeDeskLayout } from '@shared';
 import type { DeskLayoutDTO, DeskPanelId } from '@shared';
 import { api, ApiError } from '../lib/api';
 import { useApp } from '../lib/app';
 import { deviceId } from '../grid/device';
 import { createHistory } from '../grid/history';
 import type { Box } from '../grid/snap';
-import { resetDeskLayout, snapMove, snapResize, withPanels, type DeskMetrics } from './layout';
+import { snapMove, snapResize, withPanels, type DeskMetrics } from './layout';
 
 export const DESK_SAVE_DEBOUNCE_MS = 600;
 const UNDO_STEPS = 30;
@@ -43,17 +43,23 @@ export interface DeskLayoutCtl {
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 const toVersion = (v: unknown) => (typeof v === 'number' && Number.isSafeInteger(v) && v >= 0 ? v : 0);
 
-/** A DeskLayoutReplyDTO from the server, trusted only after sanitizing: no layout means the default. */
-function parseReply(r: unknown): { layout: DeskLayoutDTO; version: number } {
+/** What a page shows until it is changed. */
+export const pageDefault = (page: number): DeskLayoutDTO => deskPreset(DESK_PAGE_PRESETS[page] ?? 'everyday');
+/** The last layout seen on each page, so going back to one never flashes its default. */
+const seen = new Map<number, DeskLayoutDTO>();
+
+/** A DeskLayoutReplyDTO from the server, trusted only after sanitizing: no layout means the page's default. */
+function parseReply(r: unknown, page: number): { layout: DeskLayoutDTO; version: number } {
   const o = isObject(r) ? r : {};
-  return { layout: o.layout == null ? defaultDeskLayout() : sanitizeDeskLayout(o.layout), version: toVersion(o.version) };
+  return { layout: o.layout == null ? pageDefault(page) : sanitizeDeskLayout(o.layout), version: toVersion(o.version) };
 }
 
-export function useDeskLayout(): DeskLayoutCtl {
+export function useDeskLayout(page = 0): DeskLayoutCtl {
   const { online } = useApp();
   const [id] = useState(deviceId);
   const [history] = useState(() => createHistory<DeskLayoutDTO>(UNDO_STEPS));
-  const [layout, setLayout] = useState<DeskLayoutDTO>(defaultDeskLayout);
+  const [layout, setLayout] = useState<DeskLayoutDTO>(() => seen.get(page) ?? pageDefault(page));
+  useEffect(() => { seen.set(page, layout); }, [page, layout]);
   const [ready, setReady] = useState(false);
   const [saveState, setSaveState] = useState<SaveState>('saved');
   const [conflict, setConflict] = useState(false);
@@ -75,7 +81,7 @@ export function useDeskLayout(): DeskLayoutCtl {
 
   /** Takes the server's layout as the truth: nothing to save. */
   const adopt = useCallback((r: unknown) => {
-    const p = parseReply(r);
+    const p = parseReply(r, page);
     layoutRef.current = p.layout;
     version.current = p.version;
     dirty.current = false;
@@ -83,14 +89,14 @@ export function useDeskLayout(): DeskLayoutCtl {
     clearTimeout(timer.current);
     again.current = false;
     ui(() => { setLayout(p.layout); setSaveState('saved'); });
-  }, [ui]);
+  }, [ui, page]);
 
   /** GETs the layout. Resolves whether it answered. An edit made meanwhile is kept. */
   const load = useCallback((): Promise<boolean> => {
     if (loaded.current) return Promise.resolve(true);
     loading.current ??= (async () => {
       try {
-        const reply = await api.deskLayout(id);
+        const reply = await api.deskLayout(id, page);
         if (!dirty.current) adopt(reply);
         loaded.current = true;
         return true;
@@ -101,7 +107,7 @@ export function useDeskLayout(): DeskLayoutCtl {
       }
     })();
     return loading.current;
-  }, [adopt, id]);
+  }, [adopt, id, page]);
 
   const save = useCallback(function save(keepalive = false): void {
     clearTimeout(timer.current);
@@ -121,7 +127,7 @@ export function useDeskLayout(): DeskLayoutCtl {
     const base = version.current;
     again.current = false;
     ui(() => setSaveState('saving'));
-    const req = keepalive ? api.putDeskLayout(id, sent, base, { keepalive: true }) : api.putDeskLayout(id, sent, base);
+    const req = api.putDeskLayout(id, sent, base, { page, keepalive });
     inflight.current = req.then(
       r => {
         inflight.current = null;
@@ -143,7 +149,7 @@ export function useDeskLayout(): DeskLayoutCtl {
         ui(() => setSaveState('offline'));
       },
     );
-  }, [adopt, history, id, load, ui]);
+  }, [adopt, history, id, load, ui, page]);
 
   const apply = useCallback((next: DeskLayoutDTO) => {
     layoutRef.current = next;
@@ -173,7 +179,7 @@ export function useDeskLayout(): DeskLayoutCtl {
     edit(withPanels(layoutRef.current, panels), 'Show on Desk');
   }, [edit]);
 
-  const reset = useCallback(() => { edit(resetDeskLayout(), 'Reset layout'); }, [edit]);
+  const reset = useCallback(() => { edit(pageDefault(page), 'Reset layout'); }, [edit, page]);
 
   const undo = useCallback(() => {
     const e = history.undo(layoutRef.current);

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DESK_COLS, DESK_DEFAULT_PLACE, deskPreset, DESK_ROWS, defaultDeskLayout, type DeskLayoutDTO, type Rect } from '@shared';
 import { GAP, toPx } from '../web/src/grid/model';
-import { deskMetrics, placements, resetDeskLayout, snapMove, snapResize, withPanels, withRect } from '../web/src/desk/layout';
+import { deskMetrics, placements, snapMove, snapResize, withPanels, withRect } from '../web/src/desk/layout';
 
 const overlaps = (a: Rect, b: Rect) => a.x < b.x + b.w - 1e-6 && b.x < a.x + a.w - 1e-6 && a.y < b.y + b.h - 1e-6 && b.y < a.y + a.h - 1e-6;
 const noOverlaps = (l: DeskLayoutDTO) => {
@@ -31,11 +31,10 @@ describe('desk metrics', () => {
 
 describe('placements and pack', () => {
   it('a full layout keeps every place; reset gives a fresh default', () => {
-    expect(placements(deskPreset('bottom'))).toEqual(DESK_DEFAULT_PLACE);
-    const r = resetDeskLayout();
-    expect(r).toEqual(defaultDeskLayout());
+    expect(placements(deskPreset('bottom'))).toEqual(deskPreset('bottom').place);
+    const r = defaultDeskLayout();
     r.place.clock!.x = 3;
-    expect(resetDeskLayout().place.clock!.x).toBe(0);
+    expect(defaultDeskLayout().place.clock!.x).toBe(0);
   });
 
   it('placements fills in a panel with no rect without moving the placed ones', () => {

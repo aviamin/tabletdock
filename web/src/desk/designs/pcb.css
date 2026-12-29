@@ -1,0 +1,17 @@
+/* Circuit board: panels are chips on solder mask, joined by gold traces, with a red segment clock. */
+.desk[data-design="pcb"] {
+  --bg: #0c140f; --bg-1: #141414; --bg-2: #1f1f1f; --bg-3: #2a2a2a; --line: #2e2e2e; --line-2: #6d5a1c;
+  --text: #ededd0; --text-2: #cfcfbf; --text-3: #9a9a8a; --strong: #f2f2ea; --good: #36e07a; --warn: #ffb020;
+  --f-body: 'JetBrains Mono Variable', monospace; --f-display: 'Share Tech Mono', monospace;
+  --card: #141414; --card-line: #2a2a2a; --card-r: 4px; --card-sh: 0 5px 12px #0009; --accent: #c9a227; --graph: #c9a227; --graph-2: #36e07a; --dk-value: 18px; --dk-body: 15px; --dk-small: 13px;
+  background: #0c140f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='300' fill='none' stroke='%23c9a227' stroke-opacity='.42' stroke-width='3'%3E%3Cpath d='M0 40h110l34 34v90l40 40h236M60 300v-70l50-50h70l30-30V0M420 110h-90l-36-36V0M250 300v-44l40-40h130M0 190h34l30 30'/%3E%3Cg fill='%230c140f'%3E%3Ccircle cx='144' cy='164' r='6'/%3E%3Ccircle cx='330' cy='110' r='6'/%3E%3Ccircle cx='64' cy='220' r='6'/%3E%3Ccircle cx='250' cy='256' r='6'/%3E%3C/g%3E%3C/svg%3E");
+}
+/* The pins: gold legs along the top and bottom of every chip. */
+.desk[data-design="pcb"]:not([data-edit]) .desk-panel::before, .desk[data-design="pcb"]:not([data-edit]) .desk-panel::after { content: ''; position: absolute; left: 12px; right: 12px; height: 5px; background: repeating-linear-gradient(90deg, #b8b8b0 0 6px, transparent 6px 16px); pointer-events: none; }
+.desk[data-design="pcb"] .desk-panel::before { top: -6px; } .desk[data-design="pcb"] .desk-panel::after { bottom: -6px; }
+.desk[data-design="pcb"] .desk-clock { color: #ff4a3d; text-shadow: 0 0 16px #ff3b2f88; font-weight: 400; }
+.desk[data-design="pcb"] .desk-k { font-size: 11.5px; text-transform: uppercase; }
+.desk[data-design="pcb"] .desk-v { letter-spacing: -.06em; font-weight: 700; } .desk[data-design="pcb"] .desk-v small { font-size: 11px; }
+.desk[data-design="pcb"] .desk-bar i { background: #36e07a; } .desk[data-design="pcb"] .mp-bar i { background: #c9a227; }
+.desk[data-design="pcb"] .desk-at { color: #c9a227; }
+.desk[data-design="pcb"] .mu-pp { background: #c9a227; color: #141414; }

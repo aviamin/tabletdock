@@ -25,6 +25,25 @@ export function condition(code: number | null): string {
   return 'Unknown';
 }
 
+/** The hours and days ahead. Any that came incomplete are left out. */
+function forecast(h: Obj, d: Obj): Pick<WeatherDTO, 'hours' | 'days' | 'sunrise' | 'sunset'> {
+  const col = (o: Obj, k: string) => (Array.isArray(o[k]) ? (o[k] as unknown[]).map(num) : []);
+  const [ht, hv, hr, hc] = ['time', 'temperature_2m', 'precipitation_probability', 'weather_code'].map(k => col(h, k)) as [(number | null)[], (number | null)[], (number | null)[], (number | null)[]];
+  const [dt, hi, lo, dc, dr, up, down] = ['time', 'temperature_2m_max', 'temperature_2m_min', 'weather_code', 'precipitation_probability_max', 'sunrise', 'sunset'].map(k => col(d, k)) as [(number | null)[], (number | null)[], (number | null)[], (number | null)[], (number | null)[], (number | null)[], (number | null)[]];
+  const hours = ht.flatMap((t, i) => (t !== null && hv[i] != null ? [{ t: t * 1000, tempC: hv[i]!, rain: hr[i] ?? 0, condition: condition(hc[i] ?? null) }] : []));
+  const days = dt.flatMap((t, i) => (t !== null && hi[i] != null && lo[i] != null ? [{ t: t * 1000, highC: hi[i]!, lowC: lo[i]!, rain: dr[i] ?? 0, condition: condition(dc[i] ?? null) }] : []));
+  return { ...(hours.length ? { hours } : {}), ...(days.length ? { days } : {}), ...(up[0] && down[0] ? { sunrise: up[0] * 1000, sunset: down[0] * 1000 } : {}) };
+}
+
+export function demoForecast(now: number): Pick<WeatherDTO, 'hours' | 'days' | 'sunrise' | 'sunset'> {
+  const hour = Math.floor(now / 3_600_000) * 3_600_000, sky = ['Partly cloudy', 'Clear', 'Rain', 'Cloudy', 'Clear', 'Showers'];
+  const at = (h: number, m: number) => new Date(now).setHours(h, m, 0, 0);
+  return {
+    hours: Array.from({ length: 24 }, (_, i) => { const t = hour + i * 3_600_000; return { t, tempC: 16.5 + 4.5 * Math.sin(((new Date(t).getHours() - 9) / 24) * 2 * Math.PI), rain: Math.max(0, Math.round(60 * Math.sin((i - 5) / 3.4))), condition: 'Partly cloudy' }; }),
+    days: sky.map((condition, i) => ({ t: now + i * 86_400_000, highC: [21, 23, 17, 18, 22, 19][i]!, lowC: [12, 13, 11, 9, 11, 12][i]!, rain: [10, 0, 80, 20, 0, 60][i]!, condition })), sunrise: at(6, 41), sunset: at(18, 52),
+  };
+}
+
 async function json(url: string, fetchFn: typeof fetch): Promise<Obj | null> {
   try {
     const r = await fetchFn(url, { headers: { 'user-agent': 'TabletDock', accept: 'application/json' }, signal: AbortSignal.timeout(10_000) });
@@ -50,10 +69,11 @@ export async function fetchWeather(city: string, fetchFn: typeof fetch = fetch, 
   const place = await findCity(city, fetchFn);
   if (!place) return null;
   const f = await json(`${FORECAST}?latitude=${place.lat}&longitude=${place.lon}&current=temperature_2m,weather_code`
-    + '&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1', fetchFn);
+    + '&hourly=temperature_2m,precipitation_probability,weather_code&forecast_hours=24'
+    + '&daily=temperature_2m_max,temperature_2m_min,weather_code,precipitation_probability_max,sunrise,sunset&timezone=auto&timeformat=unixtime&forecast_days=6', fetchFn);
   if (!f) return null;
   const cur = obj(f.current), day = obj(f.daily);
   const tempC = num(cur.temperature_2m), highC = first(day.temperature_2m_max), lowC = first(day.temperature_2m_min);
   if (tempC === null || highC === null || lowC === null) return null;
-  return { city: place.label, updatedAt: now.toISOString(), now: { tempC, highC, lowC, condition: condition(num(cur.weather_code)) } };
+  return { city: place.label, updatedAt: now.toISOString(), now: { tempC, highC, lowC, condition: condition(num(cur.weather_code)) }, ...forecast(obj(f.hourly), day) };
 }

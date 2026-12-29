@@ -1,0 +1,18 @@
+/* Bento: bold colour blocks. A block with a colour of its own also carries its own ink. */
+.desk[data-design="bento"] {
+  --bg: #0e0e12; --bg-1: #1a1a21; --bg-2: #24242d; --bg-3: #ffffff1f; --line: #ffffff1a; --line-2: #ffffff3a;
+  --text: #f4f4f6; --text-2: #d5d5de; --text-3: #a3a3b2; --strong: #ffffff; --good: #c6f35e; --warn: #ffc94d;
+  --f-body: 'Inter Variable', system-ui, sans-serif; --f-display: 'Space Grotesk Variable', var(--f-body);
+  --card-r: 26px; --ring: #c6f35e; --graph: #c6f35e; --graph-2: #ff8a5b; --accent: #ffc94d;
+}
+.desk[data-design="bento"] .desk-panel[data-p='clock'], .desk[data-design="bento"] .desk-panel[data-p='agenda'], .desk[data-design="bento"] .desk-panel[data-p='notes'] { --card: #f5e6c8; --accent: #a3420f; --text: #1b1408; --text-2: #3d3019; --text-3: #6b5836; --strong: #1b1408; --bg-1: #ead8b3; --bg-2: #e6d3ab; --bg-3: #1b140826; --line: #1b140826; --line-2: #1b140855; }
+.desk[data-design="bento"] .desk-panel[data-p='weather'], .desk[data-design="bento"] .desk-panel[data-p='forecast'] { --card: #3b5bdb; --text-2: #e6ebff; --text-3: #d3dcff; --graph: #ffffff; --bg-3: #ffffff33; }
+.desk[data-design="bento"] .desk-panel[data-p='today'], .desk[data-design="bento"] .desk-panel[data-p='focus'] { --card: #ff8a5b; --accent: #1b0d05; --text: #1b0d05; --text-2: #3b1b0c; --text-3: #5f2d15; --strong: #1b0d05; --line: #1b0d0533; --line-2: #1b0d0566; --bg-3: #1b0d0530; --bg: #ff8a5b; --ring: #1b0d05; }
+.desk[data-design="bento"] .desk-panel[data-p='music'] { --card: #3b2453; --bg-3: #ffffff2b; --text-2: #e7c6ff; --text-3: #c9a8e4; }
+.desk[data-design="bento"] .desk-panel { color: var(--text); }
+.desk[data-design="bento"] .desk-clock { font-weight: 700; letter-spacing: -.05em; }
+.desk[data-design="bento"] .desk-v, .desk[data-design="bento"] .desk-wt, .desk[data-design="bento"] .mp-title { font-family: var(--f-display); font-weight: 700; }
+.desk[data-design="bento"] .desk-stats .desk-meter:nth-child(3n+2) { --ring: #7fb0ff; }
+.desk[data-design="bento"] .desk-stats .desk-meter:nth-child(3n) { --ring: #ff8a5b; }
+.desk[data-design="bento"] .mu-pp { background: #ffc94d; color: #1b1408; }
+.desk[data-design="bento"] .mp-bar i { background: #ffc94d; }

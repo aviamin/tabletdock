@@ -2,12 +2,14 @@
  * What each panel shows. Each part fills the box the grid gives it; a value the PC can't read is a dash, never a guess.
  */
 import { useEffect, useRef, useState } from 'react';
-import { TODO_MAX, TODO_TEXT_MAX, type DeskAppDTO, type DeskSessionDTO, type DeskStatsDTO, type DeskUsageDTO, type DeskUsageWindow, type TodoDTO, type WeatherDTO } from '@shared';
+import { TODO_MAX, TODO_TEXT_MAX, type PcDTO, type DeskAppDTO, type DeskSessionDTO, type DeskStatsDTO, type DeskUsageDTO, type DeskUsageWindow, type TodoDTO, type WeatherDTO } from '@shared';
 import { usePref } from '../lib/devicePrefs';
 import { fullTime, shortTime, sinceLabel } from '../lib/time';
 import { Icon } from '../ui/icons';
 import type { Box } from '../grid/snap';
 import { AppLogo } from './AppLogo';
+import { ClockFace } from './ClockFace';
+import type { ClockFace as Face } from './designs';
 
 /** A dash for a stat your PC didn't send. */
 export const NO_VALUE = '—';
@@ -31,12 +33,18 @@ const clampTo = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi,
 export const CLOCK_MAX_PX = 360;
 
 /** The clock's size in its box: as big as the box allows under the date line, between 48 and 360 px. */
-export const clockPx = (box: Box | null) => (box ? clampTo(Math.min((box.h - 48) / 0.9, box.w / 2.9), 48, CLOCK_MAX_PX) : 112);
+export const clockPx = (box: Box | null, em = 2.9) => (box ? clampTo(Math.min((box.h - 48) / 0.9, box.w / em), 48, CLOCK_MAX_PX) : 324 / em);
 
-export function ClockPart({ now, box, onLeave }: { now: Date; box: Box | null; onLeave(): void }) {
+/** `em`: how wide "12:45" is in the theme's clock font. A round face sits beside the date in a wide box. */
+export function ClockPart({ now, box, onLeave, face = 'digits', em }: { now: Date; box: Box | null; onLeave(): void; face?: Face; em?: number }) {
+  const h24 = usePref('clock24');
+  const round = face === 'analog' || face === 'ring', side = round && !!box && box.w > box.h * 1.5;
+  const size = box ? Math.max(48, side ? box.h : Math.min(box.h - 40, box.w)) : 220;
   return (
-    <div className="desk-now" style={{ ['--dk-clock' as string]: `${clockPx(box)}px` }}>
-      <button type="button" className="desk-clock" aria-label={`${fullTime(now)}. Open settings`} onClick={onLeave}>{shortTime(now)}</button>
+    <div className="desk-now" data-side={side ? '' : undefined} style={{ ['--dk-clock' as string]: `${clockPx(box, face === 'flip' ? 3.4 : em)}px` }}>
+      <button type="button" className="desk-clock" aria-label={`${fullTime(now)}. Open settings`} onClick={onLeave}>
+        {face === 'digits' ? shortTime(now) : <ClockFace face={face} now={now} size={size} h24={h24} />}
+      </button>
       <span className="desk-date">{now.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}</span>
     </div>
   );
@@ -106,7 +114,7 @@ export function meters(s: DeskStatsDTO | null): Meter[] {
 
 function MeterView({ m }: { m: Meter }) {
   return (
-    <div className="desk-meter" data-hot={m.hot ? '' : undefined}>
+    <div className="desk-meter" data-hot={m.hot ? '' : undefined} style={{ ['--pct' as string]: Math.round(clamp(m.v === null ? 0 : m.pct)) }}>
       <span className="desk-k">{m.k}</span>
       {m.v === null
         ? <span className={m.none ? 'desk-v desk-none' : 'desk-v'}>{m.none ?? NO_VALUE}</span>
@@ -117,8 +125,16 @@ function MeterView({ m }: { m: Meter }) {
   );
 }
 
-export function StatsPart({ stats }: { stats: DeskStatsDTO | null }) {
-  return <div className="desk-stats" role="group" aria-label="PC stats">{meters(stats).map(m => <MeterView key={m.k} m={m} />)}</div>;
+/** Under this height one row of stats goes tight. */
+const STATS_TIGHT_H = 74;
+
+export function StatsPart({ stats, pc = null, box = null }: { stats: DeskStatsDTO | null; pc?: PcDTO | null; box?: Box | null }) {
+  // The PC's live network is fresher than the helper's (2 s against 30 s).
+  const list = meters(stats && pc && pc.downBps !== null ? { ...stats, netDownBps: Math.round(pc.downBps), netUpBps: pc.upBps === null ? null : Math.round(pc.upBps) } : stats);
+  if (pc && pc.gpu !== null) list.splice(2, 0, { k: 'GPU', v: String(Math.round(pc.gpu)), unit: '%', pct: pc.gpu });
+  // As many even rows as fit whole, so the last figure is never cut; a cell too narrow for its figure falls back to the CSS grid.
+  const rows = box ? Math.max(1, Math.floor((box.h + 18) / 68)) : 0, cols = rows ? Math.ceil(list.length / rows) : 0, even = !!box && cols > 0 && box.w / cols >= 88;
+  return <div className="desk-stats" data-compact={box && box.h < STATS_TIGHT_H ? '' : undefined} data-short={box && (box.h + 18) / rows < 98 && rows > 1 ? '' : undefined} style={even ? { gridTemplateColumns: `repeat(${Math.max(cols, Math.min(list.length, 3))}, minmax(0, 1fr))` } : undefined} role="group" aria-label="PC stats">{list.map(m => <MeterView key={m.k} m={m} />)}</div>;
 }
 
 // ---- Claude usage

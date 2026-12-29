@@ -1,12 +1,29 @@
 /** Per-device preferences in localStorage (keys `tabletdock.<name>`). Every access is guarded; any failure gives the default. */
 
 import { useCallback, useRef, useSyncExternalStore } from 'react';
-import { HHMM, MUSIC_TEXT_MAX } from '@shared';
-import { DESK_DESIGNS, type DeskDesign } from '../desk/designs';
+import { DESK_PAGES_MAX, GRAPHS, HHMM, MUSIC_TEXT_MAX, type GraphId } from '@shared';
+import { DESK_DESIGNS, type BackdropName, type ClockFace, type DeskDesign } from '../desk/designs';
 
 export interface DevicePrefs {
   /** This screen's theme. */
   deskDesign: DeskDesign;
+  /** A second theme from sunset to sunrise (7 PM to 7 AM when the weather isn't known). null: the same all day. */
+  nightDesign: DeskDesign | null;
+  /** The accent, backdrop and graphs take their colours from the album cover while music plays. */
+  albumColors: boolean;
+  /** What moves behind the panels: the theme's own, nothing, the real weather, your photos, or one picked. */
+  backdrop: BackdropChoice;
+  clockFace: ClockFace | 'theme';
+  /** Your own touches on top of a theme. */
+  remix: Remix;
+  /** Moving backdrops and spinning records. */
+  motion: boolean;
+  graphs: GraphId[];
+  pages: PagesPrefs;
+  /** Photos fill the screen after this many minutes without a touch. 0: never. */
+  photosAfter: 0 | 2 | 10 | 30;
+  /** Banners when the PC runs hot or low on something. */
+  alerts: boolean;
   /** A short sound when a Claude Code session needs approval or finishes. */
   deskPing: boolean;
   /** The screen is black in these hours (local, may pass midnight). null: never. */
@@ -21,6 +38,14 @@ export interface DevicePrefs {
   /** The hideKey (music/musicView.ts) of the song that was playing when Hide was tapped here, or null. */
   musicHidden: string | null;
 }
+
+export type BackdropChoice = 'theme' | 'weather' | 'photos' | BackdropName;
+export const BACKDROPS: readonly BackdropChoice[] = ['theme', 'none', 'weather', 'photos', 'glow', 'stars', 'synth', 'rain', 'radar', 'orbit'];
+export const FACES: readonly (ClockFace | 'theme')[] = ['theme', 'digits', 'analog', 'flip', 'ring', 'words', 'binary'];
+/** An accent colour (#rrggbb) and a corner radius in px; null leaves the theme's own. */
+export interface Remix { accent: string | null; radius: number | null }
+/** How many pages, how often they turn by themselves (seconds, 0: never), and the apps that bring each page up. */
+export interface PagesPrefs { n: number; turn: 0 | 15 | 60 | 300; apps: string[] }
 
 export interface DeskScreenOff { from: string; to: string }
 
@@ -68,7 +93,8 @@ function normaliseMusic(v: unknown): MusicPrefs | undefined {
 /** Fahrenheit and a 12-hour clock where people use them, by the browser's language. */
 const US = /^en-(US|LR|KY|BS|BZ|PW)$/i.test(globalThis.navigator?.language ?? 'en-US');
 export const DEFAULT_PREFS: Readonly<DevicePrefs> = {
-  deskDesign: 'studio', deskPing: false, deskScreenOff: null, deskDim: null, clock24: !/^(en-(US|CA|AU|NZ|IN|PH)|hi|ko)/i.test(globalThis.navigator?.language ?? 'en-US'),
+  deskDesign: 'studio', nightDesign: null, albumColors: false, backdrop: 'theme', clockFace: 'theme', remix: { accent: null, radius: null }, motion: true,
+  graphs: ['cpu', 'mem', 'gpu', 'net'], pages: { n: 3, turn: 0, apps: [] }, photosAfter: 0, alerts: true, deskPing: false, deskScreenOff: null, deskDim: null, clock24: !/^(en-(US|CA|AU|NZ|IN|PH)|hi|ko)/i.test(globalThis.navigator?.language ?? 'en-US'),
   tempUnit: US ? 'f' : 'c', music: DEFAULT_MUSIC_PREFS, musicHidden: null,
 };
 
@@ -84,9 +110,27 @@ const hours = (v: unknown): DeskScreenOff | null | undefined => {
   return typeof from === 'string' && typeof to === 'string' && HHMM.test(from) && HHMM.test(to) ? { from, to } : undefined;
 };
 
+const design = (v: unknown) => (typeof v === 'string' && (DESK_DESIGNS as readonly string[]).includes(v) ? (v as DeskDesign) : undefined);
+const oneOf = <T,>(list: readonly T[]) => (v: unknown): T | undefined => ((list as readonly unknown[]).includes(v) ? v as T : undefined);
+
 /** Each pref's validator: returns the value to use (normalised), or undefined to fall back to the default. */
 const NORMALISE: { [K in keyof DevicePrefs]: (v: unknown) => DevicePrefs[K] | undefined } = {
-  deskDesign: v => (typeof v === 'string' && (DESK_DESIGNS as readonly string[]).includes(v) ? (v as DeskDesign) : undefined),
+  deskDesign: design, nightDesign: v => (v === null ? null : design(v)), albumColors: bool, motion: bool, alerts: bool,
+  backdrop: oneOf(BACKDROPS), clockFace: oneOf(FACES), photosAfter: oneOf([0, 2, 10, 30] as const),
+  remix: (v) => {
+    if (!v || typeof v !== 'object') return undefined;
+    const { accent, radius } = v as Record<string, unknown>;
+    return { accent: typeof accent === 'string' && /^#[0-9a-f]{6}$/i.test(accent) ? accent : null, radius: typeof radius === 'number' && radius >= 0 && radius <= 40 ? Math.round(radius) : null };
+  },
+  graphs: v => (Array.isArray(v) ? GRAPHS.filter(g => v.includes(g)) : undefined),
+  pages: (v) => {
+    if (!v || typeof v !== 'object') return undefined;
+    const { n, turn, apps } = v as Record<string, unknown>;
+    return {
+      n: typeof n === 'number' && Number.isInteger(n) ? Math.min(DESK_PAGES_MAX, Math.max(1, n)) : 3, turn: oneOf([0, 15, 60, 300] as const)(turn) ?? 0,
+      apps: Array.isArray(apps) ? Array.from({ length: Math.min(apps.length, DESK_PAGES_MAX) }, (_, i) => (typeof apps[i] === 'string' ? (apps[i] as string).slice(0, 200) : '')) : [],
+    };
+  },
   deskPing: bool, clock24: bool, deskScreenOff: hours, deskDim: hours,
   tempUnit: v => (v === 'f' || v === 'c' ? v : undefined),
   music: normaliseMusic,

@@ -31,6 +31,8 @@ const SLOP = 10;
 export const PANEL_TABS: Record<DeskPanelId, string> = {
   clock: 'Now', stats: 'PC', usage: 'Claude usage', weather: 'Weather',
   sessions: 'Sessions', today: 'To do', music: 'Music', apps: 'Apps',
+  graphs: 'Graphs', procs: 'Processes', volume: 'Sound', deck: 'Buttons', focus: 'Focus', agenda: 'Next up', month: 'Calendar', forecast: 'Forecast', notes: 'Notes',
+  photos: 'Photos', github: 'GitHub', news: 'News', jobs: 'Jobs', screentime: 'Screen time', world: 'World clock', countdown: 'Countdown', habits: 'Habits', sounds: 'Sounds',
 };
 
 type Boxes = Partial<Record<DeskPanelId, Box>>;
@@ -121,11 +123,15 @@ export interface DeskGridProps {
   onResize(id: DeskPanelId, box: Box, m: DeskMetrics): void;
   /** What a panel shows, given its box (null when stacked). */
   panel(id: DeskPanelId, box: Box | null): ReactNode;
+  /** What a card theme's padding and border take off each panel's box. */
+  inset?: readonly [number, number];
+  /** A sideways swipe outside edit mode: 1 for the next page, -1 for the one before. */
+  onSwipe?(dir: 1 | -1): void;
   /** A control in a panel's corner, shown only in edit mode (outside the inert content). */
   corner?(id: DeskPanelId): ReactNode;
 }
 
-export function DeskGrid({ layout, narrow, editing, onLongPress, onMove, onResize, panel, corner }: DeskGridProps) {
+export function DeskGrid({ layout, narrow, editing, onLongPress, onMove, onResize, panel, corner, inset, onSwipe }: DeskGridProps) {
   const gridRef = useRef<HTMLDivElement>(null);
   const guides = useRef<GuidesHandle>(null);
   const size = useBoxSize(gridRef, !narrow);
@@ -149,6 +155,10 @@ export function DeskGrid({ layout, narrow, editing, onLongPress, onMove, onResiz
   const live = useRef({ boxes, m, editing, onLongPress, onMove, onResize });
   useLayoutEffect(() => { live.current = { boxes, m, editing, onLongPress, onMove, onResize }; });
 
+  /** A press that may be a swipe. */
+  const swipe = useRef<{ pid: number; x: number; y: number; t: number } | null>(null);
+  const inner = (b: Box | null): Box | null => (b && inset ? { ...b, w: Math.max(1, b.w - inset[0]), h: Math.max(1, b.h - inset[1]) } : b);
+
   const endHold = () => {
     if (hold.current) clearTimeout(hold.current.timer);
     hold.current = null;
@@ -163,10 +173,12 @@ export function DeskGrid({ layout, narrow, editing, onLongPress, onMove, onResiz
   }, [editing]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
-    if (narrow || e.button > 0) return;
+    if (e.button > 0) return;
     const target = e.target as Element;
     const el = target.closest<HTMLElement>('.desk-panel[data-p]');
     swallow.current = false;
+    swipe.current = !editing && onSwipe && e.isPrimary && !target.closest('input, textarea, select, .mu-seek') ? { pid: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp } : null;
+    if (narrow) return;
     if (!el) return;
     const L = live.current;
     if (!L.editing) {
@@ -241,6 +253,12 @@ export function DeskGrid({ layout, narrow, editing, onLongPress, onMove, onResiz
   }
 
   const end = (e: PointerEvent<HTMLDivElement>, release: boolean) => {
+    const s = swipe.current;
+    swipe.current = null;
+    if (s && release && s.pid === e.pointerId && !swallow.current) {
+      const dx = e.clientX - s.x, dy = e.clientY - s.y;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy) && e.timeStamp - s.t < 900) { swallow.current = true; onSwipe?.(dx < 0 ? 1 : -1); }
+    }
     if (hold.current?.pid === e.pointerId) endHold();
     const p = press.current;
     if (p && e.pointerId === p.pid) finish(p, release);
@@ -272,7 +290,7 @@ export function DeskGrid({ layout, narrow, editing, onLongPress, onMove, onResiz
       {editing && m && <GridLines m={m} />}
       {order.map(id => (
         <DeskPanel key={id} id={id} box={boxes?.[id] ?? null} editing={editing} corner={corner?.(id)}>
-          {panel(id, boxes?.[id] ?? null)}
+          {panel(id, inner(boxes?.[id] ?? null))}
         </DeskPanel>
       ))}
       <Guides ref={guides} />

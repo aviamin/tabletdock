@@ -1,0 +1,13 @@
+/* E-ink: pure black on paper white, no greys that smear, nothing that moves. For e-readers and bright rooms. */
+.desk[data-design="eink"] {
+  --bg: #ffffff; --bg-1: #ffffff; --bg-2: #eeeeee; --bg-3: #dddddd; --line: #000000; --line-2: #000000;
+  --text: #000000; --text-2: #000000; --text-3: #333333; --strong: #000000; --good: #000000; --warn: #000000;
+  --f-body: 'Inter Variable', system-ui, sans-serif; --f-display: 'Fraunces Variable', Georgia, serif; --accent: #000; --graph: #000000; --graph-2: #666666; color-scheme: light;
+}
+.desk[data-design="eink"] *, .desk[data-design="eink"] *::before, .desk[data-design="eink"] *::after { transition: none !important; animation: none !important; }
+.desk[data-design="eink"] .desk-clock { font-weight: 500; }
+.desk[data-design="eink"] .desk-bar { height: 8px; background: none; border: 1.5px solid #000; }
+.desk[data-design="eink"] .desk-bar i { background: #000; }
+.desk[data-design="eink"] .desk-sess[data-s='approve'] .desk-nm { text-decoration: underline; text-decoration-thickness: 3px; }
+.desk[data-design="eink"] .mu-cover { box-shadow: none; border: 1.5px solid #000; border-radius: 0; }
+.desk[data-design="eink"] .mu-cover img { filter: grayscale(1) contrast(1.25); }

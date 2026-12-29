@@ -1,0 +1,12 @@
+/* Nightfall: soft slate, one thin clock, numbers in mono. */
+.desk[data-design="nightfall"] {
+  --bg: #0f1217; --bg-1: #161a21; --bg-2: #1d222b; --bg-3: #ffffff17; --line: #ffffff12; --line-2: #ffffff26;
+  --text: #e8eaed; --text-2: #c9ced6; --text-3: #8b93a1; --strong: #f4f6f8; --good: #a3c9a8; --warn: #f0b45a;
+  --f-body: 'Geist Variable', system-ui, sans-serif; --f-display: var(--f-body); --f-num: 'Geist Mono Variable', monospace;
+  --card-r: 22px; --card-line: transparent; --accent: #8fb3e8; --graph: #8fb3e8; --graph-2: #a3c9a8;
+}
+.desk[data-design="nightfall"] .desk-panel[data-p='clock'], .desk[data-design="nightfall"] .desk-panel[data-p='weather'], .desk[data-design="nightfall"] .desk-panel[data-p='apps'] { background: none; }
+.desk[data-design="nightfall"] .desk-clock { font-weight: 200; }
+.desk[data-design="nightfall"] .desk-v { font-weight: 500; }
+.desk[data-design="nightfall"] .desk-at { font-family: var(--f-num); }
+.desk[data-design="nightfall"] .desk-bar i { background: #8fb3e8; }

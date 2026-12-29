@@ -1,47 +1,41 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  DESK_COLS, DESK_PRESET_NAMES, DESK_ROWS, deskArrangementOf, deskPreset, HHMM, type DeskPanelId, type DeskPlacement, type DeskPresetName,
+  DESK_COLS, DESK_PAGES_MAX, DESK_PRESET_NAMES, GRAPHS, DESK_ROWS, deskArrangementOf, deskPreset, HHMM, type DeskPanelId, type DeskPlacement, type DeskPresetName,
 } from '@shared';
 import { useDeskLayoutShared } from '../desk/DeskLayoutProvider';
-import { DESK_DESIGN_LABELS, DESK_DESIGNS, loadDesign, type DeskDesign } from '../desk/designs';
 import { useDesk } from '../desk/useDesk';
 import { api } from '../lib/api';
 import { useApp } from '../lib/app';
 import { setPref, usePref } from '../lib/devicePrefs';
 import { useMinute } from '../lib/hooks';
 import { useLayerEscape } from '../lib/keys';
-import { shortTime } from '../lib/time';
 import { Icon } from '../ui/icons';
+import { usePc } from '../lib/live';
 import { DockChooser } from './DockChooser';
+import { ThemeSection } from './LookRows';
+import { PcSection } from './PcRows';
 import { MusicRows, partFits } from './MusicRows';
 import { Row, SAVE_ERROR, Seg, Switch } from './rows';
 import '../desk/desk.css';
 import './settings.css';
 
 const LAYOUTS: Record<DeskPresetName, string> = {
-  everyday: 'Everyday', bottom: 'Coding', beside: 'Music on the side', command: 'Command', focus: 'Focus', overview: 'Everything', glance: 'Glance',
+  everyday: 'Everyday', bottom: 'Coding', beside: 'Music on the side', command: 'Command', focus: 'Focus', overview: 'Classic, all eight', glance: 'Glance',
+  monitor: 'PC monitor', controls: 'Control deck', study: 'Study', planner: 'Planner', maker: 'Builder', morning: 'Morning', recap: 'Evening', frame: 'Photo frame',
 };
 const PANELS: readonly { id: Exclude<DeskPanelId, 'clock'>; label: string }[] = [
   { id: 'stats', label: 'PC stats' }, { id: 'music', label: 'Music' }, { id: 'weather', label: 'Weather' }, { id: 'today', label: 'To do' },
-  { id: 'apps', label: 'Apps' }, { id: 'sessions', label: 'Claude Code sessions' }, { id: 'usage', label: 'Claude usage' },
+  { id: 'apps', label: 'Apps' }, { id: 'graphs', label: 'Graphs' }, { id: 'procs', label: 'What is using the PC' }, { id: 'volume', label: 'Sound and screen' }, { id: 'deck', label: 'Buttons' },
+  { id: 'focus', label: 'Focus timer' }, { id: 'agenda', label: 'Next up (calendar)' }, { id: 'month', label: 'Month' }, { id: 'forecast', label: 'Forecast' }, { id: 'notes', label: 'Notes' }, { id: 'photos', label: 'Photos' },
+  { id: 'countdown', label: 'Countdown' }, { id: 'habits', label: 'Habits' }, { id: 'screentime', label: 'Screen time' }, { id: 'news', label: 'News' }, { id: 'world', label: 'World clock' }, { id: 'sounds', label: 'Background sounds' },
+  { id: 'github', label: 'GitHub graph' }, { id: 'jobs', label: 'Jobs' }, { id: 'sessions', label: 'Claude Code sessions' }, { id: 'usage', label: 'Claude usage' },
 ];
+const GRAPH_NAMES: Record<typeof GRAPHS[number], string> = { cpu: 'CPU', mem: 'Memory', gpu: 'GPU', net: 'Network', disk: 'Disk', temp: 'CPU temperature', ping: 'Ping' };
 const SHORT: Record<DeskPanelId, string> = {
   clock: 'Clock', stats: 'Stats', music: 'Music', weather: 'Weather', today: 'To do', apps: 'Apps', sessions: 'Claude', usage: 'Usage',
+  graphs: 'Graphs', procs: 'Apps in use', volume: 'Sound', deck: 'Buttons', focus: 'Focus', agenda: 'Next up', month: 'Month', forecast: 'Forecast', notes: 'Notes', photos: 'Photos', github: 'GitHub',
+  news: 'News', jobs: 'Jobs', screentime: 'Screen time', world: 'World', countdown: 'Countdown', habits: 'Habits', sounds: 'Sounds',
 };
-
-/** A theme, drawn with its own fonts and colours. */
-function ThemeCard({ d, on, now }: { d: DeskDesign; on: boolean; now: Date }) {
-  useEffect(() => { loadDesign(d).catch(() => {}); }, [d]);
-  return (
-    <button type="button" className="tcard" aria-pressed={on} onClick={() => setPref('deskDesign', d)}>
-      <span className="desk tprev" data-design={d} aria-hidden="true">
-        <span className="desk-clock">{shortTime(now)}</span>
-        <span className="desk-meter"><span className="desk-k">CPU</span><span className="desk-v">24<small>%</small></span><span className="desk-bar"><i style={{ width: '24%' }} /></span></span>
-      </span>
-      <span className="tname">{DESK_DESIGN_LABELS[d]}</span>
-    </button>
-  );
-}
 
 /** A layout as a small map of its panels. */
 function LayoutMap({ place }: { place: DeskPlacement }) {
@@ -91,15 +85,16 @@ function CityField() {
   );
 }
 
-const SECTIONS = ['Theme', 'Layout', 'Apps', 'Music', 'Screen'] as const;
+const SECTIONS = ['Theme', 'Layout', 'Apps', 'Music', 'Screen', 'PC'] as const;
 
-export function Settings({ onClose, onConnect, onEditLayout }: { onClose(): void; onConnect(): void; onEditLayout(): void }) {
+export function Settings({ page, onPage, onClose, onConnect, onEditLayout }: { page: number; onPage(p: number): void; onClose(): void; onConnect(): void; onEditLayout(): void }) {
   const root = useRef<HTMLElement>(null);
   const { me } = useApp();
   const ctl = useDeskLayoutShared()!;
   useDesk(); // keeps the dock list and add-on state fresh while settings is open
   const now = useMinute();
-  const design = usePref('deskDesign');
+  const pages = usePref('pages'), graphs = usePref('graphs'), alerts = usePref('alerts'), front = usePc()?.front;
+  const [full, setFull] = useState(false);
   const clock24 = usePref('clock24');
   const unit = usePref('tempUnit');
   const ping = usePref('deskPing');
@@ -111,7 +106,8 @@ export function Settings({ onClose, onConnect, onEditLayout }: { onClose(): void
   // Moving off a layout you arranged yourself asks first; switching between ready-made ones just does it.
   const pick = (p: DeskPresetName) => { if (current === 'mine') setPending(p); else ctl.edit(deskPreset(p), 'Layout'); };
   const toggle = (id: DeskPanelId) => {
-    if (!panels.includes(id) && !partFits(ctl.layout, id)) { setPending('overview'); return; }
+    if (!panels.includes(id) && !partFits(ctl.layout, id)) { setFull(true); return; }
+    setFull(false);
     ctl.setPanels(panels.includes(id) ? panels.filter(p => p !== id) : [...panels, id]);
   };
   const ask = useRef<HTMLDivElement>(null);
@@ -125,13 +121,18 @@ export function Settings({ onClose, onConnect, onEditLayout }: { onClose(): void
       </header>
       {me.demo && <p className="demo">This is the demo. The PC, songs and sessions are made up, and nothing here opens on your computer.</p>}
 
-      <section id="set-Theme">
-        <h2>Theme</h2>
-        <div className="tcards">{DESK_DESIGNS.map(d => <ThemeCard key={d} d={d} on={design === d} now={now} />)}</div>
-      </section>
+      <ThemeSection now={now} />
 
       <section id="set-Layout">
-        <h2>Layout</h2>
+        <h2>Pages and layout</h2>
+        <Row title="Pages" sub="Swipe sideways on the desk to change page. Everything below is for the page picked here.">
+          <div className="ctl">
+            <div className="seg" role="group" aria-label="Page">{Array.from({ length: pages.n }, (_, i) => <button key={i} type="button" aria-pressed={i === page} onClick={() => onPage(i)}>{i + 1}</button>)}</div>
+            <button type="button" className="ghost" disabled={pages.n >= DESK_PAGES_MAX} onClick={() => { setPref('pages', { ...pages, n: pages.n + 1 }); onPage(pages.n); }}>Add a page</button>
+            <button type="button" className="ghost" disabled={pages.n < 2} onClick={() => { onPage(Math.min(page, pages.n - 2)); setPref('pages', { ...pages, n: pages.n - 1 }); }}>Remove the last</button>
+          </div>
+        </Row>
+        <h3 className="lh">{`Page ${page + 1} looks like`}</h3>
         <div className="lcards">
           {DESK_PRESET_NAMES.map(p => (
             <button key={p} type="button" className="lcard" aria-pressed={current === p} disabled={!ctl.ready} onClick={() => pick(p)}>
@@ -142,7 +143,7 @@ export function Settings({ onClose, onConnect, onEditLayout }: { onClose(): void
         </div>
         {pending && (
           <div className="ask" role="group" aria-label="Replace the layout" ref={ask}>
-            <p>{current === 'mine' ? `Replace your own layout with ${LAYOUTS[pending]}?` : `There's no room for that panel here. Switch to ${LAYOUTS[pending]}, which shows them all?`}</p>
+            <p>{current === 'mine' ? `Replace your own layout with ${LAYOUTS[pending]}?` : `Switch to ${LAYOUTS[pending]}, which has that panel?`}</p>
             <button type="button" className="solid" onClick={() => { ctl.edit(deskPreset(pending), 'Layout'); setPending(null); }}>Switch</button>
             <button type="button" className="ghost" onClick={() => setPending(null)}>Keep mine</button>
           </div>
@@ -153,9 +154,14 @@ export function Settings({ onClose, onConnect, onEditLayout }: { onClose(): void
             <button type="button" className="ghost" disabled={!ctl.ready} onClick={ctl.reset}>Reset</button>
           </div>
         </Row>
-        <Row title="Panels" sub="What this screen shows. The clock is always there." align="start" error={ctl.saveState === 'offline' ? SAVE_ERROR : null}>
-          {PANELS.map(p => <div key={p.id} className="opt"><span>{p.label}</span><Switch label={p.label} on={panels.includes(p.id)} disabled={!ctl.ready} onToggle={() => toggle(p.id)} /></div>)}
+        <Row title="Panels" sub={`What page ${page + 1} shows. The clock is always there.`} align="start" error={ctl.saveState === 'offline' ? SAVE_ERROR : full ? 'This page is full. Turn something off first, make a panel smaller, or add a page.' : null}>
+          <div className="opts">{PANELS.map(p => <div key={p.id} className="opt"><span>{p.label}</span><Switch label={p.label} on={panels.includes(p.id)} disabled={!ctl.ready} onToggle={() => toggle(p.id)} /></div>)}</div>
         </Row>
+        <Row title="Graphs" sub="What the Graphs panel draws, for the last half hour."><div className="ctl">{GRAPHS.map(g => <button key={g} type="button" className="tog" aria-pressed={graphs.includes(g)} onClick={() => setPref('graphs', GRAPHS.filter(x => (x === g ? !graphs.includes(g) : graphs.includes(x))))}>{GRAPH_NAMES[g]}</button>)}</div></Row>
+        <Row title={`Bring up page ${page + 1} for these apps`} sub={`When one of them is in front on your PC, this page shows. Split names with commas.${front ? ` In front now: ${front}.` : ''}`}>
+          <input className="fld wide" value={pages.apps[page] ?? ''} placeholder="Photoshop, Blender" aria-label="Apps for this page" maxLength={200} autoComplete="off" spellCheck={false} onChange={(e) => { const a = Array.from({ length: Math.max(pages.apps.length, page + 1) }, (_, i) => pages.apps[i] ?? ''); a[page] = e.target.value; setPref('pages', { ...pages, apps: a }); }} />
+        </Row>
+        <Row title="Turn pages by themselves" sub="Waits while you're using the screen."><Seg label="Turn pages by themselves" value={pages.turn} onPick={v => setPref('pages', { ...pages, turn: v })} options={[{ value: 0, label: 'Off' }, { value: 15, label: '15 s' }, { value: 60, label: '1 min' }, { value: 300, label: '5 min' }]} /></Row>
       </section>
 
       <section id="set-Apps"><h2>Apps</h2><DockChooser /></section>
@@ -172,7 +178,8 @@ export function Settings({ onClose, onConnect, onEditLayout }: { onClose(): void
         </Row>
         <Row title="Dim" sub="Turns the brightness down in these hours."><Hours label="Dim" pref="deskDim" from="21:00" to="07:00" /></Row>
         <Row title="Screen off" sub="Goes black in these hours. A tap wakes it for a minute."><Hours label="Screen off" pref="deskScreenOff" from="23:00" to="07:00" /></Row>
-        <Row title="Claude Code sound" sub="A short sound when a session needs approval or finishes."><Switch label="Claude Code sound" on={ping} onToggle={() => setPref('deskPing', !ping)} /></Row>
+        <Row title="Warnings" sub="A banner when the PC runs hot, or low on battery, disk or memory."><Switch label="Warnings" on={alerts} onToggle={() => setPref('alerts', !alerts)} /></Row>
+        <Row title="Sound" sub="A short sound with banners, and when a Claude Code session needs approval or finishes."><Switch label="Sound" on={ping} onToggle={() => setPref('deskPing', !ping)} /></Row>
         <Row title="Full screen" sub="Hides the browser bars. Adding TabletDock to the home screen does this for good.">
           <button type="button" className="ghost" onClick={() => { void document.documentElement.requestFullscreen?.().catch(() => {}); onClose(); }}>Go full screen</button>
         </Row>
@@ -180,6 +187,8 @@ export function Settings({ onClose, onConnect, onEditLayout }: { onClose(): void
           {me.local ? <button type="button" className="ghost" onClick={onConnect}>Connect a tablet</button> : <p className="sub">Open TabletDock on your PC to do this.</p>}
         </Row>
       </section>
+
+      <PcSection local={me.local} demo={me.demo} />
     </main>
   );
 }

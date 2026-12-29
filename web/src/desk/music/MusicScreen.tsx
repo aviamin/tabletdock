@@ -81,7 +81,7 @@ export function MusicScreen({ onBack }: { onBack(): void }) {
   const keys = <Keys music={music} send={send} shufRep={prefs.shufRep} />;
   if (prefs.style === 'info') {
     return (
-      <section className="mu" data-style="info" aria-label="Music">
+      <section className="mu" data-style="info" data-playing={music.playing ? '' : undefined} aria-label="Music">
         {top}
         <div className="mu-mid" data-solo={right ? undefined : ''}>
           <SongCard music={music} send={send} />
@@ -92,7 +92,7 @@ export function MusicScreen({ onBack }: { onBack(): void }) {
     );
   }
   return (
-    <section className="mu" data-style="lyrics" aria-label="Music">
+    <section className="mu" data-style="lyrics" data-playing={music.playing ? '' : undefined} aria-label="Music">
       {top}
       <div className="mu-mid" data-solo={right ? undefined : ''}>
         <SongCard music={music} send={send}>{text}</SongCard>

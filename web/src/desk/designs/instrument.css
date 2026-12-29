@@ -52,7 +52,6 @@
    without (they measure the whole box). So the readout is a little tighter, and nothing is cut. */
 .desk[data-design="instrument"] { --dk-value: 20px; }
 .desk[data-design="instrument"] .desk-now { gap: 8px; }
-.desk[data-design="instrument"] .desk-clock { font-size: calc(var(--dk-clock) - 22px); }
 .desk[data-design="instrument"] { --sess-pad: 10px; }
 .desk[data-design="instrument"] .desk-v small { font-size: 12px; }
 /* "CPU TEMPERATURE" stays on one line in a narrow stats cell, so the numbers under the labels stay level. */
@@ -67,4 +66,4 @@
 .desk[data-design="instrument"] .desk-panel[data-p="usage"] .desk-uh:not(:has(.desk-k + .desk-k)) { display: none; }
 /* The apps panel is one row tall and its tiles fill that row, so it gives up its padding and the tiles shrink to fit. */
 .desk[data-design="instrument"] .desk-panel[data-p="apps"] { padding: 6px 12px; }
-.desk[data-design="instrument"] .desk-dock [class~="desk-app"] { zoom: .8; }
+

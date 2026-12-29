@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import {
-  DESK_COLS, DESK_DEFAULT_PLACE, DESK_PANELS, DESK_PRESET_NAMES, DESK_PRESETS, DESK_ROWS, defaultDeskLayout, deskArrangementOf, deskPreset,
+  DESK_COLS, DESK_CORE, DESK_DEFAULT_PLACE, DESK_PAGE_PRESETS, DESK_PAGES_MAX, DESK_PANELS, DESK_PRESET_NAMES, DESK_PRESETS, DESK_ROWS, defaultDeskLayout, deskArrangementOf, deskPreset,
   sanitizeDeskLayout, type DeskLayoutDTO, type Rect,
 } from '@shared';
 
@@ -27,11 +27,14 @@ test('every preset stays in the grid, never overlaps, fills 12 x 8 and is alread
 });
 
 test('the new presets show these panels', () => {
-  expect(DESK_PRESET_NAMES).toEqual(['everyday', 'bottom', 'beside', 'command', 'focus', 'overview', 'glance']);
+  expect(DESK_PRESET_NAMES).toEqual(['everyday', 'bottom', 'beside', 'command', 'focus', 'overview', 'glance', 'monitor', 'controls', 'study', 'planner', 'maker', 'morning', 'recap', 'frame']);
+  expect(DESK_PAGE_PRESETS).toHaveLength(DESK_PAGES_MAX);
+  // Every panel is in at least one ready-made layout, so it can be found without editing.
+  for (const id of DESK_PANELS) expect(DESK_PRESET_NAMES.some(n => deskPreset(n).panels.includes(id)), id).toBe(true);
   expect(deskPreset('focus').panels).toEqual(['clock', 'weather', 'today', 'music', 'apps']);
   expect(deskPreset('glance').panels).toEqual(['clock', 'weather', 'sessions', 'today', 'music']);
-  expect(deskPreset('command').panels).toEqual([...DESK_PANELS]);
-  expect(deskPreset('overview').panels).toEqual([...DESK_PANELS]);
+  expect(deskPreset('command').panels).toEqual([...DESK_CORE]);
+  expect(deskPreset('overview').panels).toEqual([...DESK_CORE]);
 });
 
 test('exact rects', () => {
@@ -67,7 +70,7 @@ test('the default is Everyday, with no coding panels', () => {
   expect(defaultDeskLayout()).toEqual(deskPreset('everyday'));
   expect(defaultDeskLayout().panels).not.toContain('sessions');
   expect(defaultDeskLayout().panels).not.toContain('usage');
-  expect(DESK_DEFAULT_PLACE).toEqual(DESK_PRESETS.bottom);
+  expect(DESK_DEFAULT_PLACE).toMatchObject(DESK_PRESETS.bottom);
   expect(DESK_PRESETS.bottom.music).toEqual({ x: 0, y: 4, w: 12, h: 3 });
   expect(deskPreset('bottom').place.clock).not.toBe(deskPreset('bottom').place.clock); // fresh copies
 });

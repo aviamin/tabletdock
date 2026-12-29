@@ -1,0 +1,16 @@
+/* Swiss: black, red and a grid on warm white. */
+.desk[data-design="swiss"] {
+  --bg: #f2f1ec; --bg-1: #e9e7df; --bg-2: #e2e0d7; --bg-3: #d8d6ce; --line: #111111; --line-2: #8a8880;
+  --text: #111111; --text-2: #3a3a38; --text-3: #5e5d58; --strong: #111111; --good: #1f8a4c; --warn: #d2231a;
+  --f-body: 'Inter Tight Variable', system-ui, sans-serif; --f-display: var(--f-body); --accent: #e3261b; --graph: #111111; --graph-2: #e3261b; color-scheme: light;
+}
+.desk[data-design="swiss"] .desk-clock { font-weight: 800; letter-spacing: -.06em; }
+.desk[data-design="swiss"] .desk-k { font-weight: 700; color: #111; }
+.desk[data-design="swiss"] .desk-head, .desk[data-design="swiss"] .desk-uh { border-bottom: 0; border-top: 2px solid #111; padding: 8px 0 0; }
+.desk[data-design="swiss"] .desk-sess, .desk[data-design="swiss"] .desk-add input { border-color: #c9c7be; }
+.desk[data-design="swiss"] .desk-v { font-weight: 800; letter-spacing: -.03em; }
+.desk[data-design="swiss"] .desk-at { color: #d2231a; font-weight: 800; }
+.desk[data-design="swiss"] .desk-bar { height: 3px; }
+.desk[data-design="swiss"] .desk-bar i { background: #111; }
+.desk[data-design="swiss"] .desk-panel[data-p='music']:has(.mp:not(.mp-idle)) { box-sizing: border-box; padding: 14px 18px; border-radius: 0; background: #e3261b; --strong: #fff; --text: #fff; --text-2: #fff; --text-3: #ffe1de; --bg-3: #ffffff59; --bg: #e3261b; }
+.desk[data-design="swiss"] .mp .mu-cover, .desk[data-design="swiss"] .mu .mu-cover { border-radius: 0; box-shadow: none; }

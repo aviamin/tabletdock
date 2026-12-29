@@ -1,0 +1,16 @@
+/* DevOps: a repository page after dark. */
+.desk[data-design="devops"] {
+  --bg: #0d1117; --bg-1: #161b22; --bg-2: #21262d; --bg-3: #21262d; --line: #30363d; --line-2: #484f58;
+  --text: #e6edf3; --text-2: #c3ccd6; --text-3: #8b949e; --strong: #f0f6fc; --good: #3fb950; --warn: #d29922;
+  --f-body: 'Inter Variable', system-ui, sans-serif; --f-display: 'JetBrains Mono Variable', monospace;
+  --card-r: 10px; --accent: #2f81f7; --graph: #3fb950; --graph-2: #a371f7;
+}
+.desk[data-design="devops"] .desk-clock { font-weight: 700; letter-spacing: -.07em; }
+.desk[data-design="devops"] .desk-bar { height: 6px; border-radius: 3px; overflow: hidden; }
+.desk[data-design="devops"] .desk-bar i { background: #3fb950; }
+.desk[data-design="devops"] .desk-meter:nth-child(3n+2) .desk-bar i { background: #2f81f7; }
+.desk[data-design="devops"] .desk-meter:nth-child(3n) .desk-bar i { background: #a371f7; }
+.desk[data-design="devops"] .desk-st { padding: 2px 9px; border: 1px solid var(--line); border-radius: 99px; font-size: 12px; }
+.desk[data-design="devops"] .desk-sess[data-s='approve'] .desk-st { border-color: #d29922; }
+.desk[data-design="devops"] .mu-pp { border-radius: 8px; background: #a371f7; color: #0d1117; }
+.desk[data-design="devops"] .mp-bar i { background: #a371f7; }

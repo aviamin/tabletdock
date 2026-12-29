@@ -122,7 +122,7 @@ export function MusicPart({ box, prefs, onOpen, apps, onLaunch, offline = false,
     </div>
   );
   return (
-    <div className="mp" data-side={scroll ? (wide ? 'right' : 'under') : undefined} onClick={tap}>
+    <div className="mp" data-playing={music.playing ? '' : undefined} data-side={scroll ? (wide ? 'right' : 'under') : undefined} onClick={tap}>
       {player}
       {scroll && <Lyrics lyrics={lyrics} positionMs={positionMs} size="panel" onSeek={music.can.seek ? ms => { void send({ cmd: 'seek', ms }); } : undefined} />}
     </div>
