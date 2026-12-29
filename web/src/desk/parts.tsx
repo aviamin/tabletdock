@@ -305,7 +305,7 @@ export function AppDock({ apps, offline, onLaunch, box = null }: {
     lastTap.current.set(a.id, t);
     onLaunch(a);
   };
-  const side = box ? squareSide(apps.length, box.w, box.h - (offline ? NOTE_H : 0)) : SQ_STACK;
+  const side = box ? squareSide(apps.length, box.w - 2, box.h - (offline ? NOTE_H : 0)) : SQ_STACK;
   return (
     <div className="desk-dock" data-off={offline ? '' : undefined}>
       <div className="desk-apps" style={{ ['--dk-sq' as string]: `${side}px` }}>

@@ -118,3 +118,9 @@
 
 /* A glowing clock may glow past its panel. */
 .desk-panel[data-p='clock'] > .desk-pb { overflow: visible; }
+
+/* Rings and knobs in a thin row leave a little more room for the figure. */
+.desk:is([data-meters='ring'], [data-meters='knob']) .desk-stats[data-compact] { column-gap: 8px; }
+.desk:is([data-meters='ring'], [data-meters='knob']) .desk-stats[data-compact] .desk-meter { grid-template-columns: 36px minmax(0, 1fr); column-gap: 7px; }
+.desk:is([data-meters='ring'], [data-meters='knob']) .desk-stats[data-compact] .desk-meter::before { width: 36px; height: 36px; }
+.desk:is([data-meters='ring'], [data-meters='knob']) .desk-stats[data-compact] .desk-v { font-size: 16px; }
