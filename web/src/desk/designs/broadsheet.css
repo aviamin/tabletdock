@@ -1,7 +1,7 @@
 /* Broadsheet: a morning paper. */
 .desk[data-design="broadsheet"] {
   --bg: #f2ede3; --bg-1: #e9e1d2; --bg-2: #e2d9c8; --bg-3: #d8cfbf; --line: #cfc6b6; --line-2: #a89f90;
-  --text: #1c1a17; --text-2: #443f37; --text-3: #6b645a; --strong: #1c1a17; --good: #42704a; --warn: #b8361f;
+  --text: #1c1a17; --text-2: #443f37; --text-3: #645d53; --strong: #1c1a17; --good: #42704a; --warn: #b8361f;
   --f-body: 'Inter Variable', system-ui, sans-serif; --f-display: 'Fraunces Variable', Georgia, serif; --accent: #b8361f; --graph: #1c1a17; --graph-2: #b8361f; color-scheme: light;
 }
 .desk[data-design="broadsheet"] .desk-clock { font-weight: 400; letter-spacing: -.06em; }

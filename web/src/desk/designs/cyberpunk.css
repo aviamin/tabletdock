@@ -7,7 +7,7 @@
 }
 .desk[data-design="cyberpunk"] .desk-panel:not([data-p='clock']) { border-top: 2px solid #00f0ff; padding-top: calc(var(--pad-y) - 1px); }
 .desk[data-design="cyberpunk"] .desk-panel[data-p='music'] { border-top-color: #ff003c; }
-.desk[data-design="cyberpunk"] .desk-panel[data-p='clock'] { --card: #fcee0a; --card-line: transparent; --strong: #0a0a0c; --text-2: #0a0a0c; --text-3: #3a3800; --bg-1: #fcee0a; --bg-3: #0a0a0c33; }
+.desk[data-design="cyberpunk"] .desk-panel[data-p='clock'] { --card: #fcee0a; --text: #0a0a0c; --good: #0a5a24; --warn: #8a0020; --card-line: transparent; --strong: #0a0a0c; --text-2: #0a0a0c; --text-3: #3a3800; --bg-1: #fcee0a; --bg-3: #0a0a0c33; }
 .desk[data-design="cyberpunk"]:not([data-edit]) .desk-panel[data-p='clock'] { clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 24px 100%, 0 calc(100% - 24px)); }
 .desk[data-design="cyberpunk"] .desk-clock { font-weight: 700; letter-spacing: -.04em; }
 .desk[data-design="cyberpunk"] .desk-date { font-weight: 700; text-transform: uppercase; font-size: 15px; letter-spacing: .06em; padding-left: 12px; }

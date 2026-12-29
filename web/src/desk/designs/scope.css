@@ -8,8 +8,8 @@
 .desk[data-design="scope"] .desk-panel[data-p='clock'] { --card: #0b0b0b; }
 .desk[data-design="scope"] .desk-clock { color: #ff4a40; font-weight: 700; letter-spacing: -.06em; text-shadow: 0 0 18px #ff3b3077; }
 .desk[data-design="scope"] .desk-panel[data-p='graphs'] { --card: linear-gradient(#39ff8818 1px, transparent 1px) 0 0 / 34px 34px, linear-gradient(90deg, #39ff8818 1px, transparent 1px) 0 0 / 34px 34px, #04140b; }
-.desk[data-design="scope"] .desk-panel[data-p='today'], .desk[data-design="scope"] .desk-panel[data-p='notes'], .desk[data-design="scope"] .desk-panel[data-p='agenda'] { --card: #f2efe6; --text: #1b1b1b; --text-2: #3a3a3a; --text-3: #66625a; --strong: #1b1b1b; --line: #cfcabb; --line-2: #a5a08f; --bg: #f2efe6; --bg-1: #f2efe6; --bg-2: #e4dfd0; --bg-3: #d8d3c4; }
-.desk[data-design="scope"] .desk-panel[data-p='stats'] { --card: #e8b92e; --text: #1b1b1b; --text-3: #42340a; --strong: #1b1b1b; --bg-3: #b88f16; --text-2: #1b1b1b; }
+.desk[data-design="scope"] .desk-panel[data-p='today'], .desk[data-design="scope"] .desk-panel[data-p='notes'], .desk[data-design="scope"] .desk-panel[data-p='agenda'] { --card: #f2efe6; --good: #1d6b3a; --warn: #9a3412; --text: #1b1b1b; --text-2: #3a3a3a; --text-3: #66625a; --strong: #1b1b1b; --line: #cfcabb; --line-2: #a5a08f; --bg: #f2efe6; --bg-1: #f2efe6; --bg-2: #e4dfd0; --bg-3: #d8d3c4; }
+.desk[data-design="scope"] .desk-panel[data-p='stats'] { --card: #e8b92e; --good: #14522a; --warn: #7a1c0a; --text: #1b1b1b; --text-3: #42340a; --strong: #1b1b1b; --bg-3: #b88f16; --text-2: #1b1b1b; }
 .desk[data-design="scope"] .desk-panel { color: var(--text); }
 .desk[data-design="scope"] .desk-k { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .desk[data-design="scope"] .desk-v, .desk[data-design="scope"] .desk-at { font-family: var(--f-display); font-weight: 700; letter-spacing: -.05em; font-size: 19px; }
