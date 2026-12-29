@@ -179,12 +179,3 @@
 .desk[data-tint] :is(.desk-bar i, .mp-bar i, .mu-pp, .mu-track i) { background: var(--tint) !important; }
 .desk[data-tint] .desk-meter[data-hot] .desk-bar i { background: var(--warn) !important; }
 .desk[data-tint] .mu-pp { color: var(--bg) !important; }
-
-/* A tablet held upright: two columns, with the wide things across both. */
-@media (min-width: 700px) {
-  .desk[data-stack] .desk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 28px; }
-  .desk[data-cards][data-stack] .desk-grid { align-items: stretch; gap: 14px; }
-  .desk[data-stack] .desk-panel:is([data-p='clock'], [data-p='stats'], [data-p='music'], [data-p='graphs'], [data-p='deck'], [data-p='apps'], [data-p='photos'], [data-p='github'], [data-p='screentime']) { grid-column: 1 / -1; }
-  .desk[data-stack] .mp-player .mu-cover { height: 150px; }
-  .desk[data-stack] .ph-show { height: 420px; }
-}

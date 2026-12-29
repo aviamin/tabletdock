@@ -9,7 +9,7 @@
  * with guides. Nothing renders per pointer move: the box is written straight to the element
  * and the layout is edited once, on the drop.
  *
- * Below 900 px the panels stack in reading order (top row first, left to right), with no editing.
+ * Below 740 px the panels stack in reading order (top row first, left to right), with no editing.
  */
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent, type PointerEvent, type ReactNode, type RefObject } from 'react';
 import { DESK_COLS, DESK_ROWS, type DeskLayoutDTO, type DeskPanelId, type DeskPlacement } from '@shared';
@@ -21,7 +21,7 @@ import { writeBox } from '../grid/writeBox';
 import { deskMetrics, placements, type DeskMetrics } from './layout';
 
 /** Below this width Desk stacks, display only. */
-export const DESK_NARROW_PX = 900;
+export const DESK_NARROW_PX = 740;
 /** A still press this long opens edit mode. */
 export const DESK_LONG_PRESS_MS = 450;
 /** Moving further than this before the long press completes makes it an ordinary press. */
@@ -52,14 +52,16 @@ export function useDeskNarrow(): boolean {
 
 /** Under this height the panels would be cut, so the whole grid is drawn smaller to fit. */
 export const DESK_FULL_H = 740;
+/** The same for width: a tablet held upright shows the whole grid, a little smaller. */
+export const DESK_FULL_W = 940;
 /** How large the grid is drawn on this screen: 1, or less on a short one (never under 0.7: past that it is too small to read). */
-export const deskScale = (h: number): number => Math.round(Math.max(0.7, Math.min(1, h / DESK_FULL_H)) * 1000) / 1000;
+export const deskScale = (h: number, w = DESK_FULL_W): number => Math.round(Math.max(0.7, Math.min(1, h / DESK_FULL_H, w / DESK_FULL_W)) * 1000) / 1000;
 export function useDeskScale(narrow: boolean): number {
-  const [z, setZ] = useState(() => deskScale(window.innerHeight));
+  const [z, setZ] = useState(() => deskScale(window.innerHeight, window.innerWidth));
   useEffect(() => {
     const on = () => {
       // An on-screen keyboard also makes the window short: typing must not shrink the desk.
-      if (!document.activeElement?.matches('input, textarea')) setZ(deskScale(window.innerHeight));
+      if (!document.activeElement?.matches('input, textarea')) setZ(deskScale(window.innerHeight, window.innerWidth));
     };
     window.addEventListener('resize', on);
     return () => window.removeEventListener('resize', on);

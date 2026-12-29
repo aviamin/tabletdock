@@ -107,6 +107,6 @@ describe('fitting the screen', () => {
     expect(statsGrid(7, box(400, 60))).toMatchObject({ cols: 7 }); // one row is all there is
   });
   it('draws the desk smaller on a short screen, within reason', () => {
-    expect([deskScale(800), deskScale(740), deskScale(600), deskScale(300)]).toEqual([1, 1, 0.811, 0.7]);
+    expect([deskScale(800), deskScale(740), deskScale(600), deskScale(300), deskScale(1280, 800)]).toEqual([1, 1, 0.811, 0.7, 0.851]);
   });
 });
