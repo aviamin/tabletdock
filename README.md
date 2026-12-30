@@ -42,7 +42,7 @@ It needs no administrator rights for TabletDock itself, adds a desktop shortcut,
 
 **2. Scan the QR code** that opens on your PC, with the tablet's camera.
 
-**3. That's it.** Tap the clock to pick a theme and a layout. In the browser menu, choose **Add to Home screen** so it opens full screen.
+**3. That's it.** Tap the clock to pick a theme and a layout. In the browser menu, choose **Add to Home screen** to give it its own icon.
 
 <details>
 <summary><b>Rather not use PowerShell?</b></summary>
