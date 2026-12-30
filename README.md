@@ -25,13 +25,8 @@ Nothing to install on the tablet. No account. No cloud.</p>
 
 ## See it move
 
-<!--
-  LAUNCH VIDEO GOES HERE.
-  Best way: edit this file on github.com and drag the .mp4 onto the line below. GitHub uploads it and shows a player.
-  Then delete the placeholder picture under it.
--->
-
-<p align="center"><img src="docs/video.jpg" width="780" alt="The launch video is coming soon"></p>
+<p align="center"><a href="docs/launch.mp4"><img src="docs/tour.gif" width="780" alt="A tablet on a desk: the album changes and its colors follow, then the themes change"></a><br>
+<sub><a href="docs/launch.mp4"><b>Watch the video with sound</b></a> (34 seconds). The desk is a 3D render; the screens are the real app with demo data.</sub></p>
 
 ## Quick start
 
@@ -120,6 +115,7 @@ It uses plain `http` on your home network, so use it on Wi-Fi you trust and neve
 
 - **Windows first.** On macOS and Linux only the basics work, and they're untested.
 - **Very old tablets may not work.** It needs about Chrome 111 or Safari 16.4.
+- **It's new.** It has been tested in PC browsers at tablet sizes, but not on many real tablets yet. If yours has a problem, please [open an issue](https://github.com/aviamin/tabletdock/issues).
 - **The tablet falls asleep?** Set its screen timeout to never, or to the longest it has. Browsers don't let a page like this keep the screen on.
 - **CPU temperature** needs a free helper program. [How to turn it on](docs/SETUP.md#cpu-temperature)
 

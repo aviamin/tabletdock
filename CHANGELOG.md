@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
 
 - One line in PowerShell installs or updates TabletDock.
 - **Start TabletDock** now notices an old Node.js, and rebuilds after an update.
